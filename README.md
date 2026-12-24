@@ -33,7 +33,7 @@ Do not use `file://` to open the HTML: ES modules and JSON fetch require an HTTP
 | `/discover/` | Weighted opportunity assessment, risk and prerequisite flags, example use cases, pilot actions |
 | `/distribution/` | Private prototype, private operations, controlled pilot, customer/partner candidate or public candidate; five-stage roadmap |
 | `/value/` | Annual recovered hours, capacity value, operating and development costs, first-year modeled ROI, value-based payback, strategic score and prerequisites |
-| `/business-case/` | Consolidated inputs and output, conflicting-assumption flags, implementation handoffs |
+| `/business-case/` | Six guided steps, executive review, conflicting-assumption flags, optional comparison and productization, portable exports and manual handoffs |
 | `/how-it-works/` | Guide to the four tools, interpreting scores, and handling reports |
 | `/examples/` | Fictional cases with distribution choices, modeled value, limits, and pilot steps |
 | `/resources/` | Existing article/video/artwork and specialist tools |
@@ -90,3 +90,11 @@ npm.cmd run test:browser
 ```
 
 The compatibility tests use synthetic v1 and v2 reports in `tests/fixtures/reports/` and check the published schema separately from runtime rules such as selected opportunity references. The test packages and Chromium installation are for local development and CI. The static site and Vercel build require no package installation.
+
+## Phase 03 guided business case
+
+Business Case now guides Discover, Prioritize (optional), Evaluate, Distribute, Productize (optional), and Review & Export. Use Previous or the visited-step navigation to edit earlier answers. Required steps validate and focus the rejected field before advancing. Inputs stay in the same controls while navigating. Optional steps require an explicit assessment or Skip; skipping Prioritize removes the comparison from this case, and skipping Productize leaves it unassessed.
+
+Review includes modeled economics, recommendations, all input assumptions, prerequisites, evidence gaps, ordered actions and existing contextual StackLab links. Mark case reviewed records completion for the open page; edits invalidate that completion. Assumption edits also clear productization, and changed discovery clears candidate selection. Session restoration remains explicit and restores validated assessment inputs and assessed ratings; navigation progress and the review acknowledgment restart on reload. Reports retain existing v1/v2 contracts without storing presentation state.
+
+See [Phase 03 QA and release notes](docs/PHASE-03-QA.md) for scoped changes, local evidence and remaining host verification limits.

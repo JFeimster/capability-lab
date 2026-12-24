@@ -110,3 +110,13 @@ test('v2 runtime checks enforce references and identity beyond the published sch
   assertMatchesSchema(mismatched);
   assert.throws(() => importReport(mismatched), /differs from the business case discovery/);
 });
+
+test('guided optional omissions remain absent in v1 and null in v2 without synthesized scores',()=>{
+ const inputs=fixture('v1-business-case').inputs;
+ const skipped=makeReport(model,'business-case',inputs);assertMatchesSchema(skipped);
+ assert.equal(skipped.phase02,undefined);assert.equal(skipped.result.phase02,undefined);
+ const phase={...fixture('v2-business-case').phase02,selectedOpportunityId:null,productization:null};
+ const comparison=phaseReport(model,opportunity,productization,templates,inputs,phase);
+ assertMatchesSchema(comparison);assert.equal(comparison.result.phase02.productization,null);
+ assert.equal(importReport(comparison).phase.productization,null);
+});

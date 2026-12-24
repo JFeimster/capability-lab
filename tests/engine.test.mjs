@@ -45,3 +45,11 @@ test('tool navigation preserves cleaned attribution on same-origin destinations'
  assert.equal(trackedUrl('/business-case/?utm_source=direct#main',launched),combined+'?utm_source=direct&utm_medium=article#main');
  assert.equal(trackedUrl('https://stacklab-beta.vercel.app/',launched),'https://stacklab-beta.vercel.app/');
 });
+
+test('executive Markdown retains modeled economics, evidence gaps and ordered actions',()=>{
+ const report=makeReport(model,'business-case',fresh());
+ const text=markdown(report,model);
+ for(const heading of ['## Executive recommendation','### Modeled economics','### Evidence gaps','### Prioritized actions','### Inputs','## Technical handoffs'])assert.ok(text.includes(heading));
+ assert.match(text,/1\. Resolve:/);
+ assert.match(text,/not guaranteed cash savings or revenue/);
+});
