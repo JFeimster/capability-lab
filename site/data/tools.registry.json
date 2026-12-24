@@ -1,0 +1,49 @@
+{
+  "version": "1.0.0",
+  "tools": [
+    {
+      "id": "discover",
+      "number": "01",
+      "name": "Capability Discovery",
+      "path": "/discover/",
+      "description": "Identify the operational or commercial capability worth testing next.",
+      "height": 1500,
+      "embed": true,
+      "status": "live",
+      "handoff": "https://stacklab-beta.vercel.app/workflows/"
+    },
+    {
+      "id": "distribution",
+      "number": "02",
+      "name": "Private vs Public Advisor",
+      "path": "/distribution/",
+      "description": "Choose a private, controlled or wider distribution pathway based on evidence and readiness.",
+      "height": 1650,
+      "embed": true,
+      "status": "live",
+      "handoff": "https://stacklab-beta.vercel.app/plugins/"
+    },
+    {
+      "id": "value",
+      "number": "03",
+      "name": "Capability Value Scorecard",
+      "path": "/value/",
+      "description": "Model recovered capacity, costs, evidence and strategic differentiation.",
+      "height": 1800,
+      "embed": true,
+      "status": "live",
+      "handoff": "https://stacklab-beta.vercel.app/roi/"
+    },
+    {
+      "id": "business-case",
+      "number": "04",
+      "name": "Business Case",
+      "path": "/business-case/",
+      "description": "Combine all three assessments into a portable planning report.",
+      "height": 2900,
+      "embed": true,
+      "status": "live",
+      "handoff": "https://stacklab-beta.vercel.app/advisor/"
+    }
+  ]
+}

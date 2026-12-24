@@ -1,0 +1,692 @@
+{
+  "version": "1.0.0",
+  "fields": {
+    "discover": [
+      {
+        "id": "name",
+        "label": "Capability name",
+        "type": "text",
+        "default": "Application preparation assistant",
+        "maxLength": 100,
+        "help": ""
+      },
+      {
+        "id": "problem",
+        "label": "Recurring problem",
+        "type": "textarea",
+        "default": "Team spends time assembling application checklists and summaries.",
+        "maxLength": 500,
+        "help": "Describe the task without client details."
+      },
+      {
+        "id": "objective",
+        "label": "Primary business objective",
+        "type": "select",
+        "options": [
+          {
+            "value": "efficiency",
+            "label": "Recover operational capacity"
+          },
+          {
+            "value": "growth",
+            "label": "Increase revenue opportunity"
+          },
+          {
+            "value": "experience",
+            "label": "Improve customer experience"
+          },
+          {
+            "value": "differentiation",
+            "label": "Create proprietary advantage"
+          }
+        ],
+        "default": "efficiency",
+        "help": ""
+      },
+      {
+        "id": "frequency",
+        "label": "Frequency of the problem",
+        "type": "select",
+        "options": [
+          {
+            "value": "0",
+            "label": "One-off / rare"
+          },
+          {
+            "value": "1",
+            "label": "Monthly"
+          },
+          {
+            "value": "2",
+            "label": "Weekly"
+          },
+          {
+            "value": "3",
+            "label": "Daily"
+          },
+          {
+            "value": "4",
+            "label": "Many times daily"
+          }
+        ],
+        "default": "3",
+        "help": ""
+      },
+      {
+        "id": "impact",
+        "label": "Business impact",
+        "type": "select",
+        "options": [
+          {
+            "value": "0",
+            "label": "0 — Unproven / absent"
+          },
+          {
+            "value": "1",
+            "label": "1 — Weak"
+          },
+          {
+            "value": "2",
+            "label": "2 — Partial"
+          },
+          {
+            "value": "3",
+            "label": "3 — Strong"
+          },
+          {
+            "value": "4",
+            "label": "4 — Measured / verified"
+          }
+        ],
+        "default": "3",
+        "help": "Evidence of lost time, friction or opportunity."
+      },
+      {
+        "id": "clarity",
+        "label": "Process clarity",
+        "type": "select",
+        "options": [
+          {
+            "value": "0",
+            "label": "0 — Unproven / absent"
+          },
+          {
+            "value": "1",
+            "label": "1 — Weak"
+          },
+          {
+            "value": "2",
+            "label": "2 — Partial"
+          },
+          {
+            "value": "3",
+            "label": "3 — Strong"
+          },
+          {
+            "value": "4",
+            "label": "4 — Measured / verified"
+          }
+        ],
+        "default": "3",
+        "help": ""
+      },
+      {
+        "id": "data",
+        "label": "Data / tool readiness",
+        "type": "select",
+        "options": [
+          {
+            "value": "0",
+            "label": "0 — Unproven / absent"
+          },
+          {
+            "value": "1",
+            "label": "1 — Weak"
+          },
+          {
+            "value": "2",
+            "label": "2 — Partial"
+          },
+          {
+            "value": "3",
+            "label": "3 — Strong"
+          },
+          {
+            "value": "4",
+            "label": "4 — Measured / verified"
+          }
+        ],
+        "default": "2",
+        "help": ""
+      },
+      {
+        "id": "owner",
+        "label": "Owner and measurable outcome",
+        "type": "select",
+        "options": [
+          {
+            "value": "0",
+            "label": "0 — Unproven / absent"
+          },
+          {
+            "value": "1",
+            "label": "1 — Weak"
+          },
+          {
+            "value": "2",
+            "label": "2 — Partial"
+          },
+          {
+            "value": "3",
+            "label": "3 — Strong"
+          },
+          {
+            "value": "4",
+            "label": "4 — Measured / verified"
+          }
+        ],
+        "default": "2",
+        "help": ""
+      },
+      {
+        "id": "risk",
+        "label": "Highest consequence of error",
+        "type": "select",
+        "options": [
+          {
+            "value": "low",
+            "label": "Low — reversible drafting / administrative"
+          },
+          {
+            "value": "moderate",
+            "label": "Moderate — customer or operational impact"
+          },
+          {
+            "value": "high",
+            "label": "High — money, sensitive data, legal or consequential decision"
+          }
+        ],
+        "default": "high",
+        "help": ""
+      },
+      {
+        "id": "review",
+        "label": "Defined human review / escalation",
+        "type": "select",
+        "options": [
+          {
+            "value": "unknown",
+            "label": "Not established"
+          },
+          {
+            "value": "no",
+            "label": "No"
+          },
+          {
+            "value": "yes",
+            "label": "Yes"
+          }
+        ],
+        "default": "yes",
+        "help": ""
+      },
+      {
+        "id": "success",
+        "label": "Pilot success metric",
+        "type": "text",
+        "default": "Minutes saved per package and reviewer correction rate",
+        "maxLength": 200,
+        "help": ""
+      }
+    ],
+    "distribution": [
+      {
+        "id": "audience",
+        "label": "Intended audience",
+        "type": "select",
+        "options": [
+          {
+            "value": "internal",
+            "label": "Internal team / creator"
+          },
+          {
+            "value": "partners",
+            "label": "Named authorized customers / partners"
+          },
+          {
+            "value": "public",
+            "label": "Broad external audience"
+          }
+        ],
+        "default": "internal",
+        "help": ""
+      },
+      {
+        "id": "proprietary",
+        "label": "Proprietary or sensitive information involved",
+        "type": "select",
+        "options": [
+          {
+            "value": "unknown",
+            "label": "Not established"
+          },
+          {
+            "value": "yes",
+            "label": "Yes"
+          },
+          {
+            "value": "no",
+            "label": "No"
+          }
+        ],
+        "default": "yes",
+        "help": ""
+      },
+      {
+        "id": "demand",
+        "label": "External demand demonstrated",
+        "type": "select",
+        "options": [
+          {
+            "value": "unknown",
+            "label": "Not established"
+          },
+          {
+            "value": "no",
+            "label": "No"
+          },
+          {
+            "value": "yes",
+            "label": "Yes"
+          }
+        ],
+        "default": "unknown",
+        "help": "Interviews, real usage or paid demand; not downloads alone."
+      },
+      {
+        "id": "validated",
+        "label": "Private workflow validated",
+        "type": "select",
+        "options": [
+          {
+            "value": "unknown",
+            "label": "Not established"
+          },
+          {
+            "value": "no",
+            "label": "No"
+          },
+          {
+            "value": "yes",
+            "label": "Yes"
+          }
+        ],
+        "default": "no",
+        "help": ""
+      },
+      {
+        "id": "access",
+        "label": "Backend access controls and isolation tested",
+        "type": "select",
+        "options": [
+          {
+            "value": "unknown",
+            "label": "Not established"
+          },
+          {
+            "value": "no",
+            "label": "No"
+          },
+          {
+            "value": "yes",
+            "label": "Yes"
+          }
+        ],
+        "default": "no",
+        "help": ""
+      },
+      {
+        "id": "separation",
+        "label": "External scope / internal content separated",
+        "type": "select",
+        "options": [
+          {
+            "value": "unknown",
+            "label": "Not established"
+          },
+          {
+            "value": "no",
+            "label": "No"
+          },
+          {
+            "value": "yes",
+            "label": "Yes"
+          }
+        ],
+        "default": "no",
+        "help": ""
+      },
+      {
+        "id": "support",
+        "label": "Support, monitoring and privacy process ready",
+        "type": "select",
+        "options": [
+          {
+            "value": "unknown",
+            "label": "Not established"
+          },
+          {
+            "value": "no",
+            "label": "No"
+          },
+          {
+            "value": "yes",
+            "label": "Yes"
+          }
+        ],
+        "default": "no",
+        "help": ""
+      },
+      {
+        "id": "policy",
+        "label": "Applicable platform requirements reviewed",
+        "type": "select",
+        "options": [
+          {
+            "value": "unknown",
+            "label": "Not established"
+          },
+          {
+            "value": "no",
+            "label": "No"
+          },
+          {
+            "value": "yes",
+            "label": "Yes"
+          }
+        ],
+        "default": "no",
+        "help": ""
+      },
+      {
+        "id": "consequential",
+        "label": "Consequential or irreversible action involved",
+        "type": "select",
+        "options": [
+          {
+            "value": "unknown",
+            "label": "Not established"
+          },
+          {
+            "value": "yes",
+            "label": "Yes"
+          },
+          {
+            "value": "no",
+            "label": "No"
+          }
+        ],
+        "default": "yes",
+        "help": ""
+      },
+      {
+        "id": "oversight",
+        "label": "Human approval and authority defined",
+        "type": "select",
+        "options": [
+          {
+            "value": "unknown",
+            "label": "Not established"
+          },
+          {
+            "value": "no",
+            "label": "No"
+          },
+          {
+            "value": "yes",
+            "label": "Yes"
+          }
+        ],
+        "default": "yes",
+        "help": ""
+      }
+    ],
+    "value": [
+      {
+        "id": "people",
+        "label": "Users performing this workflow",
+        "type": "number",
+        "default": 5,
+        "min": 1,
+        "max": 100000,
+        "step": 1,
+        "help": ""
+      },
+      {
+        "id": "minutes",
+        "label": "Net minutes saved per user / working day",
+        "type": "number",
+        "default": 30,
+        "min": 0,
+        "max": 1440,
+        "step": 1,
+        "help": "After human review and correction."
+      },
+      {
+        "id": "days",
+        "label": "Working days per year",
+        "type": "number",
+        "default": 250,
+        "min": 1,
+        "max": 366,
+        "step": 1,
+        "help": ""
+      },
+      {
+        "id": "realization",
+        "label": "Realization of estimated time savings (%)",
+        "type": "number",
+        "default": 100,
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "help": ""
+      },
+      {
+        "id": "rate",
+        "label": "Hourly labor capacity value (USD)",
+        "type": "number",
+        "default": 35,
+        "min": 0,
+        "max": 100000,
+        "step": 0.01,
+        "help": ""
+      },
+      {
+        "id": "monthly",
+        "label": "Monthly operating expense (USD)",
+        "type": "number",
+        "default": 200,
+        "min": 0,
+        "max": 100000000,
+        "step": 0.01,
+        "help": ""
+      },
+      {
+        "id": "setup",
+        "label": "One-time development expense (USD)",
+        "type": "number",
+        "default": 3000,
+        "min": 0,
+        "max": 100000000,
+        "step": 0.01,
+        "help": ""
+      },
+      {
+        "id": "evidence",
+        "label": "Evidence of actual benefit",
+        "type": "select",
+        "options": [
+          {
+            "value": "0",
+            "label": "0 — Unproven / absent"
+          },
+          {
+            "value": "1",
+            "label": "1 — Weak"
+          },
+          {
+            "value": "2",
+            "label": "2 — Partial"
+          },
+          {
+            "value": "3",
+            "label": "3 — Strong"
+          },
+          {
+            "value": "4",
+            "label": "4 — Measured / verified"
+          }
+        ],
+        "default": "2",
+        "help": ""
+      },
+      {
+        "id": "differentiation",
+        "label": "Strategic differentiation",
+        "type": "select",
+        "options": [
+          {
+            "value": "0",
+            "label": "0 — Unproven / absent"
+          },
+          {
+            "value": "1",
+            "label": "1 — Weak"
+          },
+          {
+            "value": "2",
+            "label": "2 — Partial"
+          },
+          {
+            "value": "3",
+            "label": "3 — Strong"
+          },
+          {
+            "value": "4",
+            "label": "4 — Measured / verified"
+          }
+        ],
+        "default": "3",
+        "help": ""
+      },
+      {
+        "id": "feasibility",
+        "label": "Technical / operational feasibility",
+        "type": "select",
+        "options": [
+          {
+            "value": "0",
+            "label": "0 — Unproven / absent"
+          },
+          {
+            "value": "1",
+            "label": "1 — Weak"
+          },
+          {
+            "value": "2",
+            "label": "2 — Partial"
+          },
+          {
+            "value": "3",
+            "label": "3 — Strong"
+          },
+          {
+            "value": "4",
+            "label": "4 — Measured / verified"
+          }
+        ],
+        "default": "2",
+        "help": ""
+      },
+      {
+        "id": "maintenance",
+        "label": "Maintenance and owner readiness",
+        "type": "select",
+        "options": [
+          {
+            "value": "0",
+            "label": "0 — Unproven / absent"
+          },
+          {
+            "value": "1",
+            "label": "1 — Weak"
+          },
+          {
+            "value": "2",
+            "label": "2 — Partial"
+          },
+          {
+            "value": "3",
+            "label": "3 — Strong"
+          },
+          {
+            "value": "4",
+            "label": "4 — Measured / verified"
+          }
+        ],
+        "default": "2",
+        "help": ""
+      },
+      {
+        "id": "demandValue",
+        "label": "Validated demand or internal adoption",
+        "type": "select",
+        "options": [
+          {
+            "value": "0",
+            "label": "0 — Unproven / absent"
+          },
+          {
+            "value": "1",
+            "label": "1 — Weak"
+          },
+          {
+            "value": "2",
+            "label": "2 — Partial"
+          },
+          {
+            "value": "3",
+            "label": "3 — Strong"
+          },
+          {
+            "value": "4",
+            "label": "4 — Measured / verified"
+          }
+        ],
+        "default": "2",
+        "help": ""
+      }
+    ]
+  },
+  "discoveryWeights": {
+    "frequency": 20,
+    "impact": 30,
+    "clarity": 20,
+    "data": 20,
+    "owner": 10
+  },
+  "valueWeights": {
+    "economics": 25,
+    "evidence": 20,
+    "differentiation": 20,
+    "feasibility": 15,
+    "maintenance": 10,
+    "demandValue": 10
+  },
+  "thresholds": {
+    "high": 75,
+    "medium": 50
+  },
+  "note": "Author-defined planning weights, not empirical probability or compliance scores."
+}

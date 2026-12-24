@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://capabilitylab.vercel.app/sitemap.xml

@@ -1,0 +1,22 @@
+{
+  "version": "1.0.0",
+  "name": "Capability Lab",
+  "display": "CAPABILITY//LAB",
+  "origin": "https://capabilitylab.vercel.app",
+  "tagline": "Know what to build before you build it.",
+  "theme": {
+    "source": "StackLab capital-stack",
+    "bg": "#080808",
+    "panel": "#111111",
+    "input": "#0C0C0C",
+    "accent": "#00F23D",
+    "text": "#F7F7F4",
+    "muted": "#9A9A95",
+    "rule": "#2A2A2A",
+    "outline": "#F7F7F4",
+    "hover": "#24FF5B",
+    "radius": 0
+  },
+  "article": "https://www.distilledfunding.com/post/private-vs-public-chatgpt-plugins",
+  "video": "https://youtu.be/LrYxrR_79oQ"
+}

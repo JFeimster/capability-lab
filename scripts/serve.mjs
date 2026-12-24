@@ -1,0 +1,12 @@
+import http from 'node:http';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+const root=fileURLToPath(new URL('../site/',import.meta.url));
+const config=JSON.parse(await fs.readFile(new URL('../vercel.json',import.meta.url),'utf8'));
+const headers=Object.fromEntries(config.headers[0].headers.map(h=>[h.key,h.value]));
+headers['Content-Security-Policy']=headers['Content-Security-Policy'].replace("frame-ancestors 'self'","frame-ancestors 'self' http://localhost:* http://127.0.0.1:*");
+const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.js':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.xml':'application/xml; charset=utf-8','.txt':'text/plain; charset=utf-8'};
+const port=Number(process.env.PORT??8080);if(!Number.isInteger(port)||port<1024||port>65535)throw Error('PORT must be 1024–65535.');
+const server=http.createServer(async(req,res)=>{try{if(!['GET','HEAD'].includes(req.method)){res.writeHead(405,{Allow:'GET, HEAD'});return res.end();}const u=new URL(req.url,'http://127.0.0.1');let pathname=decodeURIComponent(u.pathname);if(pathname.includes('\\')||pathname.includes('\0'))throw Error('Bad path');let file=path.resolve(root,'.'+pathname);if(!file.startsWith(root)&&file!==path.resolve(root))throw Error('Bad path');let stat=await fs.stat(file);if(stat.isDirectory()){if(!pathname.endsWith('/')){res.writeHead(308,{Location:pathname+'/'+u.search});return res.end();}file=path.join(file,'index.html');}const real=await fs.realpath(file);if(!real.startsWith(root))throw Error('Bad path');const body=await fs.readFile(real);res.writeHead(200,{...headers,'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});res.end(req.method==='HEAD'?undefined:body);}catch{res.writeHead(404,{'Content-Type':'text/plain; charset=utf-8',...headers});res.end('Not found');}});
+server.listen(port,'127.0.0.1',()=>console.log(`Capability Lab preview: http://127.0.0.1:${port}/ (Ctrl+C to stop)`));

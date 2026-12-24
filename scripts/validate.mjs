@@ -1,0 +1,22 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {fileURLToPath} from 'node:url';
+import {SECTIONS,defaults,makeReport,markdown,importReport} from '../site/assets/js/engine.mjs';
+const root=fileURLToPath(new URL('../',import.meta.url)),site=path.join(root,'site');
+const json=async p=>JSON.parse(await fs.readFile(path.join(site,p),'utf8'));
+const model=await json('data/assessment-model.json'),reg=await json('data/tools.registry.json'),brand=await json('data/brand.json'),assets=await json('data/source-assets.registry.json'),examples=await json('data/use-cases.json');
+assert.equal(brand.origin,'https://capabilitylab.vercel.app');assert.equal(brand.theme.accent,'#00F23D');assert.equal(reg.tools.length,4);assert.equal(new Set(reg.tools.map(t=>t.id)).size,4);assert.equal(new Set(reg.tools.map(t=>t.path)).size,4);assert.equal(examples.examples.length,5);
+for(const section of SECTIONS){const f=model.fields[section];assert(f.length>0);assert.equal(new Set(f.map(x=>x.id)).size,f.length);}
+for(const weights of [model.discoveryWeights,model.valueWeights])assert.equal(Object.values(weights).reduce((a,b)=>a+b,0),100);
+const example=Object.fromEntries(SECTIONS.map(k=>[k,defaults(model,k)]));const report=makeReport(model,'business-case',example);assert(markdown(report,model).includes('$21,875.00'));assert.deepEqual(importReport(model,report),example);
+const files=[];async function walk(dir){for(const e of await fs.readdir(dir,{withFileTypes:true})){const f=path.join(dir,e.name);if(e.isDirectory())await walk(f);else if(e.isFile())files.push(f);else throw Error('Unexpected symlink: '+f);}}await walk(site);
+const routes=['/','/discover/','/distribution/','/value/','/business-case/','/resources/','/embed/','/privacy/'];
+for(const route of routes){const f=path.join(site,route,'index.html');const txt=await fs.readFile(f,'utf8');assert(txt.includes(`<link rel="canonical" href="${brand.origin}${route}">`));assert.equal((txt.match(/<h1(?:\s|>)/g)||[]).length,1,route);assert(txt.includes('id="main"'));assert(!/\son\w+=|<style\b|style="/i.test(txt),'Inline HTML handler/style '+route);}
+for(const t of reg.tools){assert(routes.includes(t.path));assert(t.status==='live'&&t.embed);assert(t.handoff.startsWith('https://stacklab-beta.vercel.app/'));}
+for(const a of assets.assets)await fs.access(path.join(site,a.file));
+for(const f of files.filter(x=>x.endsWith('.html'))){const text=await fs.readFile(f,'utf8');for(const [,url] of text.matchAll(/(?:href|src)="(\/[^"#?]*)(?:[?#][^"]*)?"/g)){let loc=path.join(site,url);if(url.endsWith('/'))loc=path.join(loc,'index.html');await fs.access(loc).catch(()=>{throw Error('Missing reference '+url+' in '+f)});}}
+const sitemap=await fs.readFile(path.join(site,'sitemap.xml'),'utf8');for(const r of routes.filter(x=>x!='/privacy/'))assert(sitemap.includes(`<loc>${brand.origin}${r}</loc>`));assert(!sitemap.includes('/privacy/'));
+for(const f of files.filter(x=>x.endsWith('.json')))JSON.parse(await fs.readFile(f,'utf8'));
+const config=JSON.parse(await fs.readFile(path.join(root,'vercel.json'),'utf8'));assert.deepEqual(config.git.deploymentEnabled,{main:true,'*':false});assert.equal(config.outputDirectory,'dist');assert(config.headers[0].headers.find(x=>x.key==='Content-Security-Policy').value.includes("frame-ancestors 'self'"));
+console.log(`Validation passed: ${routes.length} HTML routes, ${files.length} public files, registries, links, defaults, export round-trip and Vercel configuration.`);

@@ -1,0 +1,23 @@
+{
+  "version": "1.0.0",
+  "assets": [
+    {
+      "file": "/assets/images/article-cover.webp",
+      "source": "https://www.distilledfunding.com/post/private-vs-public-chatgpt-plugins",
+      "original": "private-chatgpt-plugins-thumbnail-v1.png",
+      "alt": "Private versus public ChatGPT plugins editorial artwork"
+    },
+    {
+      "file": "/assets/images/shared-architecture.webp",
+      "source": "https://www.distilledfunding.com/post/private-vs-public-chatgpt-plugins",
+      "original": "plugin-architecture-16x9.webp",
+      "alt": "One backend, two audiences with separate authorization scopes"
+    },
+    {
+      "file": "/assets/images/rollout-roadmap.webp",
+      "source": "https://www.distilledfunding.com/post/private-vs-public-chatgpt-plugins",
+      "original": "plugin-distribution-roadmap-16x9.webp",
+      "alt": "Five-stage private-to-public rollout roadmap"
+    }
+  ]
+}

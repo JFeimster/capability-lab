@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0",
+  "examples": [
+    {
+      "name": "Application preparation assistant",
+      "problem": "Team spends time assembling application checklists and summaries.",
+      "objective": "efficiency",
+      "success": "Minutes saved per package and reviewer correction rate",
+      "risk": "high"
+    },
+    {
+      "name": "Content quality workflow",
+      "problem": "Repeated editing and formatting across channels.",
+      "objective": "efficiency",
+      "success": "Time per approved draft and editorial defect rate",
+      "risk": "moderate"
+    },
+    {
+      "name": "Customer onboarding guide",
+      "problem": "New customers repeatedly ask the same setup questions.",
+      "objective": "experience",
+      "success": "Time to complete onboarding and unresolved questions",
+      "risk": "moderate"
+    },
+    {
+      "name": "Inventory planning helper",
+      "problem": "Recurring stock research and demand estimates delay decisions.",
+      "objective": "growth",
+      "success": "Forecast error and planner time saved",
+      "risk": "moderate"
+    },
+    {
+      "name": "Proprietary resource navigator",
+      "problem": "Staff cannot find approved internal knowledge quickly.",
+      "objective": "differentiation",
+      "success": "Search time and verified answer accuracy",
+      "risk": "high"
+    }
+  ]
+}

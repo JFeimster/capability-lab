@@ -1,0 +1,29 @@
+# Embedding and distribution
+
+Use `/embed/` on the deployed hostname to create a fixed-height iframe or standalone tracked URL. The same route and engine serve standalone and `?embed=1`. Generated links use allowlisted channel names and a fixed intended production domain. Verify hostname and all ancestor origins before distributing. Default CSP does not allow arbitrary partner hosts. For those hosts, use linked artwork or standalone links until deliberately allowlisted and tested.
+
+Recommended placements:
+
+- Private vs Public ChatGPT Plugins article → `/distribution/?embed=1`.
+- AI Agents & Automation Lab → linked `/business-case/`.
+- The Funding Agency Blueprint → `/discover/` or `/value/` standalone link.
+- Funding partners → `/business-case/`, with manual handoff to specialized guardrails and funding preparation resources.
+- Wix pages → iframe HTML or site embed if available. Confirm group surfaces separately; use link fallback by default.
+
+## Optional parent resize listener
+
+The tool sends only `type`, `path` and `height` to a verified parent origin (derived from referrer). Host script must validate origin, source and path. Do not accept wildcard messages. The Wix editor may not allow a custom host listener; fixed height and scrolling remain valid fallbacks.
+
+```js
+const frame = document.querySelector('#capabilitylab-frame');
+window.addEventListener('message', event => {
+  const url = new URL(frame.src);
+  if (event.origin !== url.origin || event.source !== frame.contentWindow) return;
+  const data = event.data;
+  if (data?.type !== 'CAPABILITYLAB_EMBED_HEIGHT' || data.path !== url.pathname ||
+      !Number.isInteger(data.height) || data.height < 100 || data.height > 30000) return;
+  frame.height = data.height + 8;
+});
+```
+
+Add `id="capabilitylab-frame"` to the relevant iframe. Use one listener per intended frame, and verify actual sandbox and ancestor chain. No assessment inputs are transmitted by this protocol. Storage and downloads are often partitioned or restricted in iframes. Open standalone or export/import locally.
