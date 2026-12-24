@@ -102,3 +102,7 @@ See [Phase 03 QA and release notes](docs/PHASE-03-QA.md) for scoped changes, loc
 ## Intelligence library
 
 Browse `/templates/` for 30 searchable starting points and `/industries/` for six industry guides. The generated pages contain static content and link to an explicit template preview in Discovery. See [Intelligence library](docs/INTELLIGENCE-LIBRARY.md) for registry and generation details.
+
+## Knowledge and reference library
+
+Open `/methodology/`, `/playbooks/`, `/glossary/`, `/developers/`, `/changelog/` and `/brand/` for model explanations, implementation guidance, terminology, existing portable contracts, release milestones and approved assets. See `docs/KNOWLEDGE-LIBRARY.md`.

@@ -1,0 +1,40 @@
+{
+  "version": "1.0.0",
+  "releases": [
+    {
+      "id": "intelligence-library",
+      "title": "Intelligence Library",
+      "commit": "68a4300f99b2591a89597360e7ba4f507fdb99a0",
+      "version": "2.0.0",
+      "summary": "Eight generated public pages, 30 searchable templates, six industry guides and explicit template loading in Discovery."
+    },
+    {
+      "id": "phase-04",
+      "title": "Publisher Distribution",
+      "commit": "d6b43e3d0013b39cdf5015880803c6a31401aebf",
+      "version": "2.0.0",
+      "summary": "Publisher center, tracked links, Wix sizing profiles, downloadable kits, local events and manual implementation briefs."
+    },
+    {
+      "id": "phase-03",
+      "title": "Guided Business Case",
+      "commit": "09001d46c7faa2ea5c780ab71ed667ea4b8cd7ae",
+      "version": "2.0.0",
+      "summary": "Six guided steps, explicit skips, editable inputs and executive reporting."
+    },
+    {
+      "id": "phase-02",
+      "title": "Capability Intelligence",
+      "commit": "f17ed8a624a4f416f38433dca777e7bc93a87fd6",
+      "version": "2.0.0",
+      "summary": "Industry templates, opportunity ranking, productization and portable v2 business cases."
+    },
+    {
+      "id": "phase-01c",
+      "title": "Production Engineering",
+      "commit": "9f4fec46ece7f1d6a0e6a903938f56bbd36bb402",
+      "version": "1.0.0",
+      "summary": "Production refinements, export and embed behavior, validation and smoke coverage."
+    }
+  ]
+}

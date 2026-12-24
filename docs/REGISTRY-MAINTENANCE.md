@@ -27,3 +27,7 @@ Run `npm run check` for the engine, registry and build checks. After `npm ci`, r
 When changing sample inputs or claims, check that the result is described as illustrative. State what evidence would support a stronger conclusion and check any changed destination with synthetic data before recording it as verified. A modeled value is a planning estimate. A distribution or funding handoff does not confer eligibility or approval.
 
 The intelligence library registries reference the canonical template, objective and risk IDs. Keep IDs unique and references valid. Run `npm run generate:library` and review generated routes after edits. See [Intelligence library](INTELLIGENCE-LIBRARY.md).
+
+## Knowledge library
+
+`playbooks.registry.json`, `glossary.json` and `release-history.json` are public editorial registries. Keep their static page counterparts synchronized; do not duplicate canonical scoring logic, template definitions or asset ownership. Public schema copies in `site/data/` must match their canonical `docs/` files byte-for-byte. See `docs/KNOWLEDGE-LIBRARY.md`.

@@ -1,0 +1,155 @@
+{
+  "version": "1.0.0",
+  "terms": [
+    {
+      "term": "Acceptance rubric",
+      "category": "Evidence",
+      "definition": "Reviewer-owned criteria for correct, incomplete and unsafe outputs."
+    },
+    {
+      "term": "Action boundary",
+      "category": "Controls",
+      "definition": "The explicit limit on what a capability may do without further approval."
+    },
+    {
+      "term": "Baseline",
+      "category": "Evidence",
+      "definition": "Comparable observations before a pilot, with a defined sample and completion rule."
+    },
+    {
+      "term": "Business capability",
+      "category": "Strategy",
+      "definition": "A repeatable ability to achieve a business outcome, not necessarily a software product."
+    },
+    {
+      "term": "Business case",
+      "category": "Strategy",
+      "definition": "A portable statement of problem, evidence, value, audience, controls and next actions."
+    },
+    {
+      "term": "Capacity value",
+      "category": "Economics",
+      "definition": "Modeled economic value of recovered time; not necessarily realized cash savings."
+    },
+    {
+      "term": "Controlled pilot",
+      "category": "Controls",
+      "definition": "A bounded test with authorized participants after necessary prerequisites are met."
+    },
+    {
+      "term": "Data isolation",
+      "category": "Controls",
+      "definition": "Separating data and permissions so users cannot access unauthorized records."
+    },
+    {
+      "term": "Differentiation",
+      "category": "Strategy",
+      "definition": "Distinct business value relative to available alternatives."
+    },
+    {
+      "term": "Distribution gate",
+      "category": "Controls",
+      "definition": "A prerequisite for expanding access, such as validation, support or tested authorization."
+    },
+    {
+      "term": "Evidence completeness",
+      "category": "Evidence",
+      "definition": "Share of required decision evidence present, current and attributable."
+    },
+    {
+      "term": "External demand",
+      "category": "Strategy",
+      "definition": "Evidence that intended external users need and would use the capability."
+    },
+    {
+      "term": "Feasibility",
+      "category": "Strategy",
+      "definition": "Practical ability to implement and operate the capability within constraints."
+    },
+    {
+      "term": "First-year net capacity value",
+      "category": "Economics",
+      "definition": "Annual gross capacity value less annual operating costs and setup cost."
+    },
+    {
+      "term": "Human review",
+      "category": "Controls",
+      "definition": "An accountable person checks outputs and authorizes consequential actions where required."
+    },
+    {
+      "term": "Local-first assessment",
+      "category": "Controls",
+      "definition": "Assessment processing stays in the browser rather than being submitted to a server."
+    },
+    {
+      "term": "Maintenance economics",
+      "category": "Economics",
+      "definition": "Ongoing cost and effort required to keep a capability reliable and useful."
+    },
+    {
+      "term": "Manual handoff",
+      "category": "Integration",
+      "definition": "Explicit transfer of reviewed assumptions to another tool; not native import compatibility."
+    },
+    {
+      "term": "MCP",
+      "category": "Integration",
+      "definition": "Model Context Protocol; a protocol for connecting model applications to capabilities and data."
+    },
+    {
+      "term": "Opportunity ranking",
+      "category": "Strategy",
+      "definition": "Ordering candidates by recommendation eligibility, weighted score and stable ID."
+    },
+    {
+      "term": "Payback",
+      "category": "Economics",
+      "definition": "Modeled setup cost divided by positive monthly net capacity value."
+    },
+    {
+      "term": "Portable report",
+      "category": "Integration",
+      "definition": "Versioned JSON or human-readable export intended for transfer or review."
+    },
+    {
+      "term": "Productization",
+      "category": "Strategy",
+      "definition": "Turning a validated repeatable capability into a supported offering."
+    },
+    {
+      "term": "Realization",
+      "category": "Economics",
+      "definition": "Percentage of estimated time savings expected to become usable recovered capacity."
+    },
+    {
+      "term": "Risk classification",
+      "category": "Controls",
+      "definition": "A planning assessment of impact and consequences; not a security certification."
+    },
+    {
+      "term": "ROI",
+      "category": "Economics",
+      "definition": "First-year net modeled capacity value divided by first-year cost, expressed as a percentage."
+    },
+    {
+      "term": "Scope separation",
+      "category": "Controls",
+      "definition": "Distinct internal and external data, permissions and functionality boundaries."
+    },
+    {
+      "term": "Synthetic data",
+      "category": "Evidence",
+      "definition": "Artificial examples used for testing without exposing real customer records."
+    },
+    {
+      "term": "Template",
+      "category": "Strategy",
+      "definition": "Editable illustrative starting point, not proof of readiness or demand."
+    },
+    {
+      "term": "Weighted score",
+      "category": "Evidence",
+      "definition": "Sum of each factor weight multiplied by its rating divided by four."
+    }
+  ]
+}

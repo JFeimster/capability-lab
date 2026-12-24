@@ -1,0 +1,120 @@
+{
+  "version": "1.0.0",
+  "status": "illustrative",
+  "sourceTemplateRegistry": "industry-templates.v2.json",
+  "sourceMetricRegistry": "success-metrics.registry.json",
+  "playbooks": [
+    {
+      "id": "baseline-pilot",
+      "title": "Measured workflow pilot",
+      "templateId": "meeting-to-action",
+      "industryId": "smb",
+      "metricId": "cycle-time",
+      "steps": [
+        "Choose one recurring task and document start and completion criteria.",
+        "Measure comparable baseline time and reviewer corrections.",
+        "Use synthetic or redacted examples to prototype a narrow draft workflow.",
+        "Compare the reviewed outputs against the baseline; revise or stop if quality falls."
+      ],
+      "stopCondition": "Stop when the workflow cannot be reviewed or measured."
+    },
+    {
+      "id": "knowledge-control",
+      "title": "Restricted knowledge navigator",
+      "templateId": "proprietary-resource-navigator",
+      "industryId": "smb",
+      "metricId": "source-freshness",
+      "steps": [
+        "Inventory approved sources and assign source owners.",
+        "Define authorized users and separate restricted content.",
+        "Test answer accuracy and missing-source behavior using synthetic prompts.",
+        "Require review of unsupported answers before expanding access."
+      ],
+      "stopCondition": "Do not expose confidential materials or treat private visibility as security."
+    },
+    {
+      "id": "agency-quality",
+      "title": "Agency deliverable quality pilot",
+      "templateId": "content-quality-workflow",
+      "industryId": "agency",
+      "metricId": "first-pass-quality",
+      "steps": [
+        "Define a reviewer-owned acceptance rubric.",
+        "Sample comparable drafts and label material errors.",
+        "Test assistance on permissioned examples; retain approval before delivery.",
+        "Track first-pass acceptance and correction effort."
+      ],
+      "stopCondition": "Never bypass client confidentiality or delivery approval."
+    },
+    {
+      "id": "professional-review",
+      "title": "Professional services document review",
+      "templateId": "document-completeness",
+      "industryId": "professional",
+      "metricId": "evidence-completeness",
+      "steps": [
+        "Define required documents and explicit unknown states.",
+        "Use a redacted or synthetic sample.",
+        "Produce a missing-item checklist with traceable references.",
+        "Have the accountable reviewer validate findings before client use."
+      ],
+      "stopCondition": "Do not treat a checklist as professional advice or a final decision."
+    },
+    {
+      "id": "commerce-returns",
+      "title": "E-commerce returns analysis",
+      "templateId": "returns-analysis",
+      "industryId": "ecommerce",
+      "metricId": "decision-accuracy",
+      "steps": [
+        "Define the return categories and observation window.",
+        "Remove customer identifiers from the evaluation set.",
+        "Compare classifications with labeled examples and examine exceptions.",
+        "Use verified patterns to propose a reversible workflow improvement."
+      ],
+      "stopCondition": "Do not automatically deny refunds or make customer decisions."
+    },
+    {
+      "id": "funding-preparation",
+      "title": "Funding preparation assistant",
+      "templateId": "application-preparation-assistant",
+      "industryId": "funding",
+      "metricId": "missing-information",
+      "steps": [
+        "Define required preparation information without collecting live applicant records.",
+        "Use synthetic examples to identify missing items and source dates.",
+        "Keep output in a reviewer-controlled preparation state.",
+        "Transfer only reviewed, authorized material through existing channels."
+      ],
+      "stopCondition": "No underwriting, eligibility, pricing or approval decisions."
+    },
+    {
+      "id": "product-release",
+      "title": "Software release documentation",
+      "templateId": "release-documentation",
+      "industryId": "software",
+      "metricId": "escaped-defects",
+      "steps": [
+        "Identify approved change records and the release owner.",
+        "Draft release notes from traceable, permissioned inputs.",
+        "Review missing or inaccurate claims against the release scope.",
+        "Publish only through the existing human-approved release process."
+      ],
+      "stopCondition": "Do not publish or deploy from an assessment."
+    },
+    {
+      "id": "commercial-validation",
+      "title": "Controlled productization pilot",
+      "templateId": "productization-assessment",
+      "industryId": "software",
+      "metricId": "adoption-and-maintenance",
+      "steps": [
+        "Verify repeated internal use and ownership.",
+        "Gather independent evidence of external demand.",
+        "Define separated access scopes, support obligations and maintenance costs.",
+        "Use a bounded authorized pilot before considering wider distribution."
+      ],
+      "stopCondition": "No public candidate for high-risk work; independent platform review remains necessary."
+    }
+  ]
+}

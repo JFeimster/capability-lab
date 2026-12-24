@@ -1,0 +1,292 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Portable manual implementation brief",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "kind": {
+      "const": "capability-implementation-brief"
+    },
+    "source": {
+      "const": "capability-lab"
+    },
+    "generatedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "capability": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "objective": {
+          "type": "string",
+          "enum": [
+            "efficiency",
+            "growth",
+            "experience",
+            "differentiation"
+          ]
+        },
+        "problem": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500,
+          "pattern": "\\S"
+        },
+        "successMetric": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "name",
+        "objective",
+        "problem",
+        "successMetric"
+      ],
+      "additionalProperties": false
+    },
+    "distribution": {
+      "type": "object",
+      "properties": {
+        "audience": {
+          "type": "string",
+          "enum": [
+            "internal",
+            "partners",
+            "public"
+          ]
+        },
+        "recommendedStage": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "blockers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "pattern": "\\S"
+          }
+        }
+      },
+      "required": [
+        "audience",
+        "recommendedStage",
+        "blockers"
+      ],
+      "additionalProperties": false
+    },
+    "economics": {
+      "type": "object",
+      "properties": {
+        "assumptions": {
+          "type": "object",
+          "properties": {
+            "people": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "minutes": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 1440
+            },
+            "days": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 366
+            },
+            "realization": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "rate": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            "monthly": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000000
+            },
+            "setup": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000000
+            },
+            "evidence": {
+              "type": "string",
+              "enum": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ]
+            },
+            "differentiation": {
+              "type": "string",
+              "enum": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ]
+            },
+            "feasibility": {
+              "type": "string",
+              "enum": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ]
+            },
+            "maintenance": {
+              "type": "string",
+              "enum": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ]
+            },
+            "demandValue": {
+              "type": "string",
+              "enum": [
+                "0",
+                "1",
+                "2",
+                "3",
+                "4"
+              ]
+            }
+          },
+          "required": [
+            "people",
+            "minutes",
+            "days",
+            "realization",
+            "rate",
+            "monthly",
+            "setup",
+            "evidence",
+            "differentiation",
+            "feasibility",
+            "maintenance",
+            "demandValue"
+          ],
+          "additionalProperties": false
+        },
+        "annualRecoveredHours": {
+          "type": "number",
+          "minimum": 0
+        },
+        "annualNetCapacityValue": {
+          "type": "number"
+        },
+        "firstYearNetCapacityValue": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "assumptions",
+        "annualRecoveredHours",
+        "annualNetCapacityValue",
+        "firstYearNetCapacityValue"
+      ],
+      "additionalProperties": false
+    },
+    "controls": {
+      "type": "object",
+      "properties": {
+        "risk": {
+          "type": "string",
+          "enum": [
+            "low",
+            "moderate",
+            "high"
+          ]
+        },
+        "humanReviewRequired": {
+          "type": "boolean"
+        },
+        "syntheticDataOnly": {
+          "const": true
+        }
+      },
+      "required": [
+        "risk",
+        "humanReviewRequired",
+        "syntheticDataOnly"
+      ],
+      "additionalProperties": false
+    },
+    "handoff": {
+      "type": "object",
+      "properties": {
+        "targetId": {
+          "enum": [
+            "workflow",
+            "plugins",
+            "economics",
+            "permissions",
+            "readiness",
+            "advisor",
+            "funding-checklist",
+            "funding-explorer"
+          ]
+        },
+        "mode": {
+          "const": "manual"
+        }
+      },
+      "required": [
+        "targetId",
+        "mode"
+      ],
+      "additionalProperties": false
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 1000,
+        "pattern": "\\S"
+      },
+      "maxItems": 50
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "kind",
+    "source",
+    "generatedAt",
+    "capability",
+    "distribution",
+    "economics",
+    "controls",
+    "handoff",
+    "limitations"
+  ],
+  "additionalProperties": false
+}

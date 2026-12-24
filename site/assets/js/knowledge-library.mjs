@@ -1,0 +1,4 @@
+const form=document.getElementById('knowledge-filter');
+if(form){const search=document.getElementById('knowledge-search'),category=document.getElementById('knowledge-category'),count=document.getElementById('knowledge-count'),empty=document.getElementById('knowledge-empty'),entries=[...document.querySelectorAll('[data-knowledge-entry]')];
+const update=()=>{const words=search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);let visible=0;for(const entry of entries){const match=(!category.value||entry.dataset.category===category.value)&&words.every(word=>entry.textContent.toLowerCase().includes(word));entry.hidden=!match;if(match)visible++;}count.textContent=`${visible} of ${entries.length} terms`;empty.hidden=visible!==0;};
+form.addEventListener('submit',e=>e.preventDefault());form.addEventListener('input',update);form.addEventListener('reset',()=>queueMicrotask(update));form.hidden=false;update();}
