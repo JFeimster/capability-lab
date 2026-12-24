@@ -12,6 +12,8 @@ The shipped data lives under `site/data/`. Every file there is public. Use synth
 
 The tool directory and embed generator also use `tools.registry.json`, and older pages and engine output contain their own links. If a destination changes, search for the old URL and check each affected surface. For Stack Economics, convert people × working days ÷ 12 to monthly user-days, use minutes per user-day and apply realization once. A reachable URL alone does not confirm that the target accepts the intended inputs.
 
+`example-cases.json` supplies the worked examples page. Keep its IDs unique and stable and its descriptions fictional. The page calculates USD outcomes from the seven Value Scorecard inputs with the shared engine. Adjust the assumptions in the registry and review the rendered outcomes alongside the case's stated limitations and next step.
+
 ## IDs and versions
 
 Use stable IDs when editing labels or guidance. Saved v2 reports reference template IDs, which both the importer and `docs/business-case.v2.schema.json` check. If an ID must change or be retired, plan compatibility for old reports and check the schema, registry references and fixtures together. Reordering a legacy example also requires reviewing any `legacyExampleIndex` references.

@@ -1,0 +1,36 @@
+{
+  "version": "1.0.0",
+  "currency": "USD",
+  "cases": [
+    {
+      "id": "editorial-review",
+      "title": "Editorial review checklist",
+      "problem": "A fictional editorial team repeats the same formatting and link checks before every newsletter send.",
+      "discovery": "An editor owns a written checklist and can measure review time and missed defects. The workflow can prepare a checklist for review while the editor keeps control of publishing.",
+      "distribution": "Start with a private prototype using sample drafts. Keep the pilot inside the editorial team until reviewers agree the checklist catches the right defects.",
+      "value": {"people": 4, "minutes": 15, "days": 220, "realization": 60, "rate": 45, "monthly": 100, "setup": 1500},
+      "limitation": "The time estimate assumes some drafts need extra review. Even if time is recovered, the team still needs a plan to use that capacity.",
+      "nextStep": "Time ten sample drafts with and without the checklist. Compare reviewer corrections and minutes per approved draft before expanding the pilot."
+    },
+    {
+      "id": "partner-onboarding",
+      "title": "Partner onboarding guide",
+      "problem": "A fictional software team answers the same setup questions for each new implementation partner.",
+      "discovery": "The support lead can maintain a guide based on approved instructions. Setup completion and unresolved questions are measurable, but partner demand has yet to be confirmed.",
+      "distribution": "Prototype internally first. Consider a controlled pilot with named partners after testing access, separating partner content from internal notes and assigning support ownership.",
+      "value": {"people": 3, "minutes": 18, "days": 200, "realization": 50, "rate": 50, "monthly": 175, "setup": 3000},
+      "limitation": "The estimate covers staff time spent on recurring questions. It excludes partner time, new sales and support costs beyond the stated assumptions.",
+      "nextStep": "Measure recurring setup questions during a baseline period. Narrow the prototype to the questions that consume the most time and test it with synthetic accounts."
+    },
+    {
+      "id": "internal-knowledge-search",
+      "title": "Internal knowledge search",
+      "problem": "A fictional operations team searches several folders to find the current version of internal procedures.",
+      "discovery": "Search is frequent, but document ownership and permissions differ across folders. A reviewer must confirm that each suggested source is current and accessible to the intended staff.",
+      "distribution": "Keep the work restricted to a private prototype with synthetic documents. Resolve source ownership, access and review before connecting any internal collection.",
+      "value": {"people": 6, "minutes": 12, "days": 220, "realization": 40, "rate": 55, "monthly": 200, "setup": 4800},
+      "limitation": "The scenario assumes staff recover some search time even after checking citations. The value estimate excludes the cost of sorting out permissions and outdated documents.",
+      "nextStep": "Assign an owner to one low-risk document collection and run timed searches with verified answers. Revisit the scope and budget after measuring search accuracy and review effort."
+    }
+  ]
+}

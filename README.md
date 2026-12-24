@@ -35,6 +35,7 @@ Do not use `file://` to open the HTML: ES modules and JSON fetch require an HTTP
 | `/value/` | Annual recovered hours, capacity value, operating and development costs, first-year modeled ROI, value-based payback, strategic score and prerequisites |
 | `/business-case/` | Consolidated inputs and output, conflicting-assumption flags, implementation handoffs |
 | `/how-it-works/` | Guide to the four tools, interpreting scores, and handling reports |
+| `/examples/` | Fictional cases with distribution choices, modeled value, limits, and pilot steps |
 | `/resources/` | Existing article/video/artwork and specialist tools |
 | `/embed/` | Allowlisted tool/channel selection, tracked links, iframe HTML and community link fallback |
 | `/privacy/` | Data handling and educational limitations |
