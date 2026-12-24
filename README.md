@@ -1,3 +1,5 @@
+<img width="1200" height="825" alt="screenshot-v1" src="https://github.com/user-attachments/assets/59e8c95f-e349-4618-a249-12a6e976001d" />
+
 # CAPABILITY//LAB — v1.0.0 / Phase 01
 
 **Know what to build before you build it.**
