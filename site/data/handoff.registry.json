@@ -1,0 +1,118 @@
+{
+  "version": "1.0.0",
+  "status": "proposed",
+  "mode": "manual",
+  "nativeImport": false,
+  "targets": [
+    {
+      "id": "workflow",
+      "url": "https://stacklab-beta.vercel.app/workflows/",
+      "label": "Workflow Forge",
+      "sourceFields": [
+        "discover.name",
+        "discover.problem",
+        "discover.objective",
+        "discover.success",
+        "discover.risk",
+        "discover.review"
+      ],
+      "instructions": "Manual workflow title, problem, goal, metric and review requirements",
+      "verification": "source-documented route; receiving UI and runtime mapping require Codex verification"
+    },
+    {
+      "id": "plugins",
+      "url": "https://stacklab-beta.vercel.app/plugins/",
+      "label": "Plugin Blueprint",
+      "sourceFields": [
+        "discover.name",
+        "discover.problem",
+        "distribution.audience",
+        "distribution.proprietary",
+        "distribution.access",
+        "distribution.oversight"
+      ],
+      "instructions": "Manual blueprint purpose, intended users, restricted inputs and approval controls",
+      "verification": "source-documented route; receiving UI and runtime mapping require Codex verification"
+    },
+    {
+      "id": "economics",
+      "url": "https://stacklab-beta.vercel.app/roi/",
+      "label": "Stack Economics",
+      "sourceFields": [
+        "value.people",
+        "value.minutes",
+        "value.days",
+        "value.realization",
+        "value.rate",
+        "value.monthly",
+        "value.setup"
+      ],
+      "instructions": "Monthly volume conversion: people × days / 12 user-days per month, minutes per user-day; do not multiply realization twice",
+      "verification": "source-documented route; receiving UI and runtime mapping require Codex verification"
+    },
+    {
+      "id": "permissions",
+      "url": "https://stacklab-beta.vercel.app/permissions/",
+      "label": "Permission Guard",
+      "sourceFields": [
+        "discover.risk",
+        "discover.review",
+        "distribution.consequential",
+        "distribution.oversight",
+        "distribution.proprietary"
+      ],
+      "instructions": "Manual risk and permission review; no native artifact",
+      "verification": "source-documented route; receiving UI and runtime mapping require Codex verification"
+    },
+    {
+      "id": "readiness",
+      "url": "https://stacklab-beta.vercel.app/readiness/",
+      "label": "Stack Readiness",
+      "sourceFields": [
+        "discover.clarity",
+        "discover.data",
+        "discover.owner",
+        "value.evidence",
+        "value.feasibility",
+        "value.maintenance"
+      ],
+      "instructions": "Evidence and unresolved prerequisites, not a score conversion",
+      "verification": "source-documented route; receiving UI and runtime mapping require Codex verification"
+    },
+    {
+      "id": "advisor",
+      "url": "https://stacklab-beta.vercel.app/advisor/",
+      "label": "Stack Advisor",
+      "sourceFields": [
+        "discover.name",
+        "discover.problem",
+        "discover.objective",
+        "distribution.audience"
+      ],
+      "instructions": "Manual architecture planning context",
+      "verification": "source-documented route; receiving UI and runtime mapping require Codex verification"
+    },
+    {
+      "id": "funding-checklist",
+      "url": "https://ai-funding-prep-lab.vercel.app/document-checklist/",
+      "label": "Document Checklist",
+      "sourceFields": [
+        "discover.problem",
+        "discover.success"
+      ],
+      "instructions": "Use synthetic checklist; no applicant records",
+      "verification": "source-documented route; receiving UI and runtime mapping require Codex verification"
+    },
+    {
+      "id": "funding-explorer",
+      "url": "https://ai-funding-prep-lab.vercel.app/financing-explorer/",
+      "label": "Financing Explorer",
+      "sourceFields": [
+        "discover.problem",
+        "discover.success"
+      ],
+      "instructions": "Research financing options; independent verification, no approval inference",
+      "verification": "source-documented route; receiving UI and runtime mapping require Codex verification"
+    }
+  ]
+}

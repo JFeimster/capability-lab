@@ -1,0 +1,45 @@
+{
+  "version": "1.0.0",
+  "status": "proposed",
+  "ratingScale": {
+    "min": 0,
+    "max": 4,
+    "labels": [
+      "Absent / unknown",
+      "Weak / anecdotal",
+      "Partial / documented",
+      "Strong / tested",
+      "Validated / measured"
+    ]
+  },
+  "weights": {
+    "adoption": 20,
+    "repeatability": 15,
+    "externalDemand": 20,
+    "differentiation": 15,
+    "supportReadiness": 10,
+    "maintenanceEconomics": 20
+  },
+  "thresholds": {
+    "high": 75,
+    "medium": 50
+  },
+  "minimums": {
+    "externalDemand": 2,
+    "publicSupportReadiness": 3,
+    "publicMaintenanceEconomics": 3
+  },
+  "gates": {
+    "requireExistingDistributionEvaluation": true,
+    "requireDiscoveryPrerequisites": true,
+    "highRiskMode": "human-led-draft-only",
+    "noPublicCandidateForHighRisk": true,
+    "controlledAudience": "partners",
+    "noStageFiveApproval": true
+  },
+  "rounding": "round half up to one decimal",
+  "limitations": [
+    "Commercial readiness heuristic; no platform approval or security certification.",
+    "Demand is not downloads alone."
+  ]
+}

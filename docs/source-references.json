@@ -1,0 +1,47 @@
+{
+  "reviewDate": "2026-12-24",
+  "repository": "JFeimster/capability-lab",
+  "issue": "https://github.com/JFeimster/capability-lab/issues/8",
+  "sources": [
+    {
+      "path": "site/data/assessment-model.json",
+      "blobSha": "fff6b102545adc1aeb6bf3462df44f3a80668f80",
+      "url": "https://github.com/JFeimster/capability-lab/blob/main/site/data/assessment-model.json"
+    },
+    {
+      "path": "site/data/use-cases.json",
+      "blobSha": "fca86a47033ee52f711dd41daff42872ee236733",
+      "url": "https://github.com/JFeimster/capability-lab/blob/main/site/data/use-cases.json"
+    },
+    {
+      "path": "site/assets/js/engine.mjs",
+      "blobSha": "56c9ef53ebbf818d8985c8e3540737a6e6f63ebc",
+      "url": "https://github.com/JFeimster/capability-lab/blob/main/site/assets/js/engine.mjs"
+    },
+    {
+      "path": "site/assets/js/app.mjs",
+      "blobSha": "1b9b858d1dbbd083b706ccec44cd85ba46226ab8",
+      "url": "https://github.com/JFeimster/capability-lab/blob/main/site/assets/js/app.mjs"
+    },
+    {
+      "path": "docs/MODEL.md",
+      "blobSha": "90b2ce694e57c50cba1c9afdd331cbb9d7a9877e",
+      "url": "https://github.com/JFeimster/capability-lab/blob/main/docs/MODEL.md"
+    },
+    {
+      "path": "site/data/tools.registry.json",
+      "blobSha": "566ad49e3d3b73412823741b9637a853a5869774",
+      "url": "https://github.com/JFeimster/capability-lab/blob/main/site/data/tools.registry.json"
+    }
+  ],
+  "related": [
+    "https://github.com/JFeimster/stacklab/blob/main/docs/ARCHITECTURE.md",
+    "https://github.com/JFeimster/ai-funding-prep-lab/blob/main/README.md",
+    "https://www.distilledfunding.com/post/private-vs-public-chatgpt-plugins",
+    "https://youtu.be/LrYxrR_79oQ"
+  ],
+  "limitations": [
+    "Blob hashes identify inspected files, not a verified production deployment. Recheck current local source after Batch 01C release.",
+    "StackLab mappings are manual semantic mappings, not verified native input field names."
+  ]
+}

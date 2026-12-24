@@ -89,3 +89,13 @@ if ($LASTEXITCODE -ne 0) { throw 'Push failed. Diagnose before retrying.' }
 ## Boundaries
 
 No business data is sent to StackLab. Its native workspace accepts its own versioned artifacts and backups; use the portable Capability Lab Markdown/JSON business case as a **manual handoff**, not a StackLab import file. No external plugin packaging, publishing, or account action is performed. Weighted scores are authored planning heuristics, not empirically calibrated. Capacity value is not cash savings, forecast revenue, eligibility, or an approval decision. No trademark or hostname clearance has been conducted. The fonts are declared with the same family hierarchy as StackLab, but use locally available system fallbacks (no remote font service, no bundled font binaries). Windows PowerShell and browser/Wix acceptance must be verified on the intended machine.
+
+## Phase 02 capability intelligence
+
+The Business Case includes 30 illustrative industry templates, a comparison of up to 50 opportunities, and an independent productization assessment. Discovery also offers the template library. Templates are editable starting points, not evidence or permission to use sensitive data. Loading one resets review and distribution controls, and restores illustrative economics in the Business Case; review every assumption. Ratings range from unknown (0) to measured (4); recommendations are heuristics and prerequisites and risk gates take precedence over scores. External candidacy is a planning recommendation, not an approval.
+
+Consolidated cases with Phase 02 inputs export as `capability-lab-report` schema 2.0.0. Module reports and cases without extensions remain v1; the Business Case also offers a v1 compatibility export that omits Phase 02 inputs. Imports validate inputs and recompute results locally. A v1 full-case import clears extension data, and a module import clears the selected candidate and productization conclusion. Session drafts remain local to the browser tab; JSON export is the manual fallback if session storage is unavailable. Reports may contain sensitive text, so redact before sharing.
+
+Handoff links and the copyable assumptions are manual: no assessment is sent to StackLab and no native workspace import is claimed. For Stack Economics, use people × working days / 12 as monthly user-days, minutes per user-day as minutes per task, and apply realization once; fractional monthly volumes may be rounded by the receiving tool. Review limits and inputs in the receiving tool.
+
+Schemas for consolidated reports and optional implementation briefs are in `docs/`. The supplied Phase 02 fixture tests exercise the application engine; `npm run check` runs those alongside the existing regression suite and build.

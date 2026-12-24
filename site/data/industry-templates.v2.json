@@ -1,0 +1,812 @@
+{
+  "version": "2.0.0",
+  "status": "proposed",
+  "industries": [
+    {
+      "id": "smb",
+      "name": "General SMB operations"
+    },
+    {
+      "id": "agency",
+      "name": "Agencies & marketing"
+    },
+    {
+      "id": "professional",
+      "name": "Professional services"
+    },
+    {
+      "id": "ecommerce",
+      "name": "E-commerce"
+    },
+    {
+      "id": "funding",
+      "name": "Funding operations"
+    },
+    {
+      "id": "software",
+      "name": "Software & product businesses"
+    }
+  ],
+  "templates": [
+    {
+      "id": "proprietary-resource-navigator",
+      "industry": "smb",
+      "legacyExampleIndex": 4,
+      "editable": true,
+      "illustrative": true,
+      "discovery": {
+        "name": "Proprietary resource navigator",
+        "problem": "Staff cannot find approved internal knowledge quickly.",
+        "objective": "differentiation",
+        "success": "Search time and verified answer accuracy",
+        "risk": "high"
+      },
+      "suggestedOwner": "Operations owner",
+      "syntheticInputs": "Approved knowledge index and permission map",
+      "evidenceRequired": "Timed search tasks with verified answers",
+      "prerequisites": [
+        "Approved sources; role-based access; reviewer",
+        "Define a measured baseline and acceptance threshold before the pilot."
+      ],
+      "actionBoundary": "No confidential source material in demo",
+      "defaultReview": "unknown",
+      "defaultAudience": "internal",
+      "handoffId": "workflow",
+      "source": "phase01-existing"
+    },
+    {
+      "id": "customer-onboarding-guide",
+      "industry": "smb",
+      "legacyExampleIndex": 2,
+      "editable": true,
+      "illustrative": true,
+      "discovery": {
+        "name": "Customer onboarding guide",
+        "problem": "New customers repeatedly ask the same setup questions.",
+        "objective": "experience",
+        "success": "Time to complete onboarding and unresolved questions",
+        "risk": "moderate"
+      },
+      "suggestedOwner": "Customer success owner",
+      "syntheticInputs": "Approved onboarding checklist and FAQs",
+      "evidenceRequired": "Onboarding completion time and unresolved questions",
+      "prerequisites": [
+        "Named reviewer; escalation route",
+        "Define a measured baseline and acceptance threshold before the pilot."
+      ],
+      "actionBoundary": "No autonomous account changes",
+      "defaultReview": "unknown",
+      "defaultAudience": "internal",
+      "handoffId": "workflow",
+      "source": "phase01-existing"
+    },
+    {
+      "id": "invoice-exception-review",
+      "industry": "smb",
+      "legacyExampleIndex": null,
+      "editable": true,
+      "illustrative": true,
+      "discovery": {
+        "name": "Invoice exception review",
+        "problem": "Staff manually identify discrepancies across invoice records.",
+        "objective": "efficiency",
+        "success": "Minutes per reviewed exception and missed discrepancy rate",
+        "risk": "high"
+      },
+      "suggestedOwner": "Finance operations owner",
+      "syntheticInputs": "Synthetic invoices and matching rules",
+      "evidenceRequired": "Sample labeled exceptions and reviewer corrections",
+      "prerequisites": [
+        "Document exception rules; authorized access",
+        "Define a measured baseline and acceptance threshold before the pilot."
+      ],
+      "actionBoundary": "No payments or accounting postings",
+      "defaultReview": "unknown",
+      "defaultAudience": "internal",
+      "handoffId": "permissions",
+      "source": "authored-proposal"
+    },
+    {
+      "id": "meeting-to-action",
+      "industry": "smb",
+      "legacyExampleIndex": null,
+      "editable": true,
+      "illustrative": true,
+      "discovery": {
+        "name": "Meeting-to-action workflow",
+        "problem": "Action items are repeatedly lost between meetings and follow-up.",
+        "objective": "efficiency",
+        "success": "Time to reviewed action list and missed action count",
+        "risk": "low"
+      },
+      "suggestedOwner": "Operations coordinator",
+      "syntheticInputs": "Synthetic meeting notes and task taxonomy",
+      "evidenceRequired": "Compare approved summaries to meeting notes",
+      "prerequisites": [
+        "Participant consent and review process",
+        "Define a measured baseline and acceptance threshold before the pilot."
+      ],
+      "actionBoundary": "No automatic messages or task writes",
+      "defaultReview": "unknown",
+      "defaultAudience": "internal",
+      "handoffId": "workflow",
+      "source": "authored-proposal"
+    },
+    {
+      "id": "sop-quality-review",
+      "industry": "smb",
+      "legacyExampleIndex": null,
+      "editable": true,
+      "illustrative": true,
+      "discovery": {
+        "name": "SOP quality reviewer",
+        "problem": "Process documents drift from approved operating instructions.",
+        "objective": "differentiation",
+        "success": "Reviewed defects per SOP and editing time",
+        "risk": "moderate"
+      },
+      "suggestedOwner": "Process owner",
+      "syntheticInputs": "Approved example SOP and checklist",
+      "evidenceRequired": "Human-labeled defects and false positives",
+      "prerequisites": [
+        "Versioned authoritative instructions",
+        "Define a measured baseline and acceptance threshold before the pilot."
+      ],
+      "actionBoundary": "No automatic policy changes",
+      "defaultReview": "unknown",
+      "defaultAudience": "internal",
+      "handoffId": "workflow",
+      "source": "authored-proposal"
+    },
+    {
+      "id": "content-quality-workflow",
+      "industry": "agency",
+      "legacyExampleIndex": 1,
+      "editable": true,
+      "illustrative": true,
+      "discovery": {
+        "name": "Content quality workflow",
+        "problem": "Repeated editing and formatting across channels.",
+        "objective": "efficiency",
+        "success": "Time per approved draft and editorial defect rate",
+        "risk": "moderate"
+      },
+      "suggestedOwner": "Editorial lead",
+      "syntheticInputs": "Approved style guide and synthetic drafts",
+      "evidenceRequired": "Time per approved draft and editorial defect rate",
+      "prerequisites": [
+        "Editorial approval and source checks",
+        "Define a measured baseline and acceptance threshold before the pilot."
+      ],
+      "actionBoundary": "No automatic publication",
+      "defaultReview": "unknown",
+      "defaultAudience": "internal",
+      "handoffId": "workflow",
+      "source": "phase01-existing"
+    },
+    {
+      "id": "client-intake",
+      "industry": "agency",
+      "legacyExampleIndex": null,
+      "editable": true,
+      "illustrative": true,
+      "discovery": {
+        "name": "Client intake assistant",
+        "problem": "Agency staff repeatedly organize incomplete project briefs.",
+        "objective": "efficiency",
+        "success": "Minutes per complete reviewed brief and missing-field rate",
+        "risk": "moderate"
+      },
+      "suggestedOwner": "Account lead",
+      "syntheticInputs": "Synthetic intake briefs and required fields",
+      "evidenceRequired": "Compare reviewer corrections and turnaround",
+      "prerequisites": [
+        "Consent; approved intake schema",
+        "Define a measured baseline and acceptance threshold before the pilot."
+      ],
+      "actionBoundary": "No client PII in examples",
+      "defaultReview": "unknown",
+      "defaultAudience": "internal",
+      "handoffId": "workflow",
+      "source": "authored-proposal"
+    },
+    {
+      "id": "campaign-briefing",
+      "industry": "agency",
+      "legacyExampleIndex": null,
+      "editable": true,
+      "illustrative": true,
+      "discovery": {
+        "name": "Campaign performance briefing",
+        "problem": "Analysts repeatedly reconcile campaign summaries for reviews.",
+        "objective": "growth",
+        "success": "Time per verified briefing and reconciliation errors",
+        "risk": "moderate"
+      },
+      "suggestedOwner": "Campaign lead",
+      "syntheticInputs": "Synthetic campaign metrics and definitions",
+      "evidenceRequired": "Compare briefing to source totals",
+      "prerequisites": [
+        "Metric definitions and source dates",
+        "Define a measured baseline and acceptance threshold before the pilot."
+      ],
+      "actionBoundary": "No autonomous ad spend changes",
+      "defaultReview": "unknown",
+      "defaultAudience": "internal",
+      "handoffId": "economics",
+      "source": "authored-proposal"
+    },
+    {
+      "id": "proposal-preparation",
+      "industry": "agency",
+      "legacyExampleIndex": null,
+      "editable": true,
+      "illustrative": true,
+      "discovery": {
+        "name": "Proposal preparation assistant",
+        "problem": "Sales staff recreate standard proposal sections and assumptions.",
+        "objective": "efficiency",
+        "success": "Minutes per approved proposal and correction rate",
+        "risk": "moderate"
+      },
+      "suggestedOwner": "Sales lead",
+      "syntheticInputs": "Approved proposal templates and synthetic scope",
+      "evidenceRequired": "Review price/scope discrepancies",
+      "prerequisites": [
+        "Approved pricing and review authority",
+        "Define a measured baseline and acceptance threshold before the pilot."
+      ],
+      "actionBoundary": "No automatic offers or sending",
+      "defaultReview": "unknown",
+      "defaultAudience": "internal",
+      "handoffId": "workflow",
+      "source": "authored-proposal"
+    },
+    {
+      "id": "client-reporting",
+      "industry": "agency",
+      "legacyExampleIndex": null,
+      "editable": true,
+      "illustrative": true,
+      "discovery": {
+        "name": "Client reporting assistant",
+        "problem": "Recurring reports require repetitive formatting and verification.",
+        "objective": "experience",
+        "success": "Time per approved report and unresolved errors",
+        "risk": "moderate"
+      },
+      "suggestedOwner": "Reporting lead",
+      "syntheticInputs": "Synthetic reports and approved reporting definitions",
+      "evidenceRequired": "Compare reports to source records",
+      "prerequisites": [
+        "Review and confidentiality boundaries",
+        "Define a measured baseline and acceptance threshold before the pilot."
+      ],
+      "actionBoundary": "No unreviewed client delivery",
+      "defaultReview": "unknown",
+      "defaultAudience": "internal",
+      "handoffId": "workflow",
+      "source": "authored-proposal"
+    },
+    {
+      "id": "engagement-scoping",
+      "industry": "professional",
+      "legacyExampleIndex": null,
+      "editable": true,
+      "illustrative": true,
+      "discovery": {
+        "name": "Engagement scoping assistant",
+        "problem": "Teams repeatedly convert discovery notes into draft scopes.",
+        "objective": "efficiency",
+        "success": "Time per approved scope and omissions",
+        "risk": "moderate"
+      },
+      "suggestedOwner": "Engagement manager",
+      "syntheticInputs": "Synthetic discovery notes and scope template",
+      "evidenceRequired": "Reviewed scope comparisons",
+      "prerequisites": [
+        "Review scope and exclusions",
+        "Define a measured baseline and acceptance threshold before the pilot."
+      ],
+      "actionBoundary": "No binding commitments",
+      "defaultReview": "unknown",
+      "defaultAudience": "internal",
+      "handoffId": "workflow",
+      "source": "authored-proposal"
+    },
+    {
+      "id": "document-completeness",
+      "industry": "professional",
+      "legacyExampleIndex": null,
+      "editable": true,
+      "illustrative": true,
+      "discovery": {
+        "name": "Document completeness reviewer",
+        "problem": "Teams manually compare incoming records with required lists.",
+        "objective": "efficiency",
+        "success": "Minutes per reviewed checklist and missed items",
+        "risk": "high"
+      },
+      "suggestedOwner": "Records owner",
+      "syntheticInputs": "Synthetic documents and approved checklist",
+      "evidenceRequired": "Known missing-item fixtures",
+      "prerequisites": [
+        "Access authorization and reviewer",
+        "Define a measured baseline and acceptance threshold before the pilot."
+      ],
+      "actionBoundary": "No real sensitive documents or eligibility decisions",
+      "defaultReview": "unknown",
+      "defaultAudience": "internal",
+      "handoffId": "permissions",
+      "source": "authored-proposal"
+    },
+    {
+      "id": "research-synthesis",
+      "industry": "professional",
+      "legacyExampleIndex": null,
+      "editable": true,
+      "illustrative": true,
+      "discovery": {
+        "name": "Research synthesis workflow",
+        "problem": "Analysts spend time summarizing multiple approved sources.",
+        "objective": "efficiency",
+        "success": "Time per verified synthesis and citation error rate",
+        "risk": "moderate"
+      },
+      "suggestedOwner": "Research lead",
+      "syntheticInputs": "Public or synthetic source set",
+      "evidenceRequired": "Compare assertions to source passages",
+      "prerequisites": [
+        "Citation verification and provenance",
+        "Define a measured baseline and acceptance threshold before the pilot."
+      ],
+      "actionBoundary": "No fabricated evidence",
+      "defaultReview": "unknown",
+      "defaultAudience": "internal",
+      "handoffId": "workflow",
+      "source": "authored-proposal"
+    },
+    {
+      "id": "meeting-preparation",
+      "industry": "professional",
+      "legacyExampleIndex": null,
+      "editable": true,
+      "illustrative": true,
+      "discovery": {
+        "name": "Client meeting preparation",
+        "problem": "Staff repeatedly assemble agendas and background notes.",
+        "objective": "experience",
+        "success": "Prep time and missed agenda items",
+        "risk": "moderate"
+      },
+      "suggestedOwner": "Client service lead",
+      "syntheticInputs": "Synthetic agenda and public background",
+      "evidenceRequired": "Compare reviewed briefs with checklist",
+      "prerequisites": [
+        "Consent and source verification",
+        "Define a measured baseline and acceptance threshold before the pilot."
+      ],
+      "actionBoundary": "No real client records in pilot",
+      "defaultReview": "unknown",
+      "defaultAudience": "internal",
+      "handoffId": "workflow",
+      "source": "authored-proposal"
+    },
+    {
+      "id": "deliverable-quality",
+      "industry": "professional",
+      "legacyExampleIndex": null,
+      "editable": true,
+      "illustrative": true,
+      "discovery": {
+        "name": "Deliverable quality reviewer",
+        "problem": "Reviewers repeat formatting and checklist checks on deliverables.",
+        "objective": "differentiation",
+        "success": "Review time and escaped defect rate",
+        "risk": "moderate"
+      },
+      "suggestedOwner": "Quality lead",
+      "syntheticInputs": "Synthetic deliverables and rubric",
+      "evidenceRequired": "Seed known defects and track false positives",
+      "prerequisites": [
+        "Approved rubric and final review",
+        "Define a measured baseline and acceptance threshold before the pilot."
+      ],
+      "actionBoundary": "No automated professional judgment",
+      "defaultReview": "unknown",
+      "defaultAudience": "internal",
+      "handoffId": "workflow",
+      "source": "authored-proposal"
+    },
+    {
+      "id": "inventory-planning-helper",
+      "industry": "ecommerce",
+      "legacyExampleIndex": 3,
+      "editable": true,
+      "illustrative": true,
+      "discovery": {
+        "name": "Inventory planning helper",
+        "problem": "Recurring stock research and demand estimates delay decisions.",
+        "objective": "growth",
+        "success": "Forecast error and planner time saved",
+        "risk": "moderate"
+      },
+      "suggestedOwner": "Inventory planner",
+      "syntheticInputs": "Synthetic inventory snapshots and demand inputs",
+      "evidenceRequired": "Forecast error and planner time saved",
+      "prerequisites": [
+        "Reconcile data; review forecasts",
+        "Define a measured baseline and acceptance threshold before the pilot."
+      ],
+      "actionBoundary": "No automatic purchasing",
+      "defaultReview": "unknown",
+      "defaultAudience": "internal",
+      "handoffId": "economics",
+      "source": "phase01-existing"
+    },
+    {
+      "id": "listing-quality",
+      "industry": "ecommerce",
+      "legacyExampleIndex": null,
+      "editable": true,
+      "illustrative": true,
+      "discovery": {
+        "name": "Product listing quality reviewer",
+        "problem": "Merchants repeatedly inspect product listing completeness.",
+        "objective": "growth",
+        "success": "Minutes per reviewed listing and factual error rate",
+        "risk": "moderate"
+      },
+      "suggestedOwner": "Merchandising lead",
+      "syntheticInputs": "Synthetic catalog and approved product facts",
+      "evidenceRequired": "Seed omissions and misleading claims",
+      "prerequisites": [
+        "Verified specifications and editorial approval",
+        "Define a measured baseline and acceptance threshold before the pilot."
+      ],
+      "actionBoundary": "No automatic listing updates",
+      "defaultReview": "unknown",
+      "defaultAudience": "internal",
+      "handoffId": "workflow",
+      "source": "authored-proposal"
+    },
+    {
+      "id": "returns-analysis",
+      "industry": "ecommerce",
+      "legacyExampleIndex": null,
+      "editable": true,
+      "illustrative": true,
+      "discovery": {
+        "name": "Returns analysis assistant",
+        "problem": "Staff manually group return reasons to identify recurring issues.",
+        "objective": "efficiency",
+        "success": "Time per reviewed analysis and classification accuracy",
+        "risk": "moderate"
+      },
+      "suggestedOwner": "Returns manager",
+      "syntheticInputs": "Synthetic anonymized returns and taxonomy",
+      "evidenceRequired": "Labeled sample and reviewer comparison",
+      "prerequisites": [
+        "Remove personal details; validate categories",
+        "Define a measured baseline and acceptance threshold before the pilot."
+      ],
+      "actionBoundary": "No automatic refunds",
+      "defaultReview": "unknown",
+      "defaultAudience": "internal",
+      "handoffId": "workflow",
+      "source": "authored-proposal"
+    },
+    {
+      "id": "supplier-comparison",
+      "industry": "ecommerce",
+      "legacyExampleIndex": null,
+      "editable": true,
+      "illustrative": true,
+      "discovery": {
+        "name": "Supplier comparison workflow",
+        "problem": "Buyers repeatedly organize supplier offers for evaluation.",
+        "objective": "efficiency",
+        "success": "Time per reviewed comparison and missed terms",
+        "risk": "high"
+      },
+      "suggestedOwner": "Procurement lead",
+      "syntheticInputs": "Synthetic quotes and evaluation rubric",
+      "evidenceRequired": "Compare extracted terms with original quotes",
+      "prerequisites": [
+        "Source dates; authorized approval",
+        "Define a measured baseline and acceptance threshold before the pilot."
+      ],
+      "actionBoundary": "No purchase commitments or payment",
+      "defaultReview": "unknown",
+      "defaultAudience": "internal",
+      "handoffId": "permissions",
+      "source": "authored-proposal"
+    },
+    {
+      "id": "support-knowledge",
+      "industry": "ecommerce",
+      "legacyExampleIndex": null,
+      "editable": true,
+      "illustrative": true,
+      "discovery": {
+        "name": "Customer support knowledge assistant",
+        "problem": "Support staff repeatedly look up approved troubleshooting guidance.",
+        "objective": "experience",
+        "success": "Resolution time and verified answer accuracy",
+        "risk": "moderate"
+      },
+      "suggestedOwner": "Support lead",
+      "syntheticInputs": "Approved public knowledge and synthetic tickets",
+      "evidenceRequired": "Labeled questions and escalation outcomes",
+      "prerequisites": [
+        "Approved answers and escalation rules",
+        "Define a measured baseline and acceptance threshold before the pilot."
+      ],
+      "actionBoundary": "No account changes or refunds",
+      "defaultReview": "unknown",
+      "defaultAudience": "internal",
+      "handoffId": "workflow",
+      "source": "authored-proposal"
+    },
+    {
+      "id": "application-preparation-assistant",
+      "industry": "funding",
+      "legacyExampleIndex": 0,
+      "editable": true,
+      "illustrative": true,
+      "discovery": {
+        "name": "Application preparation assistant",
+        "problem": "Team spends time assembling application checklists and summaries.",
+        "objective": "efficiency",
+        "success": "Minutes saved per package and reviewer correction rate",
+        "risk": "high"
+      },
+      "suggestedOwner": "Funding operations lead",
+      "syntheticInputs": "Synthetic application checklist and package",
+      "evidenceRequired": "Minutes saved per package and reviewer correction rate",
+      "prerequisites": [
+        "Authorized access and human review",
+        "Define a measured baseline and acceptance threshold before the pilot."
+      ],
+      "actionBoundary": "No borrower PII or credit decisions",
+      "defaultReview": "unknown",
+      "defaultAudience": "internal",
+      "handoffId": "funding-checklist",
+      "source": "phase01-existing"
+    },
+    {
+      "id": "lender-research",
+      "industry": "funding",
+      "legacyExampleIndex": null,
+      "editable": true,
+      "illustrative": true,
+      "discovery": {
+        "name": "Lender research assistant",
+        "problem": "Brokers repeatedly compare published product requirements.",
+        "objective": "efficiency",
+        "success": "Time per verified comparison and stale-source rate",
+        "risk": "high"
+      },
+      "suggestedOwner": "Broker research lead",
+      "syntheticInputs": "Public dated provider requirements and synthetic scenarios",
+      "evidenceRequired": "Check claims against dated primary sources",
+      "prerequisites": [
+        "Source freshness and independent eligibility review",
+        "Define a measured baseline and acceptance threshold before the pilot."
+      ],
+      "actionBoundary": "No approval guarantees or automatic routing decisions",
+      "defaultReview": "unknown",
+      "defaultAudience": "internal",
+      "handoffId": "funding-explorer",
+      "source": "authored-proposal"
+    },
+    {
+      "id": "deal-summary",
+      "industry": "funding",
+      "legacyExampleIndex": null,
+      "editable": true,
+      "illustrative": true,
+      "discovery": {
+        "name": "Deal summary preparation",
+        "problem": "Staff repeatedly format reviewed deal summaries for handoff.",
+        "objective": "efficiency",
+        "success": "Time per approved summary and discrepancy rate",
+        "risk": "high"
+      },
+      "suggestedOwner": "Packaging lead",
+      "syntheticInputs": "Synthetic deal facts and approved template",
+      "evidenceRequired": "Compare every figure to fixture source",
+      "prerequisites": [
+        "Human verification; restricted access",
+        "Define a measured baseline and acceptance threshold before the pilot."
+      ],
+      "actionBoundary": "No real bank statements or submissions",
+      "defaultReview": "unknown",
+      "defaultAudience": "internal",
+      "handoffId": "permissions",
+      "source": "authored-proposal"
+    },
+    {
+      "id": "partner-onboarding",
+      "industry": "funding",
+      "legacyExampleIndex": null,
+      "editable": true,
+      "illustrative": true,
+      "discovery": {
+        "name": "Partner onboarding assistant",
+        "problem": "Teams repeat approved training and onboarding explanations.",
+        "objective": "experience",
+        "success": "Time to complete onboarding and unresolved questions",
+        "risk": "moderate"
+      },
+      "suggestedOwner": "Partner enablement lead",
+      "syntheticInputs": "Public training materials and synthetic partner questions",
+      "evidenceRequired": "Check answer accuracy and completion",
+      "prerequisites": [
+        "Approved program facts and escalation",
+        "Define a measured baseline and acceptance threshold before the pilot."
+      ],
+      "actionBoundary": "No enrollment or commission promises",
+      "defaultReview": "unknown",
+      "defaultAudience": "internal",
+      "handoffId": "workflow",
+      "source": "authored-proposal"
+    },
+    {
+      "id": "missing-document",
+      "industry": "funding",
+      "legacyExampleIndex": null,
+      "editable": true,
+      "illustrative": true,
+      "discovery": {
+        "name": "Missing-document workflow",
+        "problem": "Application packages repeatedly need missing-item reconciliation.",
+        "objective": "efficiency",
+        "success": "Minutes per reviewed checklist and missed-item rate",
+        "risk": "high"
+      },
+      "suggestedOwner": "Document operations owner",
+      "syntheticInputs": "Synthetic package and required-document matrix",
+      "evidenceRequired": "Seed missing items; compare reviewer findings",
+      "prerequisites": [
+        "Authorized document requirements and human review",
+        "Define a measured baseline and acceptance threshold before the pilot."
+      ],
+      "actionBoundary": "No actual document uploads or credit decisions",
+      "defaultReview": "unknown",
+      "defaultAudience": "internal",
+      "handoffId": "funding-checklist",
+      "source": "authored-proposal"
+    },
+    {
+      "id": "feature-opportunity",
+      "industry": "software",
+      "legacyExampleIndex": null,
+      "editable": true,
+      "illustrative": true,
+      "discovery": {
+        "name": "Feature opportunity assessment",
+        "problem": "Teams struggle to prioritize competing product ideas.",
+        "objective": "growth",
+        "success": "Time per reviewed prioritization and evidence completeness",
+        "risk": "moderate"
+      },
+      "suggestedOwner": "Product owner",
+      "syntheticInputs": "Synthetic feedback and decision rubric",
+      "evidenceRequired": "Compare prioritization against documented evidence",
+      "prerequisites": [
+        "Defined metrics and owner",
+        "Define a measured baseline and acceptance threshold before the pilot."
+      ],
+      "actionBoundary": "No roadmap commitments",
+      "defaultReview": "unknown",
+      "defaultAudience": "internal",
+      "handoffId": "advisor",
+      "source": "authored-proposal"
+    },
+    {
+      "id": "feedback-classifier",
+      "industry": "software",
+      "legacyExampleIndex": null,
+      "editable": true,
+      "illustrative": true,
+      "discovery": {
+        "name": "Customer feedback classifier",
+        "problem": "Product teams repeatedly categorize feedback for planning.",
+        "objective": "efficiency",
+        "success": "Classification accuracy and reviewer time",
+        "risk": "moderate"
+      },
+      "suggestedOwner": "Product operations lead",
+      "syntheticInputs": "Synthetic feedback and label taxonomy",
+      "evidenceRequired": "Human-labeled validation set",
+      "prerequisites": [
+        "Privacy filtering and taxonomy ownership",
+        "Define a measured baseline and acceptance threshold before the pilot."
+      ],
+      "actionBoundary": "No real customer identifiers",
+      "defaultReview": "unknown",
+      "defaultAudience": "internal",
+      "handoffId": "workflow",
+      "source": "authored-proposal"
+    },
+    {
+      "id": "release-documentation",
+      "industry": "software",
+      "legacyExampleIndex": null,
+      "editable": true,
+      "illustrative": true,
+      "discovery": {
+        "name": "Release documentation workflow",
+        "problem": "Teams repeatedly transform change notes into reviewed release drafts.",
+        "objective": "efficiency",
+        "success": "Time per approved release note and omission rate",
+        "risk": "low"
+      },
+      "suggestedOwner": "Release owner",
+      "syntheticInputs": "Synthetic change notes and release template",
+      "evidenceRequired": "Compare drafts to change inventory",
+      "prerequisites": [
+        "Review for secrets and accuracy",
+        "Define a measured baseline and acceptance threshold before the pilot."
+      ],
+      "actionBoundary": "No automatic publishing",
+      "defaultReview": "unknown",
+      "defaultAudience": "internal",
+      "handoffId": "workflow",
+      "source": "authored-proposal"
+    },
+    {
+      "id": "support-escalation",
+      "industry": "software",
+      "legacyExampleIndex": null,
+      "editable": true,
+      "illustrative": true,
+      "discovery": {
+        "name": "Support escalation assistant",
+        "problem": "Support teams repeatedly triage issues and prepare escalation notes.",
+        "objective": "experience",
+        "success": "Correct escalation rate and triage time",
+        "risk": "moderate"
+      },
+      "suggestedOwner": "Support operations lead",
+      "syntheticInputs": "Synthetic tickets and escalation rules",
+      "evidenceRequired": "Labeled priority and routing examples",
+      "prerequisites": [
+        "Human escalation authority and privacy controls",
+        "Define a measured baseline and acceptance threshold before the pilot."
+      ],
+      "actionBoundary": "No autonomous access or ticket changes",
+      "defaultReview": "unknown",
+      "defaultAudience": "internal",
+      "handoffId": "permissions",
+      "source": "authored-proposal"
+    },
+    {
+      "id": "productization-assessment",
+      "industry": "software",
+      "legacyExampleIndex": null,
+      "editable": true,
+      "illustrative": true,
+      "discovery": {
+        "name": "Productization assessment",
+        "problem": "Teams lack evidence for turning internal tools into external products.",
+        "objective": "differentiation",
+        "success": "Completeness of demand evidence and support-cost assumptions",
+        "risk": "moderate"
+      },
+      "suggestedOwner": "Product lead",
+      "syntheticInputs": "Synthetic adoption evidence and cost assumptions",
+      "evidenceRequired": "Review demand interviews and pilot evidence",
+      "prerequisites": [
+        "Scope separation and distribution review",
+        "Define a measured baseline and acceptance threshold before the pilot."
+      ],
+      "actionBoundary": "No publication or subscription initiation",
+      "defaultReview": "unknown",
+      "defaultAudience": "internal",
+      "handoffId": "plugins",
+      "source": "authored-proposal"
+    }
+  ]
+}

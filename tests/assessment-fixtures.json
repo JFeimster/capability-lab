@@ -1,0 +1,1362 @@
+{
+  "version": "1.0.0",
+  "synthetic": true,
+  "opportunity": [
+    {
+      "id": "all-max",
+      "ratings": {
+        "impact": 4,
+        "evidence": 4,
+        "repeatability": 4,
+        "feasibility": 4,
+        "differentiation": 4,
+        "ownership": 4
+      },
+      "risk": "low",
+      "review": "unknown",
+      "discoveryPrerequisitesMet": true,
+      "expectedScore": 100,
+      "expectedDecision": "prioritize-pilot"
+    },
+    {
+      "id": "all-zero",
+      "ratings": {
+        "impact": 0,
+        "evidence": 0,
+        "repeatability": 0,
+        "feasibility": 0,
+        "differentiation": 0,
+        "ownership": 0
+      },
+      "risk": "low",
+      "review": "yes",
+      "discoveryPrerequisitesMet": true,
+      "expectedScore": 0,
+      "expectedDecision": "resolve-prerequisites"
+    },
+    {
+      "id": "example",
+      "ratings": {
+        "impact": 3,
+        "evidence": 2,
+        "repeatability": 4,
+        "feasibility": 3,
+        "differentiation": 2,
+        "ownership": 3
+      },
+      "risk": "moderate",
+      "review": "yes",
+      "discoveryPrerequisitesMet": true,
+      "expectedScore": 70,
+      "expectedDecision": "collect-evidence"
+    },
+    {
+      "id": "risk-overrides",
+      "ratings": {
+        "impact": 4,
+        "evidence": 4,
+        "repeatability": 4,
+        "feasibility": 4,
+        "differentiation": 4,
+        "ownership": 4
+      },
+      "risk": "high",
+      "review": "yes",
+      "discoveryPrerequisitesMet": true,
+      "expectedScore": 100,
+      "expectedDecision": "human-led-draft-only"
+    },
+    {
+      "id": "review-blocks",
+      "ratings": {
+        "impact": 4,
+        "evidence": 4,
+        "repeatability": 4,
+        "feasibility": 4,
+        "differentiation": 4,
+        "ownership": 4
+      },
+      "risk": "moderate",
+      "review": "unknown",
+      "discoveryPrerequisitesMet": true,
+      "expectedScore": 100,
+      "expectedDecision": "resolve-prerequisites"
+    },
+    {
+      "id": "legacy-blocks",
+      "ratings": {
+        "impact": 4,
+        "evidence": 4,
+        "repeatability": 4,
+        "feasibility": 4,
+        "differentiation": 4,
+        "ownership": 4
+      },
+      "risk": "low",
+      "review": "yes",
+      "discoveryPrerequisitesMet": false,
+      "expectedScore": 100,
+      "expectedDecision": "resolve-prerequisites"
+    },
+    {
+      "id": "threshold75",
+      "ratings": {
+        "impact": 3,
+        "evidence": 3,
+        "repeatability": 3,
+        "feasibility": 3,
+        "differentiation": 3,
+        "ownership": 3
+      },
+      "risk": "low",
+      "review": "yes",
+      "discoveryPrerequisitesMet": true,
+      "expectedScore": 75,
+      "expectedDecision": "prioritize-pilot"
+    },
+    {
+      "id": "threshold50",
+      "ratings": {
+        "impact": 2,
+        "evidence": 2,
+        "repeatability": 2,
+        "feasibility": 2,
+        "differentiation": 2,
+        "ownership": 2
+      },
+      "risk": "low",
+      "review": "yes",
+      "discoveryPrerequisitesMet": true,
+      "expectedScore": 50,
+      "expectedDecision": "collect-evidence"
+    },
+    {
+      "id": "below50",
+      "ratings": {
+        "impact": 2,
+        "evidence": 2,
+        "repeatability": 1,
+        "feasibility": 2,
+        "differentiation": 1,
+        "ownership": 2
+      },
+      "risk": "low",
+      "review": "yes",
+      "discoveryPrerequisitesMet": true,
+      "expectedScore": 42.5,
+      "expectedDecision": "defer"
+    }
+  ],
+  "productization": [
+    {
+      "id": "internal-stays-internal",
+      "ratings": {
+        "adoption": 4,
+        "repeatability": 4,
+        "externalDemand": 4,
+        "differentiation": 4,
+        "supportReadiness": 4,
+        "maintenanceEconomics": 4
+      },
+      "audience": "internal",
+      "risk": "low",
+      "distributionStage": 2,
+      "distributionGatesMet": true,
+      "discoveryPrerequisitesMet": true,
+      "expectedScore": 100,
+      "expectedDecision": "internal-capability"
+    },
+    {
+      "id": "public-ready",
+      "ratings": {
+        "adoption": 4,
+        "repeatability": 4,
+        "externalDemand": 4,
+        "differentiation": 4,
+        "supportReadiness": 4,
+        "maintenanceEconomics": 4
+      },
+      "audience": "public",
+      "risk": "low",
+      "distributionStage": 4,
+      "distributionGatesMet": true,
+      "discoveryPrerequisitesMet": true,
+      "expectedScore": 100,
+      "expectedDecision": "external-candidate"
+    },
+    {
+      "id": "partner-ready",
+      "ratings": {
+        "adoption": 4,
+        "repeatability": 4,
+        "externalDemand": 4,
+        "differentiation": 4,
+        "supportReadiness": 4,
+        "maintenanceEconomics": 4
+      },
+      "audience": "partners",
+      "risk": "moderate",
+      "distributionStage": 3,
+      "distributionGatesMet": true,
+      "discoveryPrerequisitesMet": true,
+      "expectedScore": 100,
+      "expectedDecision": "controlled-candidate"
+    },
+    {
+      "id": "missing-distribution-gates",
+      "ratings": {
+        "adoption": 4,
+        "repeatability": 4,
+        "externalDemand": 4,
+        "differentiation": 4,
+        "supportReadiness": 4,
+        "maintenanceEconomics": 4
+      },
+      "audience": "public",
+      "risk": "low",
+      "distributionStage": 3,
+      "distributionGatesMet": false,
+      "discoveryPrerequisitesMet": true,
+      "expectedScore": 100,
+      "expectedDecision": "remain-restricted"
+    },
+    {
+      "id": "high-risk-public",
+      "ratings": {
+        "adoption": 4,
+        "repeatability": 4,
+        "externalDemand": 4,
+        "differentiation": 4,
+        "supportReadiness": 4,
+        "maintenanceEconomics": 4
+      },
+      "audience": "public",
+      "risk": "high",
+      "distributionStage": 4,
+      "distributionGatesMet": true,
+      "discoveryPrerequisitesMet": true,
+      "expectedScore": 100,
+      "expectedDecision": "human-led-draft-only"
+    },
+    {
+      "id": "weak-demand",
+      "ratings": {
+        "adoption": 4,
+        "repeatability": 4,
+        "externalDemand": 1,
+        "differentiation": 4,
+        "supportReadiness": 4,
+        "maintenanceEconomics": 4
+      },
+      "audience": "public",
+      "risk": "low",
+      "distributionStage": 4,
+      "distributionGatesMet": true,
+      "discoveryPrerequisitesMet": true,
+      "expectedScore": 85,
+      "expectedDecision": "remain-restricted"
+    },
+    {
+      "id": "weak-support",
+      "ratings": {
+        "adoption": 4,
+        "repeatability": 4,
+        "externalDemand": 4,
+        "differentiation": 4,
+        "supportReadiness": 2,
+        "maintenanceEconomics": 4
+      },
+      "audience": "public",
+      "risk": "low",
+      "distributionStage": 4,
+      "distributionGatesMet": true,
+      "discoveryPrerequisitesMet": true,
+      "expectedScore": 95,
+      "expectedDecision": "continue-validation"
+    },
+    {
+      "id": "weak-maintenance",
+      "ratings": {
+        "adoption": 4,
+        "repeatability": 4,
+        "externalDemand": 4,
+        "differentiation": 4,
+        "supportReadiness": 4,
+        "maintenanceEconomics": 2
+      },
+      "audience": "public",
+      "risk": "low",
+      "distributionStage": 4,
+      "distributionGatesMet": true,
+      "discoveryPrerequisitesMet": true,
+      "expectedScore": 90,
+      "expectedDecision": "continue-validation"
+    },
+    {
+      "id": "below-threshold",
+      "ratings": {
+        "adoption": 2,
+        "repeatability": 2,
+        "externalDemand": 2,
+        "differentiation": 2,
+        "supportReadiness": 2,
+        "maintenanceEconomics": 2
+      },
+      "audience": "public",
+      "risk": "low",
+      "distributionStage": 4,
+      "distributionGatesMet": true,
+      "discoveryPrerequisitesMet": true,
+      "expectedScore": 50,
+      "expectedDecision": "continue-validation"
+    }
+  ],
+  "economics": [
+    {
+      "id": "article-baseline",
+      "input": {
+        "people": 5,
+        "minutes": 30,
+        "days": 250,
+        "realization": 100,
+        "rate": 35,
+        "monthly": 200,
+        "setup": 3000,
+        "evidence": "2",
+        "differentiation": "3",
+        "feasibility": "2",
+        "maintenance": "2",
+        "demandValue": "2"
+      },
+      "expected": {
+        "annualHours": 625,
+        "annualGross": 21875,
+        "annualNet": 19475,
+        "firstYearNet": 16475
+      }
+    },
+    {
+      "id": "zero-realization",
+      "input": {
+        "people": 5,
+        "minutes": 30,
+        "days": 250,
+        "realization": 0,
+        "rate": 35,
+        "monthly": 200,
+        "setup": 3000,
+        "evidence": "2",
+        "differentiation": "3",
+        "feasibility": "2",
+        "maintenance": "2",
+        "demandValue": "2"
+      },
+      "expected": {
+        "annualHours": 0,
+        "annualGross": 0,
+        "annualNet": -2400,
+        "firstYearNet": -5400,
+        "paybackMonths": null
+      }
+    }
+  ],
+  "migration": [
+    {
+      "id": "legacy-discover",
+      "report": {
+        "schemaVersion": "1.0.0",
+        "modelVersion": "1.0.0",
+        "kind": "capability-lab-report",
+        "section": "discover",
+        "generatedAt": "2026-12-24T00:00:00Z",
+        "sourceUrls": [
+          "https://www.distilledfunding.com/post/private-vs-public-chatgpt-plugins",
+          "https://youtu.be/LrYxrR_79oQ"
+        ],
+        "inputs": {
+          "discover": {
+            "name": "Application preparation assistant",
+            "problem": "Team spends time assembling application checklists and summaries.",
+            "objective": "efficiency",
+            "frequency": "3",
+            "impact": "3",
+            "clarity": "3",
+            "data": "2",
+            "owner": "2",
+            "risk": "high",
+            "review": "yes",
+            "success": "Minutes saved per package and reviewer correction rate"
+          }
+        },
+        "result": {
+          "untrustedFixture": true
+        },
+        "limitations": [
+          "Synthetic fixture. Cached result must be ignored."
+        ]
+      },
+      "expected": "accept-recompute"
+    },
+    {
+      "id": "legacy-distribution",
+      "report": {
+        "schemaVersion": "1.0.0",
+        "modelVersion": "1.0.0",
+        "kind": "capability-lab-report",
+        "section": "distribution",
+        "generatedAt": "2026-12-24T00:00:00Z",
+        "sourceUrls": [
+          "https://www.distilledfunding.com/post/private-vs-public-chatgpt-plugins",
+          "https://youtu.be/LrYxrR_79oQ"
+        ],
+        "inputs": {
+          "distribution": {
+            "audience": "internal",
+            "proprietary": "yes",
+            "demand": "unknown",
+            "validated": "no",
+            "access": "no",
+            "separation": "no",
+            "support": "no",
+            "policy": "no",
+            "consequential": "yes",
+            "oversight": "yes"
+          }
+        },
+        "result": {
+          "untrustedFixture": true
+        },
+        "limitations": [
+          "Synthetic fixture. Cached result must be ignored."
+        ]
+      },
+      "expected": "accept-recompute"
+    },
+    {
+      "id": "legacy-value",
+      "report": {
+        "schemaVersion": "1.0.0",
+        "modelVersion": "1.0.0",
+        "kind": "capability-lab-report",
+        "section": "value",
+        "generatedAt": "2026-12-24T00:00:00Z",
+        "sourceUrls": [
+          "https://www.distilledfunding.com/post/private-vs-public-chatgpt-plugins",
+          "https://youtu.be/LrYxrR_79oQ"
+        ],
+        "inputs": {
+          "value": {
+            "people": 5,
+            "minutes": 30,
+            "days": 250,
+            "realization": 100,
+            "rate": 35,
+            "monthly": 200,
+            "setup": 3000,
+            "evidence": "2",
+            "differentiation": "3",
+            "feasibility": "2",
+            "maintenance": "2",
+            "demandValue": "2"
+          }
+        },
+        "result": {
+          "untrustedFixture": true
+        },
+        "limitations": [
+          "Synthetic fixture. Cached result must be ignored."
+        ]
+      },
+      "expected": "accept-recompute"
+    },
+    {
+      "id": "legacy-business-case",
+      "report": {
+        "schemaVersion": "1.0.0",
+        "modelVersion": "1.0.0",
+        "kind": "capability-lab-report",
+        "section": "business-case",
+        "generatedAt": "2026-12-24T00:00:00Z",
+        "sourceUrls": [
+          "https://www.distilledfunding.com/post/private-vs-public-chatgpt-plugins",
+          "https://youtu.be/LrYxrR_79oQ"
+        ],
+        "inputs": {
+          "discover": {
+            "name": "Application preparation assistant",
+            "problem": "Team spends time assembling application checklists and summaries.",
+            "objective": "efficiency",
+            "frequency": "3",
+            "impact": "3",
+            "clarity": "3",
+            "data": "2",
+            "owner": "2",
+            "risk": "high",
+            "review": "yes",
+            "success": "Minutes saved per package and reviewer correction rate"
+          },
+          "distribution": {
+            "audience": "internal",
+            "proprietary": "yes",
+            "demand": "unknown",
+            "validated": "no",
+            "access": "no",
+            "separation": "no",
+            "support": "no",
+            "policy": "no",
+            "consequential": "yes",
+            "oversight": "yes"
+          },
+          "value": {
+            "people": 5,
+            "minutes": 30,
+            "days": 250,
+            "realization": 100,
+            "rate": 35,
+            "monthly": 200,
+            "setup": 3000,
+            "evidence": "2",
+            "differentiation": "3",
+            "feasibility": "2",
+            "maintenance": "2",
+            "demandValue": "2"
+          }
+        },
+        "result": {
+          "untrustedFixture": true
+        },
+        "limitations": [
+          "Synthetic fixture. Cached result must be ignored."
+        ]
+      },
+      "expected": "accept-recompute"
+    },
+    {
+      "id": "v2-business-case",
+      "report": {
+        "schemaVersion": "2.0.0",
+        "modelVersion": "1.0.0",
+        "kind": "capability-lab-report",
+        "section": "business-case",
+        "generatedAt": "2026-12-24T00:00:00Z",
+        "sourceUrls": [
+          "https://www.distilledfunding.com/post/private-vs-public-chatgpt-plugins",
+          "https://youtu.be/LrYxrR_79oQ"
+        ],
+        "inputs": {
+          "discover": {
+            "name": "Application preparation assistant",
+            "problem": "Team spends time assembling application checklists and summaries.",
+            "objective": "efficiency",
+            "frequency": "3",
+            "impact": "3",
+            "clarity": "3",
+            "data": "2",
+            "owner": "2",
+            "risk": "high",
+            "review": "yes",
+            "success": "Minutes saved per package and reviewer correction rate"
+          },
+          "distribution": {
+            "audience": "internal",
+            "proprietary": "yes",
+            "demand": "unknown",
+            "validated": "no",
+            "access": "no",
+            "separation": "no",
+            "support": "no",
+            "policy": "no",
+            "consequential": "yes",
+            "oversight": "yes"
+          },
+          "value": {
+            "people": 5,
+            "minutes": 30,
+            "days": 250,
+            "realization": 100,
+            "rate": 35,
+            "monthly": 200,
+            "setup": 3000,
+            "evidence": "2",
+            "differentiation": "3",
+            "feasibility": "2",
+            "maintenance": "2",
+            "demandValue": "2"
+          }
+        },
+        "result": {
+          "untrustedFixture": true
+        },
+        "limitations": [
+          "Synthetic fixture. Cached result must be ignored."
+        ],
+        "phase02": {
+          "opportunities": [
+            {
+              "id": "example-one",
+              "templateId": "application-preparation-assistant",
+              "discover": {
+                "name": "Application preparation assistant",
+                "problem": "Team spends time assembling application checklists and summaries.",
+                "objective": "efficiency",
+                "frequency": "3",
+                "impact": "3",
+                "clarity": "3",
+                "data": "2",
+                "owner": "2",
+                "risk": "high",
+                "review": "yes",
+                "success": "Minutes saved per package and reviewer correction rate"
+              },
+              "ratings": {
+                "impact": 3,
+                "evidence": 3,
+                "repeatability": 3,
+                "feasibility": 3,
+                "differentiation": 3,
+                "ownership": 3
+              }
+            }
+          ],
+          "selectedOpportunityId": "example-one",
+          "productization": {
+            "ratings": {
+              "adoption": 3,
+              "repeatability": 3,
+              "externalDemand": 3,
+              "differentiation": 3,
+              "supportReadiness": 3,
+              "maintenanceEconomics": 3
+            }
+          }
+        }
+      },
+      "expected": "accept-recompute"
+    },
+    {
+      "id": "unknown-version",
+      "report": {
+        "schemaVersion": "9.0.0",
+        "modelVersion": "1.0.0",
+        "kind": "capability-lab-report",
+        "section": "business-case",
+        "generatedAt": "2026-12-24T00:00:00Z",
+        "sourceUrls": [
+          "https://www.distilledfunding.com/post/private-vs-public-chatgpt-plugins",
+          "https://youtu.be/LrYxrR_79oQ"
+        ],
+        "inputs": {
+          "discover": {
+            "name": "Application preparation assistant",
+            "problem": "Team spends time assembling application checklists and summaries.",
+            "objective": "efficiency",
+            "frequency": "3",
+            "impact": "3",
+            "clarity": "3",
+            "data": "2",
+            "owner": "2",
+            "risk": "high",
+            "review": "yes",
+            "success": "Minutes saved per package and reviewer correction rate"
+          },
+          "distribution": {
+            "audience": "internal",
+            "proprietary": "yes",
+            "demand": "unknown",
+            "validated": "no",
+            "access": "no",
+            "separation": "no",
+            "support": "no",
+            "policy": "no",
+            "consequential": "yes",
+            "oversight": "yes"
+          },
+          "value": {
+            "people": 5,
+            "minutes": 30,
+            "days": 250,
+            "realization": 100,
+            "rate": 35,
+            "monthly": 200,
+            "setup": 3000,
+            "evidence": "2",
+            "differentiation": "3",
+            "feasibility": "2",
+            "maintenance": "2",
+            "demandValue": "2"
+          }
+        },
+        "result": {
+          "untrustedFixture": true
+        },
+        "limitations": [
+          "Synthetic fixture. Cached result must be ignored."
+        ],
+        "phase02": {
+          "opportunities": [
+            {
+              "id": "example-one",
+              "templateId": "application-preparation-assistant",
+              "discover": {
+                "name": "Application preparation assistant",
+                "problem": "Team spends time assembling application checklists and summaries.",
+                "objective": "efficiency",
+                "frequency": "3",
+                "impact": "3",
+                "clarity": "3",
+                "data": "2",
+                "owner": "2",
+                "risk": "high",
+                "review": "yes",
+                "success": "Minutes saved per package and reviewer correction rate"
+              },
+              "ratings": {
+                "impact": 3,
+                "evidence": 3,
+                "repeatability": 3,
+                "feasibility": 3,
+                "differentiation": 3,
+                "ownership": 3
+              }
+            }
+          ],
+          "selectedOpportunityId": "example-one",
+          "productization": {
+            "ratings": {
+              "adoption": 3,
+              "repeatability": 3,
+              "externalDemand": 3,
+              "differentiation": 3,
+              "supportReadiness": 3,
+              "maintenanceEconomics": 3
+            }
+          }
+        }
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "missing-input",
+      "report": {
+        "schemaVersion": "2.0.0",
+        "modelVersion": "1.0.0",
+        "kind": "capability-lab-report",
+        "section": "business-case",
+        "generatedAt": "2026-12-24T00:00:00Z",
+        "sourceUrls": [
+          "https://www.distilledfunding.com/post/private-vs-public-chatgpt-plugins",
+          "https://youtu.be/LrYxrR_79oQ"
+        ],
+        "inputs": {
+          "discover": {
+            "name": "Application preparation assistant",
+            "problem": "Team spends time assembling application checklists and summaries.",
+            "objective": "efficiency",
+            "frequency": "3",
+            "impact": "3",
+            "clarity": "3",
+            "data": "2",
+            "owner": "2",
+            "risk": "high",
+            "review": "yes",
+            "success": "Minutes saved per package and reviewer correction rate"
+          },
+          "distribution": {
+            "audience": "internal",
+            "proprietary": "yes",
+            "demand": "unknown",
+            "validated": "no",
+            "access": "no",
+            "separation": "no",
+            "support": "no",
+            "policy": "no",
+            "consequential": "yes",
+            "oversight": "yes"
+          }
+        },
+        "result": {
+          "untrustedFixture": true
+        },
+        "limitations": [
+          "Synthetic fixture. Cached result must be ignored."
+        ],
+        "phase02": {
+          "opportunities": [
+            {
+              "id": "example-one",
+              "templateId": "application-preparation-assistant",
+              "discover": {
+                "name": "Application preparation assistant",
+                "problem": "Team spends time assembling application checklists and summaries.",
+                "objective": "efficiency",
+                "frequency": "3",
+                "impact": "3",
+                "clarity": "3",
+                "data": "2",
+                "owner": "2",
+                "risk": "high",
+                "review": "yes",
+                "success": "Minutes saved per package and reviewer correction rate"
+              },
+              "ratings": {
+                "impact": 3,
+                "evidence": 3,
+                "repeatability": 3,
+                "feasibility": 3,
+                "differentiation": 3,
+                "ownership": 3
+              }
+            }
+          ],
+          "selectedOpportunityId": "example-one",
+          "productization": {
+            "ratings": {
+              "adoption": 3,
+              "repeatability": 3,
+              "externalDemand": 3,
+              "differentiation": 3,
+              "supportReadiness": 3,
+              "maintenanceEconomics": 3
+            }
+          }
+        }
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "invalid-rating",
+      "report": {
+        "schemaVersion": "2.0.0",
+        "modelVersion": "1.0.0",
+        "kind": "capability-lab-report",
+        "section": "business-case",
+        "generatedAt": "2026-12-24T00:00:00Z",
+        "sourceUrls": [
+          "https://www.distilledfunding.com/post/private-vs-public-chatgpt-plugins",
+          "https://youtu.be/LrYxrR_79oQ"
+        ],
+        "inputs": {
+          "discover": {
+            "name": "Application preparation assistant",
+            "problem": "Team spends time assembling application checklists and summaries.",
+            "objective": "efficiency",
+            "frequency": "3",
+            "impact": "3",
+            "clarity": "3",
+            "data": "2",
+            "owner": "2",
+            "risk": "high",
+            "review": "yes",
+            "success": "Minutes saved per package and reviewer correction rate"
+          },
+          "distribution": {
+            "audience": "internal",
+            "proprietary": "yes",
+            "demand": "unknown",
+            "validated": "no",
+            "access": "no",
+            "separation": "no",
+            "support": "no",
+            "policy": "no",
+            "consequential": "yes",
+            "oversight": "yes"
+          },
+          "value": {
+            "people": 5,
+            "minutes": 30,
+            "days": 250,
+            "realization": 100,
+            "rate": 35,
+            "monthly": 200,
+            "setup": 3000,
+            "evidence": "2",
+            "differentiation": "3",
+            "feasibility": "2",
+            "maintenance": "2",
+            "demandValue": "2"
+          }
+        },
+        "result": {
+          "untrustedFixture": true
+        },
+        "limitations": [
+          "Synthetic fixture. Cached result must be ignored."
+        ],
+        "phase02": {
+          "opportunities": [
+            {
+              "id": "example-one",
+              "templateId": "application-preparation-assistant",
+              "discover": {
+                "name": "Application preparation assistant",
+                "problem": "Team spends time assembling application checklists and summaries.",
+                "objective": "efficiency",
+                "frequency": "3",
+                "impact": "3",
+                "clarity": "3",
+                "data": "2",
+                "owner": "2",
+                "risk": "high",
+                "review": "yes",
+                "success": "Minutes saved per package and reviewer correction rate"
+              },
+              "ratings": {
+                "impact": 5,
+                "evidence": 3,
+                "repeatability": 3,
+                "feasibility": 3,
+                "differentiation": 3,
+                "ownership": 3
+              }
+            }
+          ],
+          "selectedOpportunityId": "example-one",
+          "productization": {
+            "ratings": {
+              "adoption": 3,
+              "repeatability": 3,
+              "externalDemand": 3,
+              "differentiation": 3,
+              "supportReadiness": 3,
+              "maintenanceEconomics": 3
+            }
+          }
+        }
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "invalid-template",
+      "report": {
+        "schemaVersion": "2.0.0",
+        "modelVersion": "1.0.0",
+        "kind": "capability-lab-report",
+        "section": "business-case",
+        "generatedAt": "2026-12-24T00:00:00Z",
+        "sourceUrls": [
+          "https://www.distilledfunding.com/post/private-vs-public-chatgpt-plugins",
+          "https://youtu.be/LrYxrR_79oQ"
+        ],
+        "inputs": {
+          "discover": {
+            "name": "Application preparation assistant",
+            "problem": "Team spends time assembling application checklists and summaries.",
+            "objective": "efficiency",
+            "frequency": "3",
+            "impact": "3",
+            "clarity": "3",
+            "data": "2",
+            "owner": "2",
+            "risk": "high",
+            "review": "yes",
+            "success": "Minutes saved per package and reviewer correction rate"
+          },
+          "distribution": {
+            "audience": "internal",
+            "proprietary": "yes",
+            "demand": "unknown",
+            "validated": "no",
+            "access": "no",
+            "separation": "no",
+            "support": "no",
+            "policy": "no",
+            "consequential": "yes",
+            "oversight": "yes"
+          },
+          "value": {
+            "people": 5,
+            "minutes": 30,
+            "days": 250,
+            "realization": 100,
+            "rate": 35,
+            "monthly": 200,
+            "setup": 3000,
+            "evidence": "2",
+            "differentiation": "3",
+            "feasibility": "2",
+            "maintenance": "2",
+            "demandValue": "2"
+          }
+        },
+        "result": {
+          "untrustedFixture": true
+        },
+        "limitations": [
+          "Synthetic fixture. Cached result must be ignored."
+        ],
+        "phase02": {
+          "opportunities": [
+            {
+              "id": "example-one",
+              "templateId": "not-in-library",
+              "discover": {
+                "name": "Application preparation assistant",
+                "problem": "Team spends time assembling application checklists and summaries.",
+                "objective": "efficiency",
+                "frequency": "3",
+                "impact": "3",
+                "clarity": "3",
+                "data": "2",
+                "owner": "2",
+                "risk": "high",
+                "review": "yes",
+                "success": "Minutes saved per package and reviewer correction rate"
+              },
+              "ratings": {
+                "impact": 3,
+                "evidence": 3,
+                "repeatability": 3,
+                "feasibility": 3,
+                "differentiation": 3,
+                "ownership": 3
+              }
+            }
+          ],
+          "selectedOpportunityId": "example-one",
+          "productization": {
+            "ratings": {
+              "adoption": 3,
+              "repeatability": 3,
+              "externalDemand": 3,
+              "differentiation": 3,
+              "supportReadiness": 3,
+              "maintenanceEconomics": 3
+            }
+          }
+        }
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "duplicate-opportunity-id",
+      "report": {
+        "schemaVersion": "2.0.0",
+        "modelVersion": "1.0.0",
+        "kind": "capability-lab-report",
+        "section": "business-case",
+        "generatedAt": "2026-12-24T00:00:00Z",
+        "sourceUrls": [
+          "https://www.distilledfunding.com/post/private-vs-public-chatgpt-plugins",
+          "https://youtu.be/LrYxrR_79oQ"
+        ],
+        "inputs": {
+          "discover": {
+            "name": "Application preparation assistant",
+            "problem": "Team spends time assembling application checklists and summaries.",
+            "objective": "efficiency",
+            "frequency": "3",
+            "impact": "3",
+            "clarity": "3",
+            "data": "2",
+            "owner": "2",
+            "risk": "high",
+            "review": "yes",
+            "success": "Minutes saved per package and reviewer correction rate"
+          },
+          "distribution": {
+            "audience": "internal",
+            "proprietary": "yes",
+            "demand": "unknown",
+            "validated": "no",
+            "access": "no",
+            "separation": "no",
+            "support": "no",
+            "policy": "no",
+            "consequential": "yes",
+            "oversight": "yes"
+          },
+          "value": {
+            "people": 5,
+            "minutes": 30,
+            "days": 250,
+            "realization": 100,
+            "rate": 35,
+            "monthly": 200,
+            "setup": 3000,
+            "evidence": "2",
+            "differentiation": "3",
+            "feasibility": "2",
+            "maintenance": "2",
+            "demandValue": "2"
+          }
+        },
+        "result": {
+          "untrustedFixture": true
+        },
+        "limitations": [
+          "Synthetic fixture. Cached result must be ignored."
+        ],
+        "phase02": {
+          "opportunities": [
+            {
+              "id": "example-one",
+              "templateId": "application-preparation-assistant",
+              "discover": {
+                "name": "Application preparation assistant",
+                "problem": "Team spends time assembling application checklists and summaries.",
+                "objective": "efficiency",
+                "frequency": "3",
+                "impact": "3",
+                "clarity": "3",
+                "data": "2",
+                "owner": "2",
+                "risk": "high",
+                "review": "yes",
+                "success": "Minutes saved per package and reviewer correction rate"
+              },
+              "ratings": {
+                "impact": 3,
+                "evidence": 3,
+                "repeatability": 3,
+                "feasibility": 3,
+                "differentiation": 3,
+                "ownership": 3
+              }
+            },
+            {
+              "id": "example-one",
+              "templateId": "application-preparation-assistant",
+              "discover": {
+                "name": "Application preparation assistant",
+                "problem": "Team spends time assembling application checklists and summaries.",
+                "objective": "efficiency",
+                "frequency": "3",
+                "impact": "3",
+                "clarity": "3",
+                "data": "2",
+                "owner": "2",
+                "risk": "high",
+                "review": "yes",
+                "success": "Minutes saved per package and reviewer correction rate"
+              },
+              "ratings": {
+                "impact": 3,
+                "evidence": 3,
+                "repeatability": 3,
+                "feasibility": 3,
+                "differentiation": 3,
+                "ownership": 3
+              }
+            }
+          ],
+          "selectedOpportunityId": "example-one",
+          "productization": {
+            "ratings": {
+              "adoption": 3,
+              "repeatability": 3,
+              "externalDemand": 3,
+              "differentiation": 3,
+              "supportReadiness": 3,
+              "maintenanceEconomics": 3
+            }
+          }
+        }
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "dangling-selected-id",
+      "report": {
+        "schemaVersion": "2.0.0",
+        "modelVersion": "1.0.0",
+        "kind": "capability-lab-report",
+        "section": "business-case",
+        "generatedAt": "2026-12-24T00:00:00Z",
+        "sourceUrls": [
+          "https://www.distilledfunding.com/post/private-vs-public-chatgpt-plugins",
+          "https://youtu.be/LrYxrR_79oQ"
+        ],
+        "inputs": {
+          "discover": {
+            "name": "Application preparation assistant",
+            "problem": "Team spends time assembling application checklists and summaries.",
+            "objective": "efficiency",
+            "frequency": "3",
+            "impact": "3",
+            "clarity": "3",
+            "data": "2",
+            "owner": "2",
+            "risk": "high",
+            "review": "yes",
+            "success": "Minutes saved per package and reviewer correction rate"
+          },
+          "distribution": {
+            "audience": "internal",
+            "proprietary": "yes",
+            "demand": "unknown",
+            "validated": "no",
+            "access": "no",
+            "separation": "no",
+            "support": "no",
+            "policy": "no",
+            "consequential": "yes",
+            "oversight": "yes"
+          },
+          "value": {
+            "people": 5,
+            "minutes": 30,
+            "days": 250,
+            "realization": 100,
+            "rate": 35,
+            "monthly": 200,
+            "setup": 3000,
+            "evidence": "2",
+            "differentiation": "3",
+            "feasibility": "2",
+            "maintenance": "2",
+            "demandValue": "2"
+          }
+        },
+        "result": {
+          "untrustedFixture": true
+        },
+        "limitations": [
+          "Synthetic fixture. Cached result must be ignored."
+        ],
+        "phase02": {
+          "opportunities": [
+            {
+              "id": "example-one",
+              "templateId": "application-preparation-assistant",
+              "discover": {
+                "name": "Application preparation assistant",
+                "problem": "Team spends time assembling application checklists and summaries.",
+                "objective": "efficiency",
+                "frequency": "3",
+                "impact": "3",
+                "clarity": "3",
+                "data": "2",
+                "owner": "2",
+                "risk": "high",
+                "review": "yes",
+                "success": "Minutes saved per package and reviewer correction rate"
+              },
+              "ratings": {
+                "impact": 3,
+                "evidence": 3,
+                "repeatability": 3,
+                "feasibility": 3,
+                "differentiation": 3,
+                "ownership": 3
+              }
+            }
+          ],
+          "selectedOpportunityId": "not-present",
+          "productization": {
+            "ratings": {
+              "adoption": 3,
+              "repeatability": 3,
+              "externalDemand": 3,
+              "differentiation": 3,
+              "supportReadiness": 3,
+              "maintenanceEconomics": 3
+            }
+          }
+        }
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "mismatched-selected-discovery",
+      "report": {
+        "schemaVersion": "2.0.0",
+        "modelVersion": "1.0.0",
+        "kind": "capability-lab-report",
+        "section": "business-case",
+        "generatedAt": "2026-12-24T00:00:00Z",
+        "sourceUrls": [
+          "https://www.distilledfunding.com/post/private-vs-public-chatgpt-plugins",
+          "https://youtu.be/LrYxrR_79oQ"
+        ],
+        "inputs": {
+          "discover": {
+            "name": "Application preparation assistant",
+            "problem": "Team spends time assembling application checklists and summaries.",
+            "objective": "efficiency",
+            "frequency": "3",
+            "impact": "3",
+            "clarity": "3",
+            "data": "2",
+            "owner": "2",
+            "risk": "high",
+            "review": "yes",
+            "success": "Minutes saved per package and reviewer correction rate"
+          },
+          "distribution": {
+            "audience": "internal",
+            "proprietary": "yes",
+            "demand": "unknown",
+            "validated": "no",
+            "access": "no",
+            "separation": "no",
+            "support": "no",
+            "policy": "no",
+            "consequential": "yes",
+            "oversight": "yes"
+          },
+          "value": {
+            "people": 5,
+            "minutes": 30,
+            "days": 250,
+            "realization": 100,
+            "rate": 35,
+            "monthly": 200,
+            "setup": 3000,
+            "evidence": "2",
+            "differentiation": "3",
+            "feasibility": "2",
+            "maintenance": "2",
+            "demandValue": "2"
+          }
+        },
+        "result": {
+          "untrustedFixture": true
+        },
+        "limitations": [
+          "Synthetic fixture. Cached result must be ignored."
+        ],
+        "phase02": {
+          "opportunities": [
+            {
+              "id": "example-one",
+              "templateId": "application-preparation-assistant",
+              "discover": {
+                "name": "Unrelated capability",
+                "problem": "Team spends time assembling application checklists and summaries.",
+                "objective": "efficiency",
+                "frequency": "3",
+                "impact": "3",
+                "clarity": "3",
+                "data": "2",
+                "owner": "2",
+                "risk": "high",
+                "review": "yes",
+                "success": "Minutes saved per package and reviewer correction rate"
+              },
+              "ratings": {
+                "impact": 3,
+                "evidence": 3,
+                "repeatability": 3,
+                "feasibility": 3,
+                "differentiation": 3,
+                "ownership": 3
+              }
+            }
+          ],
+          "selectedOpportunityId": "example-one",
+          "productization": {
+            "ratings": {
+              "adoption": 3,
+              "repeatability": 3,
+              "externalDemand": 3,
+              "differentiation": 3,
+              "supportReadiness": 3,
+              "maintenanceEconomics": 3
+            }
+          }
+        }
+      },
+      "expected": "reject"
+    }
+  ]
+}

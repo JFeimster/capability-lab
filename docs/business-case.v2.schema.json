@@ -1,0 +1,1586 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Capability Lab normalized portable reports v1 and v2",
+  "description": "Existing single-module reports remain v1. v2 consolidated reports add phase02; cached result is never trusted. Runtime validates unique IDs, references, finite values and cross-assessment gates.",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "capability-lab-report"
+        },
+        "modelVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "\\S"
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sourceUrls": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "maxItems": 20
+        },
+        "result": {
+          "type": "object"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "pattern": "\\S"
+          },
+          "maxItems": 50
+        },
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "section": {
+          "const": "discover"
+        },
+        "inputs": {
+          "type": "object",
+          "properties": {
+            "discover": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "pattern": "\\S"
+                },
+                "problem": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500,
+                  "pattern": "\\S"
+                },
+                "objective": {
+                  "type": "string",
+                  "enum": [
+                    "efficiency",
+                    "growth",
+                    "experience",
+                    "differentiation"
+                  ]
+                },
+                "frequency": {
+                  "type": "string",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                },
+                "impact": {
+                  "type": "string",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                },
+                "clarity": {
+                  "type": "string",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                },
+                "data": {
+                  "type": "string",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                },
+                "owner": {
+                  "type": "string",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                },
+                "risk": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "moderate",
+                    "high"
+                  ]
+                },
+                "review": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "no",
+                    "yes"
+                  ]
+                },
+                "success": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "name",
+                "problem",
+                "objective",
+                "frequency",
+                "impact",
+                "clarity",
+                "data",
+                "owner",
+                "risk",
+                "review",
+                "success"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "discover"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "modelVersion",
+        "generatedAt",
+        "sourceUrls",
+        "result",
+        "limitations",
+        "schemaVersion",
+        "section",
+        "inputs"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "capability-lab-report"
+        },
+        "modelVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "\\S"
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sourceUrls": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "maxItems": 20
+        },
+        "result": {
+          "type": "object"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "pattern": "\\S"
+          },
+          "maxItems": 50
+        },
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "section": {
+          "const": "distribution"
+        },
+        "inputs": {
+          "type": "object",
+          "properties": {
+            "distribution": {
+              "type": "object",
+              "properties": {
+                "audience": {
+                  "type": "string",
+                  "enum": [
+                    "internal",
+                    "partners",
+                    "public"
+                  ]
+                },
+                "proprietary": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "yes",
+                    "no"
+                  ]
+                },
+                "demand": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "no",
+                    "yes"
+                  ]
+                },
+                "validated": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "no",
+                    "yes"
+                  ]
+                },
+                "access": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "no",
+                    "yes"
+                  ]
+                },
+                "separation": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "no",
+                    "yes"
+                  ]
+                },
+                "support": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "no",
+                    "yes"
+                  ]
+                },
+                "policy": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "no",
+                    "yes"
+                  ]
+                },
+                "consequential": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "yes",
+                    "no"
+                  ]
+                },
+                "oversight": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "no",
+                    "yes"
+                  ]
+                }
+              },
+              "required": [
+                "audience",
+                "proprietary",
+                "demand",
+                "validated",
+                "access",
+                "separation",
+                "support",
+                "policy",
+                "consequential",
+                "oversight"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "distribution"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "modelVersion",
+        "generatedAt",
+        "sourceUrls",
+        "result",
+        "limitations",
+        "schemaVersion",
+        "section",
+        "inputs"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "capability-lab-report"
+        },
+        "modelVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "\\S"
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sourceUrls": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "maxItems": 20
+        },
+        "result": {
+          "type": "object"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "pattern": "\\S"
+          },
+          "maxItems": 50
+        },
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "section": {
+          "const": "value"
+        },
+        "inputs": {
+          "type": "object",
+          "properties": {
+            "value": {
+              "type": "object",
+              "properties": {
+                "people": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100000
+                },
+                "minutes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1440
+                },
+                "days": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 366
+                },
+                "realization": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "rate": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100000
+                },
+                "monthly": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100000000
+                },
+                "setup": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100000000
+                },
+                "evidence": {
+                  "type": "string",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                },
+                "differentiation": {
+                  "type": "string",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                },
+                "feasibility": {
+                  "type": "string",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                },
+                "maintenance": {
+                  "type": "string",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                },
+                "demandValue": {
+                  "type": "string",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                }
+              },
+              "required": [
+                "people",
+                "minutes",
+                "days",
+                "realization",
+                "rate",
+                "monthly",
+                "setup",
+                "evidence",
+                "differentiation",
+                "feasibility",
+                "maintenance",
+                "demandValue"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "value"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "modelVersion",
+        "generatedAt",
+        "sourceUrls",
+        "result",
+        "limitations",
+        "schemaVersion",
+        "section",
+        "inputs"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "capability-lab-report"
+        },
+        "modelVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "\\S"
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sourceUrls": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "maxItems": 20
+        },
+        "result": {
+          "type": "object"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "pattern": "\\S"
+          },
+          "maxItems": 50
+        },
+        "schemaVersion": {
+          "const": "1.0.0"
+        },
+        "section": {
+          "const": "business-case"
+        },
+        "inputs": {
+          "type": "object",
+          "properties": {
+            "discover": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "pattern": "\\S"
+                },
+                "problem": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500,
+                  "pattern": "\\S"
+                },
+                "objective": {
+                  "type": "string",
+                  "enum": [
+                    "efficiency",
+                    "growth",
+                    "experience",
+                    "differentiation"
+                  ]
+                },
+                "frequency": {
+                  "type": "string",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                },
+                "impact": {
+                  "type": "string",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                },
+                "clarity": {
+                  "type": "string",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                },
+                "data": {
+                  "type": "string",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                },
+                "owner": {
+                  "type": "string",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                },
+                "risk": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "moderate",
+                    "high"
+                  ]
+                },
+                "review": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "no",
+                    "yes"
+                  ]
+                },
+                "success": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "name",
+                "problem",
+                "objective",
+                "frequency",
+                "impact",
+                "clarity",
+                "data",
+                "owner",
+                "risk",
+                "review",
+                "success"
+              ],
+              "additionalProperties": false
+            },
+            "distribution": {
+              "type": "object",
+              "properties": {
+                "audience": {
+                  "type": "string",
+                  "enum": [
+                    "internal",
+                    "partners",
+                    "public"
+                  ]
+                },
+                "proprietary": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "yes",
+                    "no"
+                  ]
+                },
+                "demand": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "no",
+                    "yes"
+                  ]
+                },
+                "validated": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "no",
+                    "yes"
+                  ]
+                },
+                "access": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "no",
+                    "yes"
+                  ]
+                },
+                "separation": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "no",
+                    "yes"
+                  ]
+                },
+                "support": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "no",
+                    "yes"
+                  ]
+                },
+                "policy": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "no",
+                    "yes"
+                  ]
+                },
+                "consequential": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "yes",
+                    "no"
+                  ]
+                },
+                "oversight": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "no",
+                    "yes"
+                  ]
+                }
+              },
+              "required": [
+                "audience",
+                "proprietary",
+                "demand",
+                "validated",
+                "access",
+                "separation",
+                "support",
+                "policy",
+                "consequential",
+                "oversight"
+              ],
+              "additionalProperties": false
+            },
+            "value": {
+              "type": "object",
+              "properties": {
+                "people": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100000
+                },
+                "minutes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1440
+                },
+                "days": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 366
+                },
+                "realization": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "rate": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100000
+                },
+                "monthly": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100000000
+                },
+                "setup": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100000000
+                },
+                "evidence": {
+                  "type": "string",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                },
+                "differentiation": {
+                  "type": "string",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                },
+                "feasibility": {
+                  "type": "string",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                },
+                "maintenance": {
+                  "type": "string",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                },
+                "demandValue": {
+                  "type": "string",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                }
+              },
+              "required": [
+                "people",
+                "minutes",
+                "days",
+                "realization",
+                "rate",
+                "monthly",
+                "setup",
+                "evidence",
+                "differentiation",
+                "feasibility",
+                "maintenance",
+                "demandValue"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "discover",
+            "distribution",
+            "value"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "modelVersion",
+        "generatedAt",
+        "sourceUrls",
+        "result",
+        "limitations",
+        "schemaVersion",
+        "section",
+        "inputs"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "const": "capability-lab-report"
+        },
+        "modelVersion": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "\\S"
+        },
+        "generatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sourceUrls": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "format": "uri"
+          },
+          "maxItems": 20
+        },
+        "result": {
+          "type": "object"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "pattern": "\\S"
+          },
+          "maxItems": 50
+        },
+        "schemaVersion": {
+          "const": "2.0.0"
+        },
+        "section": {
+          "const": "business-case"
+        },
+        "inputs": {
+          "type": "object",
+          "properties": {
+            "discover": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100,
+                  "pattern": "\\S"
+                },
+                "problem": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 500,
+                  "pattern": "\\S"
+                },
+                "objective": {
+                  "type": "string",
+                  "enum": [
+                    "efficiency",
+                    "growth",
+                    "experience",
+                    "differentiation"
+                  ]
+                },
+                "frequency": {
+                  "type": "string",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                },
+                "impact": {
+                  "type": "string",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                },
+                "clarity": {
+                  "type": "string",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                },
+                "data": {
+                  "type": "string",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                },
+                "owner": {
+                  "type": "string",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                },
+                "risk": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "moderate",
+                    "high"
+                  ]
+                },
+                "review": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "no",
+                    "yes"
+                  ]
+                },
+                "success": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200,
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "name",
+                "problem",
+                "objective",
+                "frequency",
+                "impact",
+                "clarity",
+                "data",
+                "owner",
+                "risk",
+                "review",
+                "success"
+              ],
+              "additionalProperties": false
+            },
+            "distribution": {
+              "type": "object",
+              "properties": {
+                "audience": {
+                  "type": "string",
+                  "enum": [
+                    "internal",
+                    "partners",
+                    "public"
+                  ]
+                },
+                "proprietary": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "yes",
+                    "no"
+                  ]
+                },
+                "demand": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "no",
+                    "yes"
+                  ]
+                },
+                "validated": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "no",
+                    "yes"
+                  ]
+                },
+                "access": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "no",
+                    "yes"
+                  ]
+                },
+                "separation": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "no",
+                    "yes"
+                  ]
+                },
+                "support": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "no",
+                    "yes"
+                  ]
+                },
+                "policy": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "no",
+                    "yes"
+                  ]
+                },
+                "consequential": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "yes",
+                    "no"
+                  ]
+                },
+                "oversight": {
+                  "type": "string",
+                  "enum": [
+                    "unknown",
+                    "no",
+                    "yes"
+                  ]
+                }
+              },
+              "required": [
+                "audience",
+                "proprietary",
+                "demand",
+                "validated",
+                "access",
+                "separation",
+                "support",
+                "policy",
+                "consequential",
+                "oversight"
+              ],
+              "additionalProperties": false
+            },
+            "value": {
+              "type": "object",
+              "properties": {
+                "people": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 100000
+                },
+                "minutes": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 1440
+                },
+                "days": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 366
+                },
+                "realization": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "rate": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100000
+                },
+                "monthly": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100000000
+                },
+                "setup": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100000000
+                },
+                "evidence": {
+                  "type": "string",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                },
+                "differentiation": {
+                  "type": "string",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                },
+                "feasibility": {
+                  "type": "string",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                },
+                "maintenance": {
+                  "type": "string",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                },
+                "demandValue": {
+                  "type": "string",
+                  "enum": [
+                    "0",
+                    "1",
+                    "2",
+                    "3",
+                    "4"
+                  ]
+                }
+              },
+              "required": [
+                "people",
+                "minutes",
+                "days",
+                "realization",
+                "rate",
+                "monthly",
+                "setup",
+                "evidence",
+                "differentiation",
+                "feasibility",
+                "maintenance",
+                "demandValue"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "discover",
+            "distribution",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        "phase02": {
+          "type": "object",
+          "properties": {
+            "opportunities": {
+              "type": "array",
+              "maxItems": 50,
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+                  },
+                  "templateId": {
+                    "anyOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "enum": [
+                          "proprietary-resource-navigator",
+                          "customer-onboarding-guide",
+                          "invoice-exception-review",
+                          "meeting-to-action",
+                          "sop-quality-review",
+                          "content-quality-workflow",
+                          "client-intake",
+                          "campaign-briefing",
+                          "proposal-preparation",
+                          "client-reporting",
+                          "engagement-scoping",
+                          "document-completeness",
+                          "research-synthesis",
+                          "meeting-preparation",
+                          "deliverable-quality",
+                          "inventory-planning-helper",
+                          "listing-quality",
+                          "returns-analysis",
+                          "supplier-comparison",
+                          "support-knowledge",
+                          "application-preparation-assistant",
+                          "lender-research",
+                          "deal-summary",
+                          "partner-onboarding",
+                          "missing-document",
+                          "feature-opportunity",
+                          "feedback-classifier",
+                          "release-documentation",
+                          "support-escalation",
+                          "productization-assessment"
+                        ]
+                      }
+                    ]
+                  },
+                  "discover": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 100,
+                        "pattern": "\\S"
+                      },
+                      "problem": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 500,
+                        "pattern": "\\S"
+                      },
+                      "objective": {
+                        "type": "string",
+                        "enum": [
+                          "efficiency",
+                          "growth",
+                          "experience",
+                          "differentiation"
+                        ]
+                      },
+                      "frequency": {
+                        "type": "string",
+                        "enum": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4"
+                        ]
+                      },
+                      "impact": {
+                        "type": "string",
+                        "enum": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4"
+                        ]
+                      },
+                      "clarity": {
+                        "type": "string",
+                        "enum": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4"
+                        ]
+                      },
+                      "data": {
+                        "type": "string",
+                        "enum": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4"
+                        ]
+                      },
+                      "owner": {
+                        "type": "string",
+                        "enum": [
+                          "0",
+                          "1",
+                          "2",
+                          "3",
+                          "4"
+                        ]
+                      },
+                      "risk": {
+                        "type": "string",
+                        "enum": [
+                          "low",
+                          "moderate",
+                          "high"
+                        ]
+                      },
+                      "review": {
+                        "type": "string",
+                        "enum": [
+                          "unknown",
+                          "no",
+                          "yes"
+                        ]
+                      },
+                      "success": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200,
+                        "pattern": "\\S"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "problem",
+                      "objective",
+                      "frequency",
+                      "impact",
+                      "clarity",
+                      "data",
+                      "owner",
+                      "risk",
+                      "review",
+                      "success"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "ratings": {
+                    "type": "object",
+                    "properties": {
+                      "impact": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 4
+                      },
+                      "evidence": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 4
+                      },
+                      "repeatability": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 4
+                      },
+                      "feasibility": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 4
+                      },
+                      "differentiation": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 4
+                      },
+                      "ownership": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 4
+                      }
+                    },
+                    "required": [
+                      "impact",
+                      "evidence",
+                      "repeatability",
+                      "feasibility",
+                      "differentiation",
+                      "ownership"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "required": [
+                  "id",
+                  "templateId",
+                  "discover",
+                  "ratings"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "selectedOpportunityId": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]{0,79}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "productization": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "ratings": {
+                      "type": "object",
+                      "properties": {
+                        "adoption": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 4
+                        },
+                        "repeatability": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 4
+                        },
+                        "externalDemand": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 4
+                        },
+                        "differentiation": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 4
+                        },
+                        "supportReadiness": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 4
+                        },
+                        "maintenanceEconomics": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 4
+                        }
+                      },
+                      "required": [
+                        "adoption",
+                        "repeatability",
+                        "externalDemand",
+                        "differentiation",
+                        "supportReadiness",
+                        "maintenanceEconomics"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "ratings"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "opportunities",
+            "selectedOpportunityId",
+            "productization"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "kind",
+        "modelVersion",
+        "generatedAt",
+        "sourceUrls",
+        "result",
+        "limitations",
+        "schemaVersion",
+        "section",
+        "inputs",
+        "phase02"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

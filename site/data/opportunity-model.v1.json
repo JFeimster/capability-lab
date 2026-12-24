@@ -1,0 +1,46 @@
+{
+  "version": "1.0.0",
+  "status": "proposed",
+  "ratingScale": {
+    "min": 0,
+    "max": 4,
+    "labels": [
+      "Absent / unknown",
+      "Weak / anecdotal",
+      "Partial / documented",
+      "Strong / tested",
+      "Validated / measured"
+    ]
+  },
+  "weights": {
+    "impact": 25,
+    "evidence": 20,
+    "repeatability": 15,
+    "feasibility": 15,
+    "differentiation": 15,
+    "ownership": 10
+  },
+  "thresholds": {
+    "high": 75,
+    "medium": 50
+  },
+  "minimums": {
+    "evidence": 2,
+    "feasibility": 2,
+    "ownership": 2
+  },
+  "gates": {
+    "reviewRequiredFor": [
+      "moderate",
+      "high"
+    ],
+    "highRiskMode": "human-led-draft-only",
+    "requireDiscoveryPrerequisites": true
+  },
+  "rounding": "round half up to one decimal",
+  "ranking": "Group by recommendation eligibility, then descending score, then stable opportunity ID. Never rank blocked candidates as ready.",
+  "limitations": [
+    "Heuristic, not a success probability.",
+    "Compare under consistent evidence and assumptions."
+  ]
+}
