@@ -106,3 +106,7 @@ Browse `/templates/` for 30 searchable starting points and `/industries/` for si
 ## Knowledge and reference library
 
 Open `/methodology/`, `/playbooks/`, `/glossary/`, `/developers/`, `/changelog/` and `/brand/` for model explanations, implementation guidance, terminology, existing portable contracts, release milestones and approved assets. See `docs/KNOWLEDGE-LIBRARY.md`.
+
+## Decision workspaces
+
+Use `/compare/`, `/productization/` and `/reports/` for local opportunity ranking, commercial readiness and portable report review. See `docs/DECISION-WORKSPACES.md`.

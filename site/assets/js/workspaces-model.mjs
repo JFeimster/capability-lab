@@ -1,0 +1,12 @@
+import {defaults,validate,makeReport,SECTIONS} from './engine.mjs';
+import {importPortable,phaseReport,emptyPhase,rankOpportunities,productization,scoreRatings} from './phase02.mjs';
+export const MAX_FILE=1048576, MAX_REPORTS=10, MAX_OPPORTUNITIES=50;
+export const blankRatings=model=>Object.fromEntries(Object.keys(model.weights).map(k=>[k,0]));
+export function discoveryDraft(model,template){return {...defaults(model,'discover'),name:'New capability',problem:'',success:'',frequency:'0',impact:'0',clarity:'0',data:'0',owner:'0',risk:'high',review:'unknown',...(template?.discovery??{})};}
+export function distributionDraft(model){return {...defaults(model,'distribution'),...Object.fromEntries(model.fields.distribution.map(f=>[f.id,f.id==='audience'?'internal':'unknown']))};}
+export function candidate(model,opp,templates,id,templateId,discover,ratings){if(!/^[a-z0-9][a-z0-9-]{0,79}$/.test(id)||!(templateId===null||templates.templates.some(t=>t.id===templateId)))throw Error('Invalid opportunity or template identifier.');scoreRatings(opp,ratings);return {id,templateId,discover:validate(model,'discover',discover),ratings:{...ratings}};}
+export function rebuildReport(ctx,raw){const {model,opp,prod,templates}=ctx;const parsed=importPortable(model,opp,prod,templates,raw);return parsed.phase?phaseReport(model,opp,prod,templates,parsed.inputs,parsed.phase):makeReport(model,raw.section,parsed.inputs);}
+export function comparisonReport(ctx,items,selectedId,value,distribution){if(!items.length||items.length>MAX_OPPORTUNITIES)throw Error('Add 1–50 opportunities.');const selected=items.find(x=>x.id===selectedId);if(!selected)throw Error('Select an opportunity for the business case.');return phaseReport(ctx.model,ctx.opp,ctx.prod,ctx.templates,{discover:selected.discover,value,distribution},{...emptyPhase(),opportunities:items,selectedOpportunityId:selectedId});}
+export function commercialReport(ctx,discover,distribution,value,ratings){return phaseReport(ctx.model,ctx.opp,ctx.prod,ctx.templates,{discover,distribution,value},{...emptyPhase(),productization:{ratings}});}
+export function reportMetrics(report){const r=report.result,parts=report.section==='business-case'?r:{[report.section]:r};return {discovery:parts.discover?.score??null,distribution:parts.distribution?.stage??null,value:parts.value?.score??null,hours:parts.value?.annualHours??null,firstYearNet:parts.value?.firstYearNet??null,productization:r.phase02?.productization?.score??null};}
+export {rankOpportunities,productization,SECTIONS};
