@@ -7,10 +7,17 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test tests/*.test.mjs",
+    "test": "node --test tests/engine.test.mjs tests/phase02.test.mjs",
+    "test:schema": "node --test tests/schema-compatibility.test.mjs",
+    "test:browser": "node --test tests/browser/assessment-flows.test.mjs",
     "validate": "node scripts/validate.mjs",
     "build": "node scripts/build.mjs",
     "check": "npm run test && npm run validate && npm run build",
     "start": "node scripts/serve.mjs"
+  },
+  "devDependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "playwright": "1.66.1"
   }
 }

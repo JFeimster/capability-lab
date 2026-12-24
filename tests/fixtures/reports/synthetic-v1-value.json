@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.0.0",
+  "modelVersion": "1.0.0",
+  "kind": "capability-lab-report",
+  "section": "value",
+  "generatedAt": "2026-01-01T00:00:00.000Z",
+  "sourceUrls": [
+    "https://www.distilledfunding.com/post/private-vs-public-chatgpt-plugins",
+    "https://youtu.be/LrYxrR_79oQ"
+  ],
+  "inputs": {
+    "value": {
+      "people": 5,
+      "minutes": 30,
+      "days": 250,
+      "realization": 100,
+      "rate": 35,
+      "monthly": 200,
+      "setup": 3000,
+      "evidence": "2",
+      "differentiation": "3",
+      "feasibility": "2",
+      "maintenance": "2",
+      "demandValue": "2"
+    }
+  },
+  "result": {
+    "input": {
+      "people": 5,
+      "minutes": 30,
+      "days": 250,
+      "realization": 100,
+      "rate": 35,
+      "monthly": 200,
+      "setup": 3000,
+      "evidence": "2",
+      "differentiation": "3",
+      "feasibility": "2",
+      "maintenance": "2",
+      "demandValue": "2"
+    },
+    "annualHours": 625,
+    "annualGross": 21875,
+    "annualOperating": 2400,
+    "annualNet": 19475,
+    "firstYearNet": 16475,
+    "firstYearCost": 5400,
+    "paybackMonths": 1.8485237483953787,
+    "roi": 305.0925925925926,
+    "breakEvenMinutes": 7.405714285714286,
+    "score": 67.5,
+    "breakdown": [
+      {
+        "key": "economics",
+        "weight": 25,
+        "rating": 4,
+        "points": 25
+      },
+      {
+        "key": "evidence",
+        "weight": 20,
+        "rating": 2,
+        "points": 10
+      },
+      {
+        "key": "differentiation",
+        "weight": 20,
+        "rating": 3,
+        "points": 15
+      },
+      {
+        "key": "feasibility",
+        "weight": 15,
+        "rating": 2,
+        "points": 7.5
+      },
+      {
+        "key": "maintenance",
+        "weight": 10,
+        "rating": 2,
+        "points": 5
+      },
+      {
+        "key": "demandValue",
+        "weight": 10,
+        "rating": 2,
+        "points": 5
+      }
+    ],
+    "recommendation": "Conditional opportunity — collect evidence",
+    "blockers": [],
+    "actions": [
+      "Confirm net time savings after review and correction.",
+      "Validate setup and ongoing expenses.",
+      "Record measurable business outcomes; do not count speculative revenue as realized savings."
+    ],
+    "handoff": {
+      "label": "Stack Economics",
+      "url": "https://stacklab-beta.vercel.app/roi/"
+    }
+  },
+  "limitations": [
+    "Illustrative estimates and authored heuristics; not empirically calibrated.",
+    "Time-value equivalent is not cash savings or forecast revenue.",
+    "No security certification, compliance determination or platform approval.",
+    "Use non-sensitive inputs and validate real outcomes.",
+    "StackLab handoffs use manual transfer, not native workspace import."
+  ]
+}

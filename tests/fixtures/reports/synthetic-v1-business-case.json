@@ -1,0 +1,292 @@
+{
+  "schemaVersion": "1.0.0",
+  "modelVersion": "1.0.0",
+  "kind": "capability-lab-report",
+  "section": "business-case",
+  "generatedAt": "2026-01-01T00:00:00.000Z",
+  "sourceUrls": [
+    "https://www.distilledfunding.com/post/private-vs-public-chatgpt-plugins",
+    "https://youtu.be/LrYxrR_79oQ"
+  ],
+  "inputs": {
+    "discover": {
+      "name": "Synthetic onboarding checklist pilot",
+      "problem": "The fictional team repeats the same checklist steps for each practice intake.",
+      "objective": "efficiency",
+      "frequency": "3",
+      "impact": "3",
+      "clarity": "3",
+      "data": "3",
+      "owner": "3",
+      "risk": "low",
+      "review": "yes",
+      "success": "Minutes per synthetic intake and missed checklist items"
+    },
+    "distribution": {
+      "audience": "internal",
+      "proprietary": "yes",
+      "demand": "unknown",
+      "validated": "no",
+      "access": "no",
+      "separation": "no",
+      "support": "no",
+      "policy": "no",
+      "consequential": "yes",
+      "oversight": "yes"
+    },
+    "value": {
+      "people": 5,
+      "minutes": 30,
+      "days": 250,
+      "realization": 100,
+      "rate": 35,
+      "monthly": 200,
+      "setup": 3000,
+      "evidence": "2",
+      "differentiation": "3",
+      "feasibility": "2",
+      "maintenance": "2",
+      "demandValue": "2"
+    }
+  },
+  "result": {
+    "name": "Synthetic onboarding checklist pilot",
+    "discover": {
+      "input": {
+        "name": "Synthetic onboarding checklist pilot",
+        "problem": "The fictional team repeats the same checklist steps for each practice intake.",
+        "objective": "efficiency",
+        "frequency": "3",
+        "impact": "3",
+        "clarity": "3",
+        "data": "3",
+        "owner": "3",
+        "risk": "low",
+        "review": "yes",
+        "success": "Minutes per synthetic intake and missed checklist items"
+      },
+      "score": 75,
+      "breakdown": [
+        {
+          "key": "frequency",
+          "weight": 20,
+          "rating": 3,
+          "points": 15
+        },
+        {
+          "key": "impact",
+          "weight": 30,
+          "rating": 3,
+          "points": 22.5
+        },
+        {
+          "key": "clarity",
+          "weight": 20,
+          "rating": 3,
+          "points": 15
+        },
+        {
+          "key": "data",
+          "weight": 20,
+          "rating": 3,
+          "points": 15
+        },
+        {
+          "key": "owner",
+          "weight": 10,
+          "rating": 3,
+          "points": 7.5
+        }
+      ],
+      "recommendation": "Prioritize a focused pilot",
+      "blockers": [],
+      "actions": [
+        "Establish a measured baseline for Minutes per synthetic intake and missed checklist items.",
+        "Test a narrow workflow with synthetic or redacted data.",
+        "Compare quality, time saved and reviewer corrections against the baseline."
+      ],
+      "handoff": {
+        "label": "Workflow Forge",
+        "url": "https://stacklab-beta.vercel.app/workflows/"
+      }
+    },
+    "distribution": {
+      "input": {
+        "audience": "internal",
+        "proprietary": "yes",
+        "demand": "unknown",
+        "validated": "no",
+        "access": "no",
+        "separation": "no",
+        "support": "no",
+        "policy": "no",
+        "consequential": "yes",
+        "oversight": "yes"
+      },
+      "recommendation": "Private prototype only",
+      "stage": 1,
+      "reason": "Keep the experiment restricted to synthetic or non-sensitive inputs until validation and controls are established.",
+      "blockers": [
+        "Validate a focused private prototype.",
+        "Test backend authentication, authorization and data isolation."
+      ],
+      "roadmap": [
+        {
+          "stage": 1,
+          "title": "Private prototype",
+          "detail": "Choose a recurring problem; use synthetic data."
+        },
+        {
+          "stage": 2,
+          "title": "Internal validation",
+          "detail": "Measure usefulness, errors, permissions and reliability."
+        },
+        {
+          "stage": 3,
+          "title": "Controlled pilot",
+          "detail": "Test with named, authorized participants where supported."
+        },
+        {
+          "stage": 4,
+          "title": "Public-ready product",
+          "detail": "Separate internal scope; test authorization, privacy and support."
+        },
+        {
+          "stage": 5,
+          "title": "Review and publication",
+          "detail": "Verify applicable requirements and seek review only if justified."
+        }
+      ],
+      "actions": [
+        "Verify actual permissions and platform eligibility.",
+        "Separate internal and external release scopes.",
+        "Measure usage and maintenance load before expanding."
+      ],
+      "handoff": {
+        "label": "Plugin Blueprint",
+        "url": "https://stacklab-beta.vercel.app/plugins/"
+      }
+    },
+    "value": {
+      "input": {
+        "people": 5,
+        "minutes": 30,
+        "days": 250,
+        "realization": 100,
+        "rate": 35,
+        "monthly": 200,
+        "setup": 3000,
+        "evidence": "2",
+        "differentiation": "3",
+        "feasibility": "2",
+        "maintenance": "2",
+        "demandValue": "2"
+      },
+      "annualHours": 625,
+      "annualGross": 21875,
+      "annualOperating": 2400,
+      "annualNet": 19475,
+      "firstYearNet": 16475,
+      "firstYearCost": 5400,
+      "paybackMonths": 1.8485237483953787,
+      "roi": 305.0925925925926,
+      "breakEvenMinutes": 7.405714285714286,
+      "score": 67.5,
+      "breakdown": [
+        {
+          "key": "economics",
+          "weight": 25,
+          "rating": 4,
+          "points": 25
+        },
+        {
+          "key": "evidence",
+          "weight": 20,
+          "rating": 2,
+          "points": 10
+        },
+        {
+          "key": "differentiation",
+          "weight": 20,
+          "rating": 3,
+          "points": 15
+        },
+        {
+          "key": "feasibility",
+          "weight": 15,
+          "rating": 2,
+          "points": 7.5
+        },
+        {
+          "key": "maintenance",
+          "weight": 10,
+          "rating": 2,
+          "points": 5
+        },
+        {
+          "key": "demandValue",
+          "weight": 10,
+          "rating": 2,
+          "points": 5
+        }
+      ],
+      "recommendation": "Conditional opportunity — collect evidence",
+      "blockers": [],
+      "actions": [
+        "Confirm net time savings after review and correction.",
+        "Validate setup and ongoing expenses.",
+        "Record measurable business outcomes; do not count speculative revenue as realized savings."
+      ],
+      "handoff": {
+        "label": "Stack Economics",
+        "url": "https://stacklab-beta.vercel.app/roi/"
+      }
+    },
+    "next": "Resolve prerequisites; plan a restricted validation pilot",
+    "blockers": [
+      "Validate a focused private prototype.",
+      "Test backend authentication, authorization and data isolation."
+    ],
+    "cross": [],
+    "actions": [
+      "Establish a measured baseline for Minutes per synthetic intake and missed checklist items.",
+      "Test a narrow workflow with synthetic or redacted data.",
+      "Compare quality, time saved and reviewer corrections against the baseline.",
+      "Verify actual permissions and platform eligibility.",
+      "Separate internal and external release scopes.",
+      "Measure usage and maintenance load before expanding.",
+      "Confirm net time savings after review and correction.",
+      "Validate setup and ongoing expenses.",
+      "Record measurable business outcomes; do not count speculative revenue as realized savings."
+    ],
+    "handoffs": [
+      {
+        "label": "Workflow Forge",
+        "url": "https://stacklab-beta.vercel.app/workflows/"
+      },
+      {
+        "label": "Plugin Blueprint",
+        "url": "https://stacklab-beta.vercel.app/plugins/"
+      },
+      {
+        "label": "Stack Economics",
+        "url": "https://stacklab-beta.vercel.app/roi/"
+      },
+      {
+        "label": "Permission Guard",
+        "url": "https://stacklab-beta.vercel.app/permissions/"
+      },
+      {
+        "label": "Stack Readiness",
+        "url": "https://stacklab-beta.vercel.app/readiness/"
+      }
+    ]
+  },
+  "limitations": [
+    "Illustrative estimates and authored heuristics; not empirically calibrated.",
+    "Time-value equivalent is not cash savings or forecast revenue.",
+    "No security certification, compliance determination or platform approval.",
+    "Use non-sensitive inputs and validate real outcomes.",
+    "StackLab handoffs use manual transfer, not native workspace import."
+  ]
+}

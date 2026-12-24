@@ -8,7 +8,7 @@ An independent Moonshine Capital business capability intelligence toolkit. It he
 
 ## Quick start (Windows)
 
-Prerequisite for preview and checks: Node.js 22 or later, including npm. No npm install, runtime packages, paid API, database, account, credentials or environment variables.
+Prerequisite for preview and `npm run check`: Node.js 22 or later, including npm. These commands require no package installation, paid API, database, account, credentials or environment variables.
 
 ```powershell
 Set-Location -LiteralPath 'C:\Users\jason\OneDrive\Desktop\Moonshine Capital\Engineering as Marketing Tools\capability-lab'
@@ -79,12 +79,12 @@ if ($LASTEXITCODE -ne 0) { throw 'Remote configuration failed.' }
 if ($LASTEXITCODE -ne 0) { throw 'Push failed. Diagnose before retrying.' }
 ```
 
-3. Import the verified GitHub repository into Vercel; intended project name `capabilitylab`. Use framework preset **Other**, root directory repository root, Node.js 22.x, build command `npm run check`, output directory `dist`, skip install (zero dependencies), no env variables. `vercel.json` explicitly enables `main` and disables other branches for Git deployments. Confirm the production branch is `main` in Vercel. This does not prohibit a manually authorized deployment. The hostname `capabilitylab.vercel.app` is an intended value, not a verified reservation. If different, update canonical metadata, sitemap, brand registry, embed origin and validation expectations before distribution.
+3. Import the verified GitHub repository into Vercel; intended project name `capabilitylab`. Use framework preset **Other**, root directory repository root, Node.js 22.x, build command `npm run check`, output directory `dist`, skip install (the build uses only Node.js), no env variables. `vercel.json` explicitly enables `main` and disables other branches for Git deployments. Confirm the production branch is `main` in Vercel. This does not prohibit a manually authorized deployment. The hostname `capabilitylab.vercel.app` is an intended value, not a verified reservation. If different, update canonical metadata, sitemap, brand registry, embed origin and validation expectations before distribution.
 4. Check the actual production URL and all tool routes; verify CSP, mobile layout, exports, browser session behavior, iframe placement and article/video links. The local checks do not establish successful Vercel deployment.
 
 ## Implementation structure
 
-`site/` is the only public source tree; `scripts/` holds dependency-free Node validation, build and preview server; `tests/` contains pure-engine tests; `docs/` contains source and deployment notes. `site/data/` holds versioned model, brand, tool, use-case and artwork registries. `site/assets/js/engine.mjs` contains all scoring and calculation logic; `app.mjs` renders the controls using DOM text APIs; `embed.mjs` provides constrained distribution and resize messaging. `site/assets/css/core.css` uses verified StackLab Capital Stack design tokens, hard-edged panels, bands and grid. Original article art is packaged as optimized WebP and independently branded SVG/PNG graphics are included. See [Source references](docs/SOURCE-REFERENCES.md), [Model](docs/MODEL.md) and [QA](docs/QA.md).
+`site/` is the only public source tree; `scripts/` holds dependency-free Node validation, build and preview server; `tests/` contains engine, schema and browser tests; `docs/` contains source and deployment notes. `site/data/` holds versioned model, brand, tool, use-case and artwork registries. `site/assets/js/engine.mjs` contains all scoring and calculation logic; `app.mjs` renders the controls using DOM text APIs; `embed.mjs` provides constrained distribution and resize messaging. `site/assets/css/core.css` uses verified StackLab Capital Stack design tokens, hard-edged panels, bands and grid. Original article art is packaged as optimized WebP and independently branded SVG/PNG graphics are included. See [Source references](docs/SOURCE-REFERENCES.md), [Model](docs/MODEL.md) and [QA](docs/QA.md).
 
 ## Boundaries
 
@@ -98,4 +98,16 @@ Consolidated cases with Phase 02 inputs export as `capability-lab-report` schema
 
 Handoff links and the copyable assumptions are manual: no assessment is sent to StackLab and no native workspace import is claimed. For Stack Economics, use people × working days / 12 as monthly user-days, minutes per user-day as minutes per task, and apply realization once; fractional monthly volumes may be rounded by the receiving tool. Review limits and inputs in the receiving tool.
 
-Schemas for consolidated reports and optional implementation briefs are in `docs/`. The supplied Phase 02 fixture tests exercise the application engine; `npm run check` runs those alongside the existing regression suite and build.
+Schemas for consolidated reports and optional implementation briefs are in `docs/`. `npm run check` runs the engine suites, static validation and build without installing packages.
+
+GitHub CI runs those checks, the local HTTP smoke test, report schema compatibility tests, and Chromium browser regressions on pushes and pull requests. To run the additional checks locally on Windows:
+
+```powershell
+node scripts/smoke.mjs
+npm.cmd ci
+npm.cmd run test:schema
+npx.cmd playwright install chromium
+npm.cmd run test:browser
+```
+
+The compatibility tests use synthetic v1 and v2 reports in `tests/fixtures/reports/` and check the published schema separately from runtime rules such as selected opportunity references. The test packages and Chromium installation are for local development and CI. The static site and Vercel build require no package installation.
