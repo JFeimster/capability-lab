@@ -1,0 +1,25 @@
+# Registry maintenance
+
+The shipped data lives under `site/data/`. Every file there is public. Use synthetic examples and keep credentials, customer data and private source documents out of these files.
+
+| Registry | What it owns | What to check when editing |
+|---|---|---|
+| `industry-templates.v2.json` | Industry categories, editable discovery starting points, evidence requirements, action boundaries and handoff references | Keep existing template and industry IDs stable and unique. Use a listed industry and handoff ID, and leave `legacyExampleIndex` unset as `null` unless the template maps to the corresponding entry in `use-cases.json`. Keep templates explicitly illustrative. The Business Case resets distribution to an internal audience with unresolved gates and restores illustrative value defaults when a template loads. |
+| `assessment-model.json` | Core field IDs, defaults, options, numeric bounds and scoring configuration | Preserve field IDs and option values used by saved reports. Keep defaults valid and weight groups at 100. Review `engine.mjs` with any rule change because formulas and some gates are implemented in code. |
+| `opportunity-model.v1.json` and `productization-model.v1.json` | Phase 02 rating definitions, weights and documented decision rules | Keep weight groups at 100 and ratings on the existing 0–4 scale unless deliberately revising the contract. Check `phase02.mjs` as well as the JSON. Some thresholds and distribution gates are implemented directly in code. Update the behavior fixtures when a rule changes intentionally. |
+| `source-assets.registry.json` | Public paths, original filenames, source links and alt text for the registered editorial artwork | Use approved assets and document provenance in `docs/SOURCE-REFERENCES.md` and `docs/source-references.json` where applicable. Verify the asset is under `site/`, its HTML references match and the alt text reflects its use. The registry validation checks file presence. |
+| `handoff.registry.json` | Phase 02 manual implementation destinations, source fields and transfer instructions | Keep destination IDs stable and unique. Check `sourceFields` against the current model and use documented HTTPS destinations. Test the target screen and mapping with synthetic inputs before marking a handoff verified. Keep `mode: manual` and `nativeImport: false` unless an explicit integration has shipped. |
+
+The tool directory and embed generator also use `tools.registry.json`, and older pages and engine output contain their own links. If a destination changes, search for the old URL and check each affected surface. For Stack Economics, convert people × working days ÷ 12 to monthly user-days, use minutes per user-day and apply realization once. A reachable URL alone does not confirm that the target accepts the intended inputs.
+
+## IDs and versions
+
+Use stable IDs when editing labels or guidance. Saved v2 reports reference template IDs, which both the importer and `docs/business-case.v2.schema.json` check. If an ID must change or be retired, plan compatibility for old reports and check the schema, registry references and fixtures together. Reordering a legacy example also requires reviewing any `legacyExampleIndex` references.
+
+Keep registry, assessment model and report schema versions distinct. Record material model or registry revisions in the affected data and documentation. Reserve a report schema version change for an intentional contract change with a defined import path. The published v2 schema also describes normalized v1 exports. The runtime additionally checks cross-field rules such as selected opportunity references and discovery consistency.
+
+## Validation before release
+
+Run `npm run check` for the engine, registry and build checks. After `npm ci`, run `npm run test:schema` for portable report compatibility. Use `npm run test:browser` with Chromium installed when changing template selection, opportunity comparison, productization or import/export behavior. See the [README](../README.md) for setup and [Phase 02 QA](PHASE-02-QA.md) for coverage.
+
+When changing sample inputs or claims, check that the result is described as illustrative. State what evidence would support a stronger conclusion and check any changed destination with synthetic data before recording it as verified. A modeled value is a planning estimate. A distribution or funding handoff does not confer eligibility or approval.

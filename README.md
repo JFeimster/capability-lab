@@ -1,6 +1,6 @@
 <img width="1200" height="825" alt="screenshot-v1" src="https://github.com/user-attachments/assets/59e8c95f-e349-4618-a249-12a6e976001d" />
 
-# CAPABILITY//LAB — v1.0.0 / Phase 01
+# CAPABILITY//LAB
 
 **Know what to build before you build it.**
 
@@ -34,6 +34,7 @@ Do not use `file://` to open the HTML: ES modules and JSON fetch require an HTTP
 | `/distribution/` | Private prototype, private operations, controlled pilot, customer/partner candidate or public candidate; five-stage roadmap |
 | `/value/` | Annual recovered hours, capacity value, operating and development costs, first-year modeled ROI, value-based payback, strategic score and prerequisites |
 | `/business-case/` | Consolidated inputs and output, conflicting-assumption flags, implementation handoffs |
+| `/how-it-works/` | Guide to the four tools, interpreting scores, and handling reports |
 | `/resources/` | Existing article/video/artwork and specialist tools |
 | `/embed/` | Allowlisted tool/channel selection, tracked links, iframe HTML and community link fallback |
 | `/privacy/` | Data handling and educational limitations |
@@ -51,36 +52,13 @@ Use `?embed=1` on the same tool route (no duplicate logic). The embedded header/
 
 The CSP allows self, Distilled Funding domains, and HTTPS Wix/Wixsite subdomains as frame ancestors. Every ancestor must be permitted. Verify in the actual Wix editor and published page; group posts should use a linked image or ordinary link unless the surface supports a validated embed. Clipboard, print, storage and download behavior can be restricted by host sandboxes. Use the standalone fallback. See [Embedding](docs/EMBEDDING.md).
 
-## GitHub and Vercel — manual, after local review
+## GitHub and Vercel
 
-1. Create an **empty** GitHub repository `JFeimster/capability-lab` yourself (no initial README/license). Verify the desired repository name is available. No remote repository has been created by this release.
-2. In the existing generated folder, first inspect `git status` and check it is not already part of another repository. The following guarded command block is for a **new empty remote only**. It does not overwrite an existing repo:
+Clone [JFeimster/capability-lab](https://github.com/JFeimster/capability-lab) if you need a local copy, then follow the quick start above. GitHub Actions runs the repository checks on pushes and pull requests.
 
-```powershell
-Set-Location -LiteralPath 'C:\Users\jason\OneDrive\Desktop\Moonshine Capital\Engineering as Marketing Tools\capability-lab'
-if (Test-Path -LiteralPath '.git') { throw 'A Git repository already exists here. Inspect it before proceeding.' }
-$inside = & git rev-parse --is-inside-work-tree 2>$null
-if ($LASTEXITCODE -eq 0 -and $inside -eq 'true') { throw 'This folder is already inside a Git worktree. Stop and inspect its root.' }
-$remote = 'https://github.com/JFeimster/capability-lab.git'
-$refs = & git ls-remote $remote
-if ($LASTEXITCODE -ne 0) { throw 'Remote is not reachable. Verify the empty GitHub repository and authentication.' }
-if ($refs) { throw 'Remote already contains references. Stop; do not overwrite it.' }
-& npm.cmd run check
-if ($LASTEXITCODE -ne 0) { throw 'Checks failed.' }
-& git init -b main
-if ($LASTEXITCODE -ne 0) { throw 'Git init failed.' }
-& git add -- .
-if ($LASTEXITCODE -ne 0) { throw 'Git add failed.' }
-& git commit -m 'Launch Capability Lab v1.0.0'
-if ($LASTEXITCODE -ne 0) { throw 'Git commit failed.' }
-& git remote add origin $remote
-if ($LASTEXITCODE -ne 0) { throw 'Remote configuration failed.' }
-& git push -u origin main
-if ($LASTEXITCODE -ne 0) { throw 'Push failed. Diagnose before retrying.' }
-```
+The existing Vercel project uses Git-backed production deployments from `main`. The tracked `vercel.json` builds with `npm run check`, serves `dist/`, and disables automatic Git deployments from other branches. The build needs no package install or environment variables. Verify the deployed commit and affected live routes after release.
 
-3. Import the verified GitHub repository into Vercel; intended project name `capabilitylab`. Use framework preset **Other**, root directory repository root, Node.js 22.x, build command `npm run check`, output directory `dist`, skip install (the build uses only Node.js), no env variables. `vercel.json` explicitly enables `main` and disables other branches for Git deployments. Confirm the production branch is `main` in Vercel. This does not prohibit a manually authorized deployment. The hostname `capabilitylab.vercel.app` is an intended value, not a verified reservation. If different, update canonical metadata, sitemap, brand registry, embed origin and validation expectations before distribution.
-4. Check the actual production URL and all tool routes; verify CSP, mobile layout, exports, browser session behavior, iframe placement and article/video links. The local checks do not establish successful Vercel deployment.
+See [Phase 02 QA](docs/PHASE-02-QA.md) for verification evidence and [Registry maintenance](docs/REGISTRY-MAINTENANCE.md) before editing shared models or data.
 
 ## Implementation structure
 

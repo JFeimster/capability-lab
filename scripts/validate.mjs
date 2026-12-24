@@ -11,7 +11,7 @@ for(const section of SECTIONS){const f=model.fields[section];assert(f.length>0);
 for(const weights of [model.discoveryWeights,model.valueWeights])assert.equal(Object.values(weights).reduce((a,b)=>a+b,0),100);
 const example=Object.fromEntries(SECTIONS.map(k=>[k,defaults(model,k)]));const report=makeReport(model,'business-case',example);assert(markdown(report,model).includes('$21,875.00'));assert.deepEqual(importReport(model,report),example);
 const files=[];async function walk(dir){for(const e of await fs.readdir(dir,{withFileTypes:true})){const f=path.join(dir,e.name);if(e.isDirectory())await walk(f);else if(e.isFile())files.push(f);else throw Error('Unexpected symlink: '+f);}}await walk(site);
-const routes=['/','/discover/','/distribution/','/value/','/business-case/','/resources/','/embed/','/privacy/'];
+const routes=['/','/discover/','/distribution/','/value/','/business-case/','/how-it-works/','/resources/','/embed/','/privacy/'];
 for(const route of routes){const f=path.join(site,route,'index.html');const txt=await fs.readFile(f,'utf8');assert(txt.includes(`<link rel="canonical" href="${brand.origin}${route}">`));assert.equal((txt.match(/<h1(?:\s|>)/g)||[]).length,1,route);assert(txt.includes('id="main"'));assert(!/\son\w+=|<style\b|style="/i.test(txt),'Inline HTML handler/style '+route);}
 for(const t of reg.tools){assert(routes.includes(t.path));assert(t.status==='live'&&t.embed);assert(t.handoff.startsWith('https://stacklab-beta.vercel.app/'));}
 for(const a of assets.assets)await fs.access(path.join(site,a.file));
