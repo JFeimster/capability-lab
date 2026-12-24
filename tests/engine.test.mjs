@@ -37,6 +37,9 @@ test('fractional rates from existing reports keep their original precision',()=>
 test('generated frames delegate clipboard writes to the embedded tool',()=>{
  const result=buildEmbed({path:'/value/',name:'Scorecard'},'article',1500);
  assert.match(result.markup,/<iframe [^>]* allow="clipboard-write"/);
+ assert.equal(result.height,1200);assert.equal(result.maxWidth,940);assert.match(result.markup,/max-width:940px/);assert.match(result.markup,/max-height:1200px/);
+ const flexible=buildEmbed({id:'value',path:'/value/',name:'Scorecard'},'newsletter',2100,{utm_campaign:'Winter-26',utm_content:'scorecard'});assert.equal(flexible.height,2100);assert.equal(flexible.maxWidth,null);assert.equal(new URL(flexible.link).searchParams.get('utm_campaign'),'winter-26');assert.equal(new URL(flexible.link).searchParams.get('utm_content'),'scorecard');
+ assert(buildEmbed({path:'/business-case/',name:'Business Case'},'community',1800).linkOnly);
 });
 test('tool navigation preserves cleaned attribution on same-origin destinations',()=>{
  const launched='https://capabilitylab.vercel.app/discover/?embed=1&utm_source=WIX&utm_medium=article&partner_id=bad%20id';

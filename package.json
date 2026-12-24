@@ -9,7 +9,7 @@
   "scripts": {
     "test": "node --test tests/engine.test.mjs tests/phase02.test.mjs",
     "test:schema": "node --test tests/schema-compatibility.test.mjs",
-    "test:browser": "node --test tests/browser/assessment-flows.test.mjs",
+    "test:browser": "node --test tests/browser/assessment-flows.test.mjs tests/browser/publisher.test.mjs",
     "validate": "node scripts/validate.mjs",
     "build": "node scripts/build.mjs",
     "check": "npm run test && npm run validate && npm run build",

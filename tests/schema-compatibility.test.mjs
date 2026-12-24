@@ -15,6 +15,7 @@ const fixture = name => readJson(`./fixtures/reports/synthetic-${name}.json`);
 const ajv = new Ajv2020({allErrors: true});
 addFormats(ajv);
 const validateSchema = ajv.compile(readJson('../docs/business-case.v2.schema.json'));
+const validateBriefSchema = ajv.compile(readJson('../docs/implementation-brief.v1.schema.json'));
 const importReport = report => importPortable(model, opportunity, productization, templates, report);
 
 function assertMatchesSchema(report) {
@@ -119,4 +120,10 @@ test('guided optional omissions remain absent in v1 and null in v2 without synth
  const comparison=phaseReport(model,opportunity,productization,templates,inputs,phase);
  assertMatchesSchema(comparison);assert.equal(comparison.result.phase02.productization,null);
  assert.equal(importReport(comparison).phase.productization,null);
+});
+
+test('publisher implementation brief matches the portable manual handoff schema',()=>{
+ const brief={schemaVersion:'1.0.0',kind:'capability-implementation-brief',source:'capability-lab',generatedAt:new Date().toISOString(),capability:{name:'Synthetic capability',objective:'efficiency',problem:'A recurring synthetic task needs review.',successMetric:'Measure cycle time over one month.'},distribution:{audience:'internal',recommendedStage:1,blockers:[]},economics:{assumptions:{people:1,minutes:0,days:1,realization:0,rate:0,monthly:0,setup:0,evidence:'0',differentiation:'0',feasibility:'0',maintenance:'0',demandValue:'0'},annualRecoveredHours:0,annualNetCapacityValue:0,firstYearNetCapacityValue:0},controls:{risk:'low',humanReviewRequired:true,syntheticDataOnly:true},handoff:{targetId:'workflow',mode:'manual'},limitations:['Manual transfer only.']};
+ assert.ok(validateBriefSchema(brief),ajv.errorsText(validateBriefSchema.errors));
+ brief.capability.problem='';assert.equal(validateBriefSchema(brief),false);
 });

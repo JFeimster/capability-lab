@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "channels": {
+    "article": {"label":"Wix article or page","source":"wix","medium":"article","wix":true},
+    "community": {"label":"Wix community","source":"wix","medium":"community","wix":true,"linkOnly":true},
+    "newsletter": {"label":"Newsletter","source":"newsletter","medium":"email"},
+    "video": {"label":"Video description","source":"youtube","medium":"video"},
+    "partner": {"label":"Partner resource","source":"partner","medium":"referral"}
+  },
+  "resources": [
+    {"id":"article","title":"Private vs Public ChatGPT Plugins article","url":"https://www.distilledfunding.com/post/private-vs-public-chatgpt-plugins","kind":"article"},
+    {"id":"video","title":"Private vs Public ChatGPT Plugins video","url":"https://youtu.be/LrYxrR_79oQ","kind":"video"},
+    {"id":"stacklab","title":"StackLab manual implementation tools","url":"https://stacklab-beta.vercel.app/workflows/","kind":"handoff"},
+    {"id":"funding-prep","title":"AI Funding Prep Lab preparation tools","url":"https://ai-funding-prep-lab.vercel.app/document-checklist/","kind":"resource"}
+  ],
+  "limitations": ["Planning estimates are not guarantees or approvals.","Capability Lab reports are manually transferred and are not native StackLab imports.","No assessment inputs are included in campaign links or distribution events."]
+}
