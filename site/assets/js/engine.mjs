@@ -8,14 +8,15 @@ export function defaults(model,section){return Object.fromEntries(model.fields[s
 export function validate(model,section,raw){
   if(!SECTIONS.includes(section)||!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Invalid assessment section.');
   return Object.fromEntries(model.fields[section].map(f=>{
+    const invalid=message=>Object.assign(new Error(f.label+': '+message),{fieldId:section+'-'+f.id});
     let v=raw[f.id];
     if(f.type==='number'){
-      if(typeof v!=='number'&&typeof v!=='string'||typeof v==='string'&&!v.trim())throw Error(f.label+': enter a valid number.');
-      v=Number(v);if(!Number.isFinite(v)||v<f.min||v>f.max||(f.step===1&&!Number.isInteger(v)))throw Error(`${f.label}: enter ${f.step===1?'a whole number':'a number'} from ${f.min} to ${f.max}.`);
+      if(typeof v!=='number'&&typeof v!=='string'||typeof v==='string'&&!v.trim())throw invalid('enter a valid number.');
+      v=Number(v);if(!Number.isFinite(v)||v<f.min||v>f.max||(f.step===1&&!Number.isInteger(v)))throw invalid(`enter ${f.step===1?'a whole number':'a number'} from ${f.min} to ${f.max}.`);
     } else if(f.type==='select'){
-      if(typeof v!=='string'||!f.options.some(o=>o.value===v))throw Error(f.label+': select a listed option.');
+      if(typeof v!=='string'||!f.options.some(o=>o.value===v))throw invalid('select a listed option.');
     } else {
-      if(typeof v!=='string'||!v.trim()||v.trim().length>f.maxLength)throw Error(f.label+`: enter 1–${f.maxLength} characters.`);
+      if(typeof v!=='string'||!v.trim()||v.trim().length>f.maxLength)throw invalid(`enter 1–${f.maxLength} characters.`);
       v=v.trim();
     }
     return [f.id,v];

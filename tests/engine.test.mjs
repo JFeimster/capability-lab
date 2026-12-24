@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs/promises';
 import {defaults,discovery,distribution,valueScore,businessCase,makeReport,importReport,markdown,validate,SECTIONS} from '../site/assets/js/engine.mjs';
-import {buildEmbed,allowedParent,cleanAttribution} from '../site/assets/js/embed.mjs';
+import {buildEmbed,allowedParent,cleanAttribution,trackedUrl} from '../site/assets/js/embed.mjs';
 const model=JSON.parse(await fs.readFile(new URL('../site/data/assessment-model.json',import.meta.url),'utf8'));const fresh=()=>Object.fromEntries(SECTIONS.map(k=>[k,defaults(model,k)]));const d=()=>fresh().discover,a=()=>fresh().distribution,v=()=>fresh().value;
 const ready=()=>({...a(),audience:'public',proprietary:'no',demand:'yes',validated:'yes',access:'yes',separation:'yes',support:'yes',policy:'yes',consequential:'no',oversight:'yes'});
 test('article economics exactly reproduce 625 hours and $19,475 annual net',()=>{const r=valueScore(model,v());assert.equal(r.annualHours,625);assert.equal(r.annualGross,21875);assert.equal(r.annualOperating,2400);assert.equal(r.annualNet,19475);assert.equal(r.firstYearNet,16475);assert.equal(r.firstYearCost,5400);assert(Math.abs(r.paybackMonths-3000/(19475/12))<1e-10);});
@@ -25,3 +25,23 @@ test('partial report and incompatible imports handled',()=>{const input=fresh(),
 test('markdown escapes markup and includes sources, evidence and handoffs',()=>{const input=fresh();input.discover.name='<img onerror=x>';const r=makeReport(model,'business-case',input),md=markdown(r,model);assert(md.includes('\\<img'));assert(md.includes('https://youtu.be/LrYxrR_79oQ'));assert(md.includes('Manual')||md.includes('manual transfer'));assert(md.includes('625'));});
 test('embed only accepts fixed routes and safe height',()=>{const tool={path:'/value/',name:'Value <score>'};const r=buildEmbed(tool,'article',1500);assert(r.markup.includes('embed=1'));assert(r.markup.includes('&amp;'));assert(r.markup.includes('&lt;score&gt;'));assert(r.link.includes('utm_source=wix'));assert(!r.link.includes('embed=1'));assert(buildEmbed(tool,'community',1500).linkOnly);assert.throws(()=>buildEmbed({...tool,path:'https://evil.example'},'article',1500));assert.throws(()=>buildEmbed(tool,'article',0));});
 test('embed origin and attribution checks block deceptive hosts and unbounded input',()=>{assert(allowedParent('https://www.distilledfunding.com'));assert(allowedParent('https://site.wixsite.com'));assert(!allowedParent('https://distilledfunding.com.evil.example'));assert(!allowedParent('http://site.wix.com'));assert(!allowedParent('https://evil.example'));assert(allowedParent('http://127.0.0.1:8080','http://127.0.0.1:8081',true));assert.deepEqual(cleanAttribution({utm_source:'WIX',partner_id:'bad<script>',foo:'ignored'}),{utm_source:'wix'});});
+test('field validation exposes the rejected input to the form',()=>{
+ assert.throws(()=>validate(model,'value',{...v(),people:''}),{fieldId:'value-people'});
+ assert.throws(()=>validate(model,'discover',{...d(),name:' '}),{fieldId:'discover-name'});
+ assert.throws(()=>validate(model,'distribution',{...a(),audience:'invalid'}),{fieldId:'distribution-audience'});
+});
+test('fractional rates from existing reports keep their original precision',()=>{
+ const report=makeReport(model,'value',{value:{...v(),rate:35.001}});
+ assert.equal(importReport(model,report).value.rate,35.001);
+});
+test('generated frames delegate clipboard writes to the embedded tool',()=>{
+ const result=buildEmbed({path:'/value/',name:'Scorecard'},'article',1500);
+ assert.match(result.markup,/<iframe [^>]* allow="clipboard-write"/);
+});
+test('tool navigation preserves cleaned attribution on same-origin destinations',()=>{
+ const launched='https://capabilitylab.vercel.app/discover/?embed=1&utm_source=WIX&utm_medium=article&partner_id=bad%20id';
+ const combined='https://capabilitylab.vercel.app/business-case/';
+ assert.equal(trackedUrl('/business-case/',launched),combined+'?utm_source=wix&utm_medium=article');
+ assert.equal(trackedUrl('/business-case/?utm_source=direct#main',launched),combined+'?utm_source=direct&utm_medium=article#main');
+ assert.equal(trackedUrl('https://stacklab-beta.vercel.app/',launched),'https://stacklab-beta.vercel.app/');
+});

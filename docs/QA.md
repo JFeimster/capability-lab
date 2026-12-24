@@ -1,5 +1,7 @@
 # Quality checks — Phase 01
 
+See [Batch 01C production verification](BATCH-01C.md) for the later live and local browser results. The notes below describe the original Phase 01 packaging environment.
+
 ## Completed in this environment
 
 - Node.js v22.16.0: 22 pure-engine tests passed, 0 failures. Article ROI example, bounds, realization, zero/negative cost edge cases, hard distribution gates, high-risk restrictions, conflicting assumptions, report round-trip, invalid imports, Markdown escaping, safe embeds and attribution.

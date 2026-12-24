@@ -2,6 +2,8 @@
 
 Use `/embed/` on the deployed hostname to create a fixed-height iframe or standalone tracked URL. The same route and engine serve standalone and `?embed=1`. Generated links use allowlisted channel names and a fixed intended production domain. Verify hostname and all ancestor origins before distributing. Default CSP does not allow arbitrary partner hosts. For those hosts, use linked artwork or standalone links until deliberately allowlisted and tested.
 
+Generated iframe HTML includes `allow="clipboard-write"` for Markdown copy. Use the same attribute on an existing HTML embed if the host permits it. Browser permissions and host sandbox settings still apply. If copy fails, open the Markdown preview to select the text or use the standalone link.
+
 Recommended placements:
 
 - Private vs Public ChatGPT Plugins article → `/distribution/?embed=1`.

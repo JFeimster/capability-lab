@@ -1,5 +1,5 @@
 import {SECTIONS,defaults,makeReport,importReport,markdown,money,decimal} from './engine.mjs';
-import {initEmbed,buildEmbed} from './embed.mjs';
+import {initEmbed,buildEmbed,trackedUrl} from './embed.mjs';
 import {copyText,saveFile} from './export.mjs';
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=String(text);if(cls)e.className=cls;return e;};
@@ -9,9 +9,50 @@ const sessionKey='capability-lab-session-v1';
 initEmbed();for(const a of document.querySelectorAll('nav a'))if(new URL(a.href).pathname===location.pathname)a.setAttribute('aria-current','page');
 async function load(name){const r=await fetch('/data/'+name);if(!r.ok)throw Error('Could not load '+name+'.');return r.json();}
 function btn(label,fn,primary=false){const b=el('button',label,'btn '+(primary?'primary':'secondary')+' small');b.type='button';b.addEventListener('click',fn);return b;}
-function link(label,url){const a=el('a',label,'btn secondary small');a.href=url;return a;}
+function link(label,url){const a=el('a',label,'btn secondary small');a.href=trackedUrl(url);return a;}
 function panel(title){const p=el('section',undefined,'panel'),head=el('h2',title,'panel-band'),body=el('div',undefined,'panel-body');p.append(head,body);return {p,body};}
-function field(f,k,value){const id=k+'-'+f.id,l=el('label',undefined,'field'+(f.type==='textarea'?' wide':''));l.htmlFor=id;l.append(el('span',f.label));let input;if(f.type==='select'){input=el('select');for(const o of f.options){const opt=el('option',o.label);opt.value=o.value;input.append(opt);}}else if(f.type==='textarea'){input=el('textarea');input.rows=3;input.maxLength=f.maxLength;}else{input=el('input');input.type=f.type;if(f.type==='number'){input.min=f.min;input.max=f.max;input.step=f.step;input.inputMode=f.step===1?'numeric':'decimal';}else input.maxLength=f.maxLength;}input.id=id;input.required=true;input.value=value;if(f.help){const h=el('small',f.help);h.id=id+'-help';input.setAttribute('aria-describedby',h.id);l.append(input,h);}else l.append(input);return l;}
+function field(f,k,value){
+ const id=k+'-'+f.id,label=el('label',undefined,'field'+(f.type==='textarea'?' wide':''));
+ const caption=el('span',f.label);
+ caption.id=id+'-label';
+ label.htmlFor=id;
+ label.append(caption);
+ let input;
+ if(f.type==='select'){
+  input=el('select');
+  for(const o of f.options){
+   const option=el('option',o.label);
+   option.value=o.value;
+   input.append(option);
+  }
+ }else if(f.type==='textarea'){
+  input=el('textarea');
+  input.rows=3;
+  input.maxLength=f.maxLength;
+ }else{
+  input=el('input');
+  input.type=f.type;
+  if(f.type==='number'){
+   input.min=f.min;
+   input.max=f.max;
+   // Preserve fractional values accepted by the calculator and existing reports.
+   input.step=f.step===1?'1':'any';
+   input.inputMode=f.step===1?'numeric':'decimal';
+  }else input.maxLength=f.maxLength;
+ }
+ input.id=id;
+ input.required=true;
+ input.value=value;
+ input.setAttribute('aria-labelledby',caption.id);
+ label.append(input);
+ if(f.help){
+  const help=el('small',f.help);
+  help.id=id+'-help';
+  input.setAttribute('aria-describedby',help.id);
+  label.append(help);
+ }
+ return label;
+}
 function metric(label,value,primary=false){const d=el('div',undefined,'metric'+(primary?' primary':''));d.append(el('span',label),el('strong',value));return d;}
 function metricGrid(items){const g=el('div',undefined,'metric-grid');items.forEach(([k,v],i)=>g.append(metric(k,v,i<2)));return g;}
 function bullets(items){const ul=el('ul');for(const x of items)ul.append(el('li',x));return ul;}
@@ -23,20 +64,40 @@ async function mountTools(){
  const [model,examples]=await Promise.all([load('assessment-model.json'),load('use-cases.json')]);const active=page==='business-case'?SECTIONS:[page];const root=$('tool-app');let current=null;
  const left=el('div',undefined,'input-panel'),right=panel('Live business intelligence'),workspace=el('div',undefined,'workspace');right.p.classList.add('result-panel');workspace.append(left,right.p);root.replaceChildren(workspace);
  const inputPanel=panel('Assessment inputs'),form=el('form');form.addEventListener('submit',e=>{e.preventDefault();render();});inputPanel.body.append(form);left.append(inputPanel.p);
- const controls=el('div',undefined,'actions toolbar'),status=el('p',undefined,'status'),err=el('p',undefined,'error');status.setAttribute('role','status');err.setAttribute('role','alert');left.append(controls,status,err);
+ const controls=el('div',undefined,'actions toolbar'),status=el('p',undefined,'status'),err=el('span',undefined,'error');status.setAttribute('role','status');err.setAttribute('role','alert');err.id='input-error';left.append(controls,status,err);
  const exportBar=el('div',undefined,'actions');const reportBox=el('pre',undefined,'report-preview');reportBox.tabIndex=0;reportBox.setAttribute('aria-label','Generated Markdown report');const expStatus=el('p',undefined,'status');expStatus.setAttribute('role','status');
+ let invalidInput=null,originalDescription=null;
+ function showInputError(error){
+  const input=error?.fieldId?$(error.fieldId):null;
+  if(input!==invalidInput){
+   if(invalidInput){
+    invalidInput.removeAttribute('aria-invalid');
+    if(originalDescription)invalidInput.setAttribute('aria-describedby',originalDescription);
+    else invalidInput.removeAttribute('aria-describedby');
+   }
+   invalidInput=input;
+   if(input){
+    originalDescription=input.getAttribute('aria-describedby');
+    input.setAttribute('aria-invalid','true');
+    input.setAttribute('aria-describedby',[originalDescription,err.id].filter(Boolean).join(' '));
+    input.closest('.field').append(err);
+   }else status.after(err);
+  }
+  err.textContent=error?.message??'';
+ }
  function collect(){return Object.fromEntries(active.map(k=>[k,Object.fromEntries(model.fields[k].map(f=>[f.id,$(k+'-'+f.id).value]))]));}
  function fill(inputs){for(const k of active)if(inputs[k])for(const f of model.fields[k])$(k+'-'+f.id).value=inputs[k][f.id];render();}
  for(const k of active){const sec=el('section',undefined,'form-section'),h=el('h3');h.append(el('span',String(SECTIONS.indexOf(k)+1).padStart(2,'0')+' / INPUTS'),document.createTextNode(sections[k]));sec.append(h);if(k==='discover'){const label=el('label',undefined,'field');label.htmlFor='example';label.append(el('span','Load an illustrative use case'));const sel=el('select');sel.id='example';const prompt=el('option','Choose an example…');prompt.value='';sel.append(prompt);examples.examples.forEach((x,i)=>{const o=el('option',x.name);o.value=String(i);sel.append(o);});sel.addEventListener('change',()=>{if(sel.value!==''){const x=examples.examples[Number(sel.value)];fill({discover:{...defaults(model,'discover'),...x}});sel.value='';status.textContent='Example loaded. Review all assumptions before exporting.';}});label.append(sel);sec.append(label);}const grid=el('div',undefined,'fields');for(const f of model.fields[k])grid.append(field(f,k,f.default));sec.append(grid);form.append(sec);}
  const copy=btn('Copy Markdown',async()=>{try{if(!current)return;await copyText(markdown(current,model));expStatus.textContent='Markdown copied.';}catch(e){expStatus.textContent=e.message;}},true);const md=btn('Download .md',()=>{if(current)saveFile('capability-lab-'+page+'.md',markdown(current,model),'text/markdown;charset=utf-8');});const json=btn('Download .json',()=>{if(current)saveFile('capability-lab-'+page+'.json',JSON.stringify(current,null,2)+'\n','application/json;charset=utf-8');});const print=btn('Print / PDF',()=>{if(current)window.print();});exportBar.append(copy,md,json,print);
  const buttons=[copy,md,json,print];
- function render(){try{const inputs=collect();current=makeReport(model,page,inputs);err.textContent='';const r=current.result;right.body.replaceChildren();if(page==='business-case'){const summary=el('section');summary.append(el('h3',r.name),verdict(r.next),metricGrid([['Discovery score',r.discover.score+'/100'],['Value score',r.value.score+'/100'],['Annual hours recovered',decimal(r.value.annualHours)],['First-year net capacity',money(r.value.firstYearNet)]]),blockers(r.blockers),el('h3','Distribution recommendation'),el('p',r.distribution.recommendation),el('h3','Implementation resources'));const links=el('div',undefined,'actions');r.handoffs.forEach(h=>links.append(link(h.label+' ↗',h.url)));summary.append(links);right.body.append(summary);SECTIONS.forEach(k=>right.body.append(resultSection(k,r[k])));}else right.body.append(resultSection(page,r));reportBox.textContent=markdown(current,model);const details=el('details');details.append(el('summary','Preview full Markdown report'),reportBox);right.body.append(el('section'));const bottom=right.body.lastElementChild;bottom.append(el('h3','Portable report'),exportBar,expStatus,details,el('p','JSON exports contain input assumptions and results. They can be re-imported here; StackLab uses a separate native workspace format.','note'));buttons.forEach(b=>b.disabled=false);}catch(e){current=null;buttons.forEach(b=>b.disabled=true);err.textContent=e.message;right.body.replaceChildren(el('p','Correct the highlighted input values to calculate a valid report.','notice'));}}
- form.addEventListener('input',render);form.addEventListener('change',render);
+ function render(){try{const inputs=collect();current=makeReport(model,page,inputs);showInputError();const r=current.result;right.body.replaceChildren();if(page==='business-case'){const summary=el('section');summary.append(el('h3',r.name),verdict(r.next),metricGrid([['Discovery score',r.discover.score+'/100'],['Value score',r.value.score+'/100'],['Annual hours recovered',decimal(r.value.annualHours)],['First-year net capacity',money(r.value.firstYearNet)]]),blockers(r.blockers),el('h3','Distribution recommendation'),el('p',r.distribution.recommendation),el('h3','Implementation resources'));const links=el('div',undefined,'actions');r.handoffs.forEach(h=>links.append(link(h.label+' ↗',h.url)));summary.append(links);right.body.append(summary);SECTIONS.forEach(k=>right.body.append(resultSection(k,r[k])));}else right.body.append(resultSection(page,r));reportBox.textContent=markdown(current,model);const details=el('details');details.append(el('summary','Preview full Markdown report'),reportBox);right.body.append(el('section'));const bottom=right.body.lastElementChild;bottom.append(el('h3','Portable report'),exportBar,expStatus,details,el('p','JSON exports contain input assumptions and results. They can be re-imported here; StackLab uses a separate native workspace format.','note'));buttons.forEach(b=>b.disabled=false);}catch(e){current=null;buttons.forEach(b=>b.disabled=true);showInputError(e);right.body.replaceChildren(el('p','Correct the highlighted input values to calculate a valid report.','notice'));}}
+ // A second render on blur can detach export buttons before their click fires.
+ form.addEventListener('input',render);
  controls.append(btn('Reset example',()=>{fill(Object.fromEntries(active.map(k=>[k,defaults(model,k)])));status.textContent='Illustrative values restored. Saved draft unchanged.';}));
  const save=btn('Save session draft',()=>{if(!current){status.textContent='Correct inputs before saving.';return;}try{let old={};const raw=sessionStorage.getItem(sessionKey);if(raw){const parsed=JSON.parse(raw);if(parsed&&typeof parsed==='object'&&!Array.isArray(parsed))for(const k of SECTIONS)if(parsed[k]){try{old[k]=importReport(model,{kind:'capability-lab-report',schemaVersion:'1.0.0',section:k,inputs:{[k]:parsed[k]}})[k];}catch{}}}sessionStorage.setItem(sessionKey,JSON.stringify({...old,...current.inputs}));status.textContent='Saved in this browser tab session only. Open Business Case to combine saved modules.';}catch{status.textContent='Session storage unavailable. Download JSON and import in Business Case instead.';}});controls.append(save,btn('Restore session draft',()=>{try{const raw=sessionStorage.getItem(sessionKey);if(!raw)throw Error('No saved draft in this session.');const parsed=JSON.parse(raw),valid={};for(const k of active)if(parsed[k])Object.assign(valid,importReport(model,{kind:'capability-lab-report',schemaVersion:'1.0.0',section:k,inputs:{[k]:parsed[k]}}));if(!Object.keys(valid).length)throw Error('No saved draft for this module.');fill(valid);status.textContent='Restored '+Object.keys(valid).map(k=>sections[k]).join(', ')+'. Other fields remain unchanged.';}catch(e){status.textContent=e.message;}}),btn('Clear session draft',()=>{try{sessionStorage.removeItem(sessionKey);status.textContent='Saved session draft cleared. Current form values remain.';}catch{status.textContent='Session storage unavailable.';}}));
  if(page!=='business-case')controls.append(link('Open Business Case →','/business-case/'));
  const importLabel=el('label',undefined,'field wide');importLabel.htmlFor='report-import';importLabel.append(el('span','Import Capability Lab JSON report'));const file=el('input');file.id='report-import';file.type='file';file.accept='.json,application/json';importLabel.append(file,el('small','Imports matching inputs only. Existing fields for other modules are preserved. No uploaded files leave the browser.'));left.append(importLabel);file.addEventListener('change',async()=>{try{const f=file.files[0];if(!f)return;if(f.size>500000)throw Error('Report exceeds 500 KB.');const valid=importReport(model,JSON.parse(await f.text()));if(!active.some(k=>valid[k]))throw Error('This report belongs to a different module. Import it in Business Case.');fill(valid);status.textContent='Imported valid inputs. Results recalculated locally.';}catch(e){status.textContent='Import failed: '+e.message;}finally{file.value='';}});
  render();
 }
-async function mountEmbed(){const registry=await load('tools.registry.json'),root=$('embed-app'),p=panel('Embed configuration');root.replaceChildren(p.p);const form=el('div',undefined,'fields'),tool=el('select'),channel=el('select'),height=el('input');height.type='number';height.min=320;height.max=4000;height.step=1;height.value=registry.tools[0].height;registry.tools.forEach(t=>{const o=el('option',t.name);o.value=t.id;tool.append(o);});for(const [value,label] of Object.entries({article:'Wix blog article',page:'Wix page',community:'Wix community (link only)',newsletter:'Newsletter',linkedin:'LinkedIn',youtube:'YouTube',partner:'Partner page'})){const o=el('option',label);o.value=value;channel.append(o);}for(const [id,label,input] of [['embed-tool','Tool',tool],['embed-channel','Channel',channel],['embed-height','Iframe height (px)',height]]){input.id=id;const l=el('label',undefined,'field');l.htmlFor=id;l.append(el('span',label),input);form.append(l);}const out=el('textarea');out.readOnly=true;out.id='embed-code';out.className='embed-output';out.setAttribute('aria-label','Generated embed HTML or link');const status=el('p',undefined,'status');status.setAttribute('role','status');const standalone=el('a','Open generated destination ↗','btn secondary small');standalone.target='_blank';standalone.rel='noopener';let result;const copy=btn('Copy output',async()=>{try{if(!result)return;await copyText(out.value);status.textContent='Copied.';}catch(e){status.textContent=e.message;}},true);const linkCopy=btn('Copy tracked link',async()=>{try{if(!result)return;await copyText(result.link);status.textContent='Link copied.';}catch(e){status.textContent=e.message;}});function update(){try{result=buildEmbed(registry.tools.find(t=>t.id===tool.value),channel.value,Number(height.value));out.value=result.linkOnly?result.link:result.markup;standalone.href=result.link;standalone.hidden=false;copy.disabled=linkCopy.disabled=false;status.textContent=result.linkOnly?'Community: use a link or linked artwork.':'Preview the actual deployed host and resize the Wix outer frame as needed.';}catch(e){result=null;out.value='';standalone.hidden=true;copy.disabled=linkCopy.disabled=true;status.textContent=e.message;}}tool.addEventListener('change',()=>{height.value=registry.tools.find(t=>t.id===tool.value).height;update();});channel.addEventListener('change',update);height.addEventListener('input',update);const actions=el('div',undefined,'actions');actions.append(copy,linkCopy,standalone);p.body.append(form,el('p','Generated URLs use the intended production hostname. Do not distribute until Vercel assigns and verifies it.','note'),out,actions,status);update();}
+async function mountEmbed(){const registry=await load('tools.registry.json'),root=$('embed-app'),p=panel('Embed configuration');root.replaceChildren(p.p);const form=el('div',undefined,'fields'),tool=el('select'),channel=el('select'),height=el('input');height.type='number';height.min=320;height.max=4000;height.step=1;height.value=registry.tools[0].height;registry.tools.forEach(t=>{const o=el('option',t.name);o.value=t.id;tool.append(o);});for(const [value,label] of Object.entries({article:'Wix blog article',page:'Wix page',community:'Wix community (link only)',newsletter:'Newsletter',linkedin:'LinkedIn',youtube:'YouTube',partner:'Partner page'})){const o=el('option',label);o.value=value;channel.append(o);}for(const [id,label,input] of [['embed-tool','Tool',tool],['embed-channel','Channel',channel],['embed-height','Iframe height (px)',height]]){input.id=id;const l=el('label',undefined,'field');l.htmlFor=id;l.append(el('span',label),input);form.append(l);}const out=el('textarea');out.readOnly=true;out.id='embed-code';out.className='embed-output';out.setAttribute('aria-label','Generated embed HTML or link');const status=el('p',undefined,'status');status.setAttribute('role','status');const standalone=el('a','Open generated destination ↗','btn secondary small');standalone.target='_blank';standalone.rel='noopener';let result;const copy=btn('Copy output',async()=>{try{if(!result)return;await copyText(out.value);status.textContent='Copied.';}catch(e){status.textContent=e.message;}},true);const linkCopy=btn('Copy tracked link',async()=>{try{if(!result)return;await copyText(result.link);status.textContent='Link copied.';}catch(e){status.textContent=e.message;}});function update(){try{result=buildEmbed(registry.tools.find(t=>t.id===tool.value),channel.value,Number(height.value));out.value=result.linkOnly?result.link:result.markup;standalone.href=result.link;standalone.hidden=false;copy.disabled=linkCopy.disabled=false;status.textContent=result.linkOnly?'Community: use a link or linked artwork.':'Preview the actual deployed host and resize the Wix outer frame as needed.';}catch(e){result=null;out.value='';standalone.hidden=true;copy.disabled=linkCopy.disabled=true;status.textContent=e.message;}}tool.addEventListener('change',()=>{height.value=registry.tools.find(t=>t.id===tool.value).height;update();});channel.addEventListener('change',update);height.addEventListener('input',update);const actions=el('div',undefined,'actions');actions.append(copy,linkCopy,standalone);p.body.append(form,out,actions,status);update();}
 try{if(SECTIONS.includes(page)||page==='business-case')await mountTools();else if(page==='embed')await mountEmbed();}catch(e){const box=$('load-error');if(box){box.hidden=false;box.textContent='Unable to initialize: '+e.message+' Start the local HTTP server and reload.';}console.error(e);}
