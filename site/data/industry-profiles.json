@@ -1,0 +1,66 @@
+{
+  "version": "1.0.0",
+  "sourceTemplateRegistry": "industry-templates.v2.json",
+  "industries": [
+    {
+      "id":"smb","slug":"small-business","name":"Small business operations","title":"Small Business Capability Templates","description":"Practical planning templates for recurring small-business work, customer service and internal knowledge.","relatedIndustryIds":["professional","ecommerce"],
+      "overview":"Small businesses often have compact teams covering sales, delivery, administration and customer support at once. A useful capability begins with one repeatable bottleneck, an accountable owner and work that can be tested without exposing customer or financial records.",
+      "challenges":["Staff repeat the same customer explanations and onboarding steps.","Important procedures and approved answers are scattered across documents and people.","Owners cannot easily compare time recovered with review, software and maintenance costs.","Exceptions in invoices, meetings or standard procedures consume attention without clear ownership."],
+      "taxonomyIds":["knowledge-access","workflow-assistance","review-quality","client-customer-experience"],"objectiveIds":["efficiency","experience","growth"],"successMetricIds":["cycle-time","first-pass-quality","customer-resolution"],
+      "evidenceRequirementIds":["measured-baseline","acceptance-rubric","source-and-permission","ongoing-ownership"],
+      "prerequisites":["Name the person who owns the process and the outcome.","Use approved, minimal source material and keep customer records out of public examples.","Define a way to check output quality and escalate exceptions.","Include staff training and recurring maintenance in the practical cost estimate."],
+      "riskContext":"A wrong customer answer, payment-related interpretation or exposure of private records can outweigh time saved. Start with drafts, retrieval or checklists, and keep a person responsible for exceptions.",
+      "assessmentPrompt":"Describe the repeat task, how often it occurs, who is affected and what a reviewer would accept as a successful result."
+    },
+    {
+      "id":"agency","slug":"agencies","name":"Agency operations","title":"Agency Capability Templates","description":"Templates for agency intake, campaign work, proposal preparation, content quality and client reporting.","relatedIndustryIds":["professional","software"],
+      "overview":"Agencies coordinate client context across discovery, creative work, approvals and reporting. The operational opportunity is usually consistency and preparation, while the boundary is client confidentiality and the agency’s responsibility for final advice and deliverables.",
+      "challenges":["Briefs arrive with missing objectives, audiences, constraints or approval owners.","Drafts and reports require repeated checks across client-specific rules and source material.","Campaign numbers need reconciliation before being summarized for a client.","Capacity and margin improvements are difficult to distinguish from rework shifted to reviewers."],
+      "taxonomyIds":["workflow-assistance","review-quality","analysis-research","client-customer-experience"],"objectiveIds":["efficiency","experience","growth"],"successMetricIds":["cycle-time","correction-rate","conversion-quality"],
+      "evidenceRequirementIds":["measured-baseline","acceptance-rubric","source-and-permission","exception-and-escalation","ongoing-ownership"],
+      "prerequisites":["Document client-specific permission, confidentiality and retention boundaries.","Keep campaign source data and attribution rules traceable to their origin.","Name the reviewer who approves external drafts, proposals and reports.","Measure rework and reviewer corrections alongside turnaround time."],
+      "riskContext":"Client-facing copy, performance claims and recommendations can create contractual or reputational harm. Do not publish generated work automatically. Keep client separation and human approval explicit.",
+      "assessmentPrompt":"Choose one repeatable agency workflow and define its client boundary, reviewer, approval point and quality measure."
+    },
+    {
+      "id":"professional","slug":"professional-services","name":"Professional Services Capability Templates","description":"Templates for scoping, document completeness, research synthesis, meeting preparation and deliverable review.","relatedIndustryIds":["agency","funding"],
+      "overview":"Professional services work combines client context, specialist judgment and evidence. Preparation and quality checks may be assisted, but professional accountability, source verification and confidentiality remain with the responsible practitioner.",
+      "challenges":["Engagement scope and assumptions vary across proposals and teams.","Large client files can obscure missing documents or unresolved questions.","Research synthesis may lose citations, dates or distinctions between fact and interpretation.","Review effort is hard to measure when corrections and omissions are not categorized."],
+      "taxonomyIds":["workflow-assistance","review-quality","analysis-research","client-customer-experience"],"objectiveIds":["efficiency","experience","differentiation"],"successMetricIds":["evidence-completeness","source-freshness","escaped-defects"],
+      "evidenceRequirementIds":["measured-baseline","acceptance-rubric","source-and-permission","exception-and-escalation","human-review"],
+      "prerequisites":["Identify the accountable professional and the limits of delegated work.","Use an approved, access-controlled document set with a retention decision.","Define citation, source date and completeness checks before synthesis.","Test difficult and incomplete cases with a reviewer, not only clean examples."],
+      "riskContext":"Advice, legal or financial interpretation, and sensitive client materials require careful access controls and professional review. Keep the tool in a preparation role unless a separately validated process permits more.",
+      "assessmentPrompt":"State which practitioner task is being prepared, what evidence supports it and what judgment must remain with the professional."
+    },
+    {
+      "id":"ecommerce","slug":"ecommerce","name":"E-commerce operations","title":"E-commerce Capability Templates","description":"Templates for inventory planning, product listing quality, returns, supplier comparisons and customer support knowledge.","relatedIndustryIds":["smb","software"],
+      "overview":"E-commerce teams connect catalog quality, inventory, suppliers, returns and customer support. Useful experiments join operational measures to reliable source data and prevent generated changes from reaching listings, orders or customers without review.",
+      "challenges":["Product descriptions and attributes drift across catalogs and sales channels.","Inventory and returns patterns are noisy, seasonal and sensitive to data quality.","Supplier comparisons mix commercial terms that must be checked against source documents.","Support knowledge can become stale as product, shipping and return policies change."],
+      "taxonomyIds":["knowledge-access","review-quality","analysis-research","client-customer-experience"],"objectiveIds":["efficiency","growth","experience"],"successMetricIds":["forecast-error","first-pass-quality","customer-resolution"],
+      "evidenceRequirementIds":["measured-baseline","acceptance-rubric","source-and-permission","exception-and-escalation","ongoing-ownership"],
+      "prerequisites":["Identify authoritative catalog, inventory, policy and supplier sources.","Record data freshness, missing values and seasonal assumptions.","Keep listing, pricing, purchasing and customer commitments behind approval controls.","Measure verified answer quality and returns or rework, not speed alone."],
+      "riskContext":"Incorrect prices, product claims, stock commitments or return guidance can affect customers and cash. Use read-only analysis or draft suggestions first and require approval before operational changes.",
+      "assessmentPrompt":"Pick a measurable catalog, planning or support task and identify which source is authoritative and who approves action."
+    },
+    {
+      "id":"funding","slug":"funding-operations","name":"Funding operations","title":"Funding Operations Capability Templates","description":"Templates for application preparation, lender research, deal summaries, partner onboarding and missing-document workflows.","relatedIndustryIds":["professional","smb"],
+      "overview":"Funding operations depend on accurate, current documents and careful separation between preparation and credit decisions. A capability may organize a file, compare verified public criteria or surface missing items. It must not imply approval, fabricate lender fit or replace a qualified reviewer.",
+      "challenges":["Application files arrive with missing, inconsistent or outdated information.","Lender criteria change and comparisons can become stale without source dates.","Summaries may collapse unknown information into apparent fact.","Partners need consistent onboarding while access and customer consent remain controlled."],
+      "taxonomyIds":["workflow-assistance","review-quality","analysis-research","client-customer-experience"],"objectiveIds":["efficiency","experience","growth"],"successMetricIds":["evidence-completeness","source-freshness","correction-rate"],
+      "evidenceRequirementIds":["measured-baseline","acceptance-rubric","source-and-permission","exception-and-escalation","human-review","ongoing-ownership"],
+      "prerequisites":["Use synthetic or consented, redacted test data with a documented access boundary.","Preserve source links and checked dates for all lender or program information.","Separate preparation and research from eligibility, pricing and approval decisions.","Require human verification of summaries, missing items and any proposed next step."],
+      "riskContext":"Financial, personal and business records can be highly sensitive, and errors can influence consequential funding choices. Keep the workflow preparation-only, avoid forwarding private inputs and require qualified human review.",
+      "assessmentPrompt":"Describe a preparation task rather than an approval decision. Identify the source, data boundary, reviewer and how unknowns will be shown."
+    },
+    {
+      "id":"software","slug":"software","name":"Software and product businesses","title":"Software and Product Capability Templates","description":"Templates for feature opportunities, feedback classification, release documentation, support escalation and productization.","relatedIndustryIds":["agency","ecommerce"],
+      "overview":"Product teams manage feedback, release quality, support and investment choices across changing systems. A good experiment keeps feedback traceable, evaluates errors against labeled examples and includes the cost of maintaining integrations and review.",
+      "challenges":["Feedback volume can hide recurring needs or overrepresent a vocal segment.","Release notes and support routing depend on accurate product and incident context.","Opportunity scores can overstate certainty when evidence and demand are weak.","A prototype can become an unsupported product without an owner or maintenance plan."],
+      "taxonomyIds":["workflow-assistance","review-quality","analysis-research","client-customer-experience","business-case-productization"],"objectiveIds":["efficiency","growth","differentiation"],"successMetricIds":["decision-accuracy","escaped-defects","adoption-and-maintenance"],
+      "evidenceRequirementIds":["measured-baseline","acceptance-rubric","source-and-permission","exception-and-escalation","ongoing-ownership"],
+      "prerequisites":["Define a representative feedback or support sample and its data permissions.","Keep issue, release and customer identifiers out of public examples.","Set a reviewer-approved quality threshold and a route for uncertain cases.","Estimate recurring maintenance, ownership and support before widening access."],
+      "riskContext":"A classification or summary may hide minority needs, introduce release errors or create unsupported customer expectations. Preserve traceability and human review for releases, incidents and product decisions.",
+      "assessmentPrompt":"Name the product workflow, the evidence set, the reviewer and the ongoing owner for the capability after its first test."
+    }
+  ]
+}

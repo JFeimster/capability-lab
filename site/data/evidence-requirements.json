@@ -1,0 +1,20 @@
+{
+  "version": "1.0.0",
+  "riskFieldRef": "assessment-model.json#/fields/discover/risk",
+  "requirements": [
+    {"id":"measured-baseline","title":"Comparable baseline","guidance":"Record current time, quality or service outcomes on comparable work before a pilot. State the sample and completion rule.","appliesTo":["efficiency","growth","experience","differentiation"]},
+    {"id":"acceptance-rubric","title":"Reviewer-owned acceptance criteria","guidance":"Define correct, incomplete and unsafe outputs before testing. Track corrections and unresolved cases separately.","appliesTo":["efficiency","growth","experience","differentiation"]},
+    {"id":"source-and-permission","title":"Approved sources and access boundaries","guidance":"Identify approved source material, its owner, access scope and update responsibility. Use synthetic or redacted examples for public demonstrations.","appliesTo":["efficiency","growth","experience","differentiation"]},
+    {"id":"exception-and-escalation","title":"Exception and escalation path","guidance":"Name cases the workflow must stop on, who reviews them and how a person resumes work. Test failure and low-confidence examples.","appliesTo":["efficiency","growth","experience","differentiation"]},
+    {"id":"human-review","title":"Human review for consequential work","guidance":"For high-consequence work, keep outputs in a reviewed draft or triage state. Assign a qualified reviewer before any consequential action; do not treat a score as authorization.","appliesTo":["efficiency","growth","experience","differentiation"],"riskLevelRef":"assessment-model.json#/fields/discover/risk/options/high"},
+    {"id":"ongoing-ownership","title":"Named owner and ongoing support","guidance":"Assign responsibility for source updates, access changes, user feedback, incident handling and periodic re-evaluation before expanding use.","appliesTo":["efficiency","growth","experience","differentiation"]}
+  ],
+  "riskGuidance": {
+    "sourceRef": "assessment-model.json#/fields/discover/risk/options",
+    "levels": {
+      "low": {"humanReviewRequired": false,"guidance":"Keep a spot-check and a clear correction route. Reassess if scope or impact changes."},
+      "moderate": {"humanReviewRequired":"Assess for the specific workflow","guidance":"Review user impact, reversibility and exception handling. Keep an accountable person available for affected work."},
+      "high": {"humanReviewRequired": true,"guidance":"Require defined human review before consequential use. Use restricted access, explicit escalation and synthetic or redacted test data."}
+    }
+  }
+}

@@ -98,3 +98,7 @@ Business Case now guides Discover, Prioritize (optional), Evaluate, Distribute, 
 Review includes modeled economics, recommendations, all input assumptions, prerequisites, evidence gaps, ordered actions and existing contextual StackLab links. Mark case reviewed records completion for the open page; edits invalidate that completion. Assumption edits also clear productization, and changed discovery clears candidate selection. Session restoration remains explicit and restores validated assessment inputs and assessed ratings; navigation progress and the review acknowledgment restart on reload. Reports retain existing v1/v2 contracts without storing presentation state.
 
 See [Phase 03 QA and release notes](docs/PHASE-03-QA.md) for scoped changes, local evidence and remaining host verification limits.
+
+## Intelligence library
+
+Browse `/templates/` for 30 searchable starting points and `/industries/` for six industry guides. The generated pages contain static content and link to an explicit template preview in Discovery. See [Intelligence library](docs/INTELLIGENCE-LIBRARY.md) for registry and generation details.

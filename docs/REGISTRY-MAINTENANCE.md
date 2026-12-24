@@ -25,3 +25,5 @@ Keep registry, assessment model and report schema versions distinct. Record mate
 Run `npm run check` for the engine, registry and build checks. After `npm ci`, run `npm run test:schema` for portable report compatibility. Use `npm run test:browser` with Chromium installed when changing template selection, opportunity comparison, productization or import/export behavior. See the [README](../README.md) for setup and [Phase 02 QA](PHASE-02-QA.md) for coverage.
 
 When changing sample inputs or claims, check that the result is described as illustrative. State what evidence would support a stronger conclusion and check any changed destination with synthetic data before recording it as verified. A modeled value is a planning estimate. A distribution or funding handoff does not confer eligibility or approval.
+
+The intelligence library registries reference the canonical template, objective and risk IDs. Keep IDs unique and references valid. Run `npm run generate:library` and review generated routes after edits. See [Intelligence library](INTELLIGENCE-LIBRARY.md).

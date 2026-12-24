@@ -1,0 +1,18 @@
+{
+  "version": "1.0.0",
+  "sourceObjectiveField": "assessment-model.json#/fields/discover/objective",
+  "metrics": [
+    {"id":"cycle-time","name":"Cycle time","definition":"Elapsed or active staff time from a defined start point to a reviewed completion.","baseline":"Record comparable work before the pilot and note what counts as complete.","objectiveIds":["efficiency","experience"]},
+    {"id":"first-pass-quality","name":"First-pass quality","definition":"Share of sampled outputs accepted without a substantive correction.","baseline":"Use a reviewer rubric and a consistent sample window.","objectiveIds":["efficiency","differentiation"]},
+    {"id":"correction-rate","name":"Reviewer correction rate","definition":"Frequency and severity of reviewer changes to drafts, classifications or summaries.","baseline":"Separate minor edits from factual or control failures.","objectiveIds":["efficiency","experience"]},
+    {"id":"missing-information","name":"Missing-information rate","definition":"Required fields or evidence items still missing at a defined review point.","baseline":"Define required items and count omissions on comparable cases.","objectiveIds":["efficiency","experience"]},
+    {"id":"source-freshness","name":"Source freshness and verification","definition":"Share of material claims with a current, traceable source checked by a reviewer.","baseline":"Set a source-date rule and record stale or unsupported claims.","objectiveIds":["efficiency","differentiation"]},
+    {"id":"decision-accuracy","name":"Decision-support accuracy","definition":"Agreement with a labeled or independently verified reference set, with errors reviewed by type.","baseline":"Create a representative, permissioned evaluation set before use.","objectiveIds":["efficiency","growth"]},
+    {"id":"customer-resolution","name":"Customer resolution quality","definition":"Resolution time paired with verified answer quality, escalation and repeat-contact measures.","baseline":"Define when an issue is resolved and keep escalation visible.","objectiveIds":["experience","growth"]},
+    {"id":"forecast-error","name":"Forecast error","definition":"Difference between a forecast and a later observed value using a stated time horizon.","baseline":"Preserve a comparable historical method and disclose uncertainty.","objectiveIds":["growth","efficiency"]},
+    {"id":"conversion-quality","name":"Qualified conversion","definition":"Progress to the next agreed customer or partner step, including quality and reversal rates.","baseline":"Define a qualified step and exclude unverified attribution.","objectiveIds":["growth","experience"]},
+    {"id":"evidence-completeness","name":"Evidence completeness","definition":"Share of required decision evidence present, current and attributable to a source.","baseline":"Use an explicit checklist and record unknown separately from absent.","objectiveIds":["efficiency","differentiation"]},
+    {"id":"escaped-defects","name":"Escaped defect rate","definition":"Material errors found after the agreed review or release boundary.","baseline":"Classify severity and track a stable observation window.","objectiveIds":["experience","differentiation"]},
+    {"id":"adoption-and-maintenance","name":"Adoption and maintenance effort","definition":"Repeated use by intended users alongside time required to maintain sources, rules and review.","baseline":"Measure voluntary repeat use and owner effort separately.","objectiveIds":["growth","differentiation"]}
+  ]
+}

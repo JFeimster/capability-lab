@@ -1,0 +1,3 @@
+# Intelligence library
+
+The library renders static public pages from `industry-templates.v2.json`, `industry-profiles.json`, `capability-taxonomy.json`, `success-metrics.registry.json`, and `evidence-requirements.json`. Run `npm run generate:library` after editing registries. The generator writes eight pages into `site/` deterministically. Search and filters enhance the static list. The existing assessment model owns risk classifications, objective IDs, calculations, and weights. Template IDs in Discovery URLs select a preview. Loading requires an explicit confirmation and leaves saved drafts intact.

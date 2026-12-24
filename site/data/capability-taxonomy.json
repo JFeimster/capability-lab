@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "sourceTemplateRegistry": "industry-templates.v2.json",
+  "capabilities": [
+    {"id":"knowledge-access","name":"Knowledge access","description":"Find and present approved internal or customer-facing information with clear source boundaries.","templateIds":["proprietary-resource-navigator","support-knowledge"]},
+    {"id":"workflow-assistance","name":"Workflow assistance","description":"Prepare, route or structure repeatable work while keeping consequential decisions with accountable people.","templateIds":["meeting-to-action","client-intake","proposal-preparation","engagement-scoping","application-preparation-assistant","release-documentation"]},
+    {"id":"review-quality","name":"Review and quality control","description":"Check completeness, consistency or quality against defined examples and reviewer-owned acceptance criteria.","templateIds":["invoice-exception-review","sop-quality-review","content-quality-workflow","document-completeness","deliverable-quality","listing-quality","supplier-comparison","deal-summary","missing-document"]},
+    {"id":"analysis-research","name":"Analysis and research","description":"Organize evidence, compare options or surface patterns for a human to verify.","templateIds":["campaign-briefing","research-synthesis","inventory-planning-helper","returns-analysis","lender-research","feature-opportunity","feedback-classifier"]},
+    {"id":"client-customer-experience","name":"Client and customer experience","description":"Improve preparation, communication and issue handling without promising outcomes or bypassing review.","templateIds":["customer-onboarding-guide","client-reporting","meeting-preparation","support-escalation","partner-onboarding"]},
+    {"id":"business-case-productization","name":"Business case and productization","description":"Clarify demand, evidence, support and readiness before deciding whether to expand a capability.","templateIds":["productization-assessment"]}
+  ]
+}

@@ -7,13 +7,14 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test tests/engine.test.mjs tests/phase02.test.mjs",
+    "test": "node --test tests/engine.test.mjs tests/phase02.test.mjs tests/library.test.mjs",
     "test:schema": "node --test tests/schema-compatibility.test.mjs",
-    "test:browser": "node --test tests/browser/assessment-flows.test.mjs tests/browser/publisher.test.mjs",
-    "validate": "node scripts/validate.mjs",
+    "test:browser": "node --test tests/browser/assessment-flows.test.mjs tests/browser/publisher.test.mjs tests/browser/library.test.mjs",
+    "validate": "npm run generate:library && node scripts/validate.mjs",
     "build": "node scripts/build.mjs",
     "check": "npm run test && npm run validate && npm run build",
-    "start": "node scripts/serve.mjs"
+    "start": "node scripts/serve.mjs",
+    "generate:library": "node scripts/generate-industry-pages.mjs"
   },
   "devDependencies": {
     "ajv": "8.20.0",
