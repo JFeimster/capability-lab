@@ -7,7 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "node --test tests/engine.test.mjs tests/phase02.test.mjs tests/library.test.mjs tests/knowledge-library.test.mjs tests/workspaces.test.mjs tests/resource-search.test.mjs",
+    "test": "node --test tests/engine.test.mjs tests/phase02.test.mjs tests/library.test.mjs tests/knowledge-library.test.mjs tests/workspaces.test.mjs tests/resource-search.test.mjs tests/publishing-discovery.test.mjs",
     "test:schema": "node --test tests/schema-compatibility.test.mjs",
     "test:browser": "node --test tests/browser/assessment-flows.test.mjs tests/browser/publisher.test.mjs tests/browser/library.test.mjs tests/browser/workspaces.test.mjs",
     "validate": "npm run generate:library && node scripts/validate.mjs",
