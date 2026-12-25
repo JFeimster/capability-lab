@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.2.0",
   "status": "illustrative",
   "sourceTemplateRegistry": "industry-templates.v2.json",
   "sourceMetricRegistry": "success-metrics.registry.json",
@@ -16,7 +16,69 @@
         "Use synthetic or redacted examples to prototype a narrow draft workflow.",
         "Compare the reviewed outputs against the baseline; revise or stop if quality falls."
       ],
-      "stopCondition": "Stop when the workflow cannot be reviewed or measured."
+      "stopCondition": "Stop when the workflow cannot be reviewed or measured.",
+      "implementationKit": {
+        "title": "The Measured AI Workflow Playbook",
+        "version": "1.0",
+        "series": "Capital Stack Operator Series 01",
+        "description": "Illustrative synthetic, reviewer-controlled internal pilot. No automatic messages or task writes. Stop when the workflow cannot be reviewed or measured.",
+        "assets": [
+          {
+            "file": "operator-playbook.pdf",
+            "title": "Operator playbook",
+            "mediaType": "application/pdf",
+            "bytes": 12075,
+            "sha256": "a0df288b1cc029d01f3256a67292b33de8eacdba0abddbef31415f49e6cc065a",
+            "description": "Eight-page implementation guide.",
+            "path": "/downloads/playbooks/baseline-pilot/operator-playbook.pdf"
+          },
+          {
+            "file": "operator-playbook.docx",
+            "title": "Editable operator playbook",
+            "mediaType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "bytes": 40768,
+            "sha256": "4f3e1142e6008fe05e62c96095a70a2abef8e864e6c8a3f06c352d7ff90038ad",
+            "description": "Editable implementation guide.",
+            "path": "/downloads/playbooks/baseline-pilot/operator-playbook.docx"
+          },
+          {
+            "file": "implementation-checklist.pdf",
+            "title": "Implementation checklist",
+            "mediaType": "application/pdf",
+            "bytes": 2551,
+            "sha256": "0043b7466d05d418c4da2707e213bb300f476a1102049f222f3ce8e0be1bb755",
+            "description": "Operational checkpoints before pilot use.",
+            "path": "/downloads/playbooks/baseline-pilot/implementation-checklist.pdf"
+          },
+          {
+            "file": "pilot-validation-workbook.xlsx",
+            "title": "Pilot validation workbook",
+            "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "bytes": 8231,
+            "sha256": "ec1ee0b5f07c3d42f5359da8f1e042e42fd6e63c84bb2ad5aba7b8e2e666c30a",
+            "description": "Paired synthetic cases, reviewer rubric and calculated pilot metrics.",
+            "path": "/downloads/playbooks/baseline-pilot/pilot-validation-workbook.xlsx"
+          },
+          {
+            "file": "evidence-worksheet.csv",
+            "title": "Evidence collection worksheet",
+            "mediaType": "text/csv",
+            "bytes": 934,
+            "sha256": "a3ab8b60bc06d2cfe2c0ab1765e9dc936067fddf6ee09a07f9268e8167dd4f64",
+            "description": "Evidence requirements and negative-test worksheet.",
+            "path": "/downloads/playbooks/baseline-pilot/evidence-worksheet.csv"
+          },
+          {
+            "file": "implementation-planning-brief.md",
+            "title": "Implementation planning brief",
+            "mediaType": "text/markdown",
+            "bytes": 6435,
+            "sha256": "3eefc56ce2b47011139fd6226c6d979b80dc16412500880fec27ff626b220313",
+            "description": "Manual planning worksheet, not a schema-validated assessment export.",
+            "path": "/downloads/playbooks/baseline-pilot/implementation-planning-brief.md"
+          }
+        ]
+      }
     },
     {
       "id": "knowledge-control",
@@ -30,7 +92,69 @@
         "Test answer accuracy and missing-source behavior using synthetic prompts.",
         "Require review of unsupported answers before expanding access."
       ],
-      "stopCondition": "Do not expose confidential materials or treat private visibility as security."
+      "stopCondition": "Do not expose confidential materials or treat private visibility as security.",
+      "implementationKit": {
+        "title": "Building a Private Business Knowledge System",
+        "version": "1.0",
+        "series": "Capital Stack Operator Series 02",
+        "description": "Illustrative synthetic, reviewer-controlled internal pilot. No confidential source material in demos; no unauthorized retrieval. Do not expose confidential materials or treat private visibility as security.",
+        "assets": [
+          {
+            "file": "operator-playbook.pdf",
+            "title": "Operator playbook",
+            "mediaType": "application/pdf",
+            "bytes": 12209,
+            "sha256": "f31ed59af4dea08628ff02172db02ddb7f3b224c2fc5422999eb67b2b38f94eb",
+            "description": "Eight-page implementation guide.",
+            "path": "/downloads/playbooks/knowledge-control/operator-playbook.pdf"
+          },
+          {
+            "file": "operator-playbook.docx",
+            "title": "Editable operator playbook",
+            "mediaType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "bytes": 40806,
+            "sha256": "216b36db3c5bcf5e7a68f2cc990512ff28c0e263c5732f4a89aac63bfa78b2b9",
+            "description": "Editable implementation guide.",
+            "path": "/downloads/playbooks/knowledge-control/operator-playbook.docx"
+          },
+          {
+            "file": "implementation-checklist.pdf",
+            "title": "Implementation checklist",
+            "mediaType": "application/pdf",
+            "bytes": 2569,
+            "sha256": "a3a8d33e4f42de5954dd79d90c6c50f6284c25e34a1bb2e19db5ab99aad3191b",
+            "description": "Operational checkpoints before pilot use.",
+            "path": "/downloads/playbooks/knowledge-control/implementation-checklist.pdf"
+          },
+          {
+            "file": "pilot-validation-workbook.xlsx",
+            "title": "Pilot validation workbook",
+            "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "bytes": 8253,
+            "sha256": "968e8b81bb53ae4a0f245aa71d12651af1cf80cfcbcc2a56b2b2ffdb726c0191",
+            "description": "Paired synthetic cases, reviewer rubric and calculated pilot metrics.",
+            "path": "/downloads/playbooks/knowledge-control/pilot-validation-workbook.xlsx"
+          },
+          {
+            "file": "evidence-worksheet.csv",
+            "title": "Evidence collection worksheet",
+            "mediaType": "text/csv",
+            "bytes": 920,
+            "sha256": "d36e82d77bf7b1717aaebca981428a93c863c38a9d29aecb7304be4cbf4b0d99",
+            "description": "Evidence requirements and negative-test worksheet.",
+            "path": "/downloads/playbooks/knowledge-control/evidence-worksheet.csv"
+          },
+          {
+            "file": "implementation-planning-brief.md",
+            "title": "Implementation planning brief",
+            "mediaType": "text/markdown",
+            "bytes": 6496,
+            "sha256": "b65f5d09deca339dde9b479318685f77002f460f92c573e9b20ba7e5f19bdfc8",
+            "description": "Manual planning worksheet, not a schema-validated assessment export.",
+            "path": "/downloads/playbooks/knowledge-control/implementation-planning-brief.md"
+          }
+        ]
+      }
     },
     {
       "id": "agency-quality",
@@ -44,7 +168,69 @@
         "Test assistance on permissioned examples; retain approval before delivery.",
         "Track first-pass acceptance and correction effort."
       ],
-      "stopCondition": "Never bypass client confidentiality or delivery approval."
+      "stopCondition": "Never bypass client confidentiality or delivery approval.",
+      "implementationKit": {
+        "title": "The AI-Assisted Agency Quality Control Playbook",
+        "version": "1.0",
+        "series": "Capital Stack Operator Series 03",
+        "description": "Illustrative synthetic, reviewer-controlled internal pilot. No automatic publication or client delivery. Never bypass client confidentiality or delivery approval.",
+        "assets": [
+          {
+            "file": "operator-playbook.pdf",
+            "title": "Operator playbook",
+            "mediaType": "application/pdf",
+            "bytes": 12164,
+            "sha256": "8038f4cae60eba6047af16f431a292561ba698902335caac3449b9e2872c850e",
+            "description": "Eight-page implementation guide.",
+            "path": "/downloads/playbooks/agency-quality/operator-playbook.pdf"
+          },
+          {
+            "file": "operator-playbook.docx",
+            "title": "Editable operator playbook",
+            "mediaType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "bytes": 40737,
+            "sha256": "336369534d40a3b7db91739c8a1ee69ffe481c8d558e80757739606543c9a50f",
+            "description": "Editable implementation guide.",
+            "path": "/downloads/playbooks/agency-quality/operator-playbook.docx"
+          },
+          {
+            "file": "implementation-checklist.pdf",
+            "title": "Implementation checklist",
+            "mediaType": "application/pdf",
+            "bytes": 2555,
+            "sha256": "49b2a0e5d56f11c17032a8a668b8934b4437904a8cacf88ea2ce18d560a1a5a0",
+            "description": "Operational checkpoints before pilot use.",
+            "path": "/downloads/playbooks/agency-quality/implementation-checklist.pdf"
+          },
+          {
+            "file": "pilot-validation-workbook.xlsx",
+            "title": "Pilot validation workbook",
+            "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "bytes": 8262,
+            "sha256": "617e6bb089c50c36c766c1b080f8f02b0673572cd880db52db0a6996847c9132",
+            "description": "Paired synthetic cases, reviewer rubric and calculated pilot metrics.",
+            "path": "/downloads/playbooks/agency-quality/pilot-validation-workbook.xlsx"
+          },
+          {
+            "file": "evidence-worksheet.csv",
+            "title": "Evidence collection worksheet",
+            "mediaType": "text/csv",
+            "bytes": 950,
+            "sha256": "3e4fd4a8708da95f536687d81a7d7fabd2389b9b9669fe4a2bc43c9a9f7763b4",
+            "description": "Evidence requirements and negative-test worksheet.",
+            "path": "/downloads/playbooks/agency-quality/evidence-worksheet.csv"
+          },
+          {
+            "file": "implementation-planning-brief.md",
+            "title": "Implementation planning brief",
+            "mediaType": "text/markdown",
+            "bytes": 6505,
+            "sha256": "43c31526ec16232b44f1222ac88134806dd3e74b28d14bd2b53f5326f776ad6c",
+            "description": "Manual planning worksheet, not a schema-validated assessment export.",
+            "path": "/downloads/playbooks/agency-quality/implementation-planning-brief.md"
+          }
+        ]
+      }
     },
     {
       "id": "professional-review",
@@ -58,7 +244,69 @@
         "Produce a missing-item checklist with traceable references.",
         "Have the accountable reviewer validate findings before client use."
       ],
-      "stopCondition": "Do not treat a checklist as professional advice or a final decision."
+      "stopCondition": "Do not treat a checklist as professional advice or a final decision.",
+      "implementationKit": {
+        "title": "The Intelligent Document Review Playbook",
+        "version": "1.0",
+        "series": "Capital Stack Operator Series 04",
+        "description": "Illustrative synthetic, reviewer-controlled internal pilot. No real sensitive documents, professional advice or eligibility decisions. Do not treat a checklist as professional advice or a final decision.",
+        "assets": [
+          {
+            "file": "operator-playbook.pdf",
+            "title": "Operator playbook",
+            "mediaType": "application/pdf",
+            "bytes": 12136,
+            "sha256": "4d28a6a5088f2a5c46c69b998cfc27acc11e644e6207eaaa8536e77b62e8c009",
+            "description": "Eight-page implementation guide.",
+            "path": "/downloads/playbooks/professional-review/operator-playbook.pdf"
+          },
+          {
+            "file": "operator-playbook.docx",
+            "title": "Editable operator playbook",
+            "mediaType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "bytes": 40741,
+            "sha256": "885befc9ecab9a0d8e36ef09996db871500dbf6080eb582b80339ded61dc3e04",
+            "description": "Editable implementation guide.",
+            "path": "/downloads/playbooks/professional-review/operator-playbook.docx"
+          },
+          {
+            "file": "implementation-checklist.pdf",
+            "title": "Implementation checklist",
+            "mediaType": "application/pdf",
+            "bytes": 2545,
+            "sha256": "fae4f68430a3c0f3fa28a3837602777e74ae7d29fe674f4dd7b773225ba95aea",
+            "description": "Operational checkpoints before pilot use.",
+            "path": "/downloads/playbooks/professional-review/implementation-checklist.pdf"
+          },
+          {
+            "file": "pilot-validation-workbook.xlsx",
+            "title": "Pilot validation workbook",
+            "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "bytes": 8266,
+            "sha256": "fd87fcfd3544f39e33481c089b9925bb32d602edeb7fc2a1a85f017246b761e4",
+            "description": "Paired synthetic cases, reviewer rubric and calculated pilot metrics.",
+            "path": "/downloads/playbooks/professional-review/pilot-validation-workbook.xlsx"
+          },
+          {
+            "file": "evidence-worksheet.csv",
+            "title": "Evidence collection worksheet",
+            "mediaType": "text/csv",
+            "bytes": 928,
+            "sha256": "3824ca9eaaf8bbf07672c153202a2aabdfb8053182fd2e16428732b49e06d188",
+            "description": "Evidence requirements and negative-test worksheet.",
+            "path": "/downloads/playbooks/professional-review/evidence-worksheet.csv"
+          },
+          {
+            "file": "implementation-planning-brief.md",
+            "title": "Implementation planning brief",
+            "mediaType": "text/markdown",
+            "bytes": 6459,
+            "sha256": "cc58677bd82a1992d20fef16622b215909019b289ca41ec12876349bbc1dd877",
+            "description": "Manual planning worksheet, not a schema-validated assessment export.",
+            "path": "/downloads/playbooks/professional-review/implementation-planning-brief.md"
+          }
+        ]
+      }
     },
     {
       "id": "commerce-returns",
@@ -72,7 +320,69 @@
         "Compare classifications with labeled examples and examine exceptions.",
         "Use verified patterns to propose a reversible workflow improvement."
       ],
-      "stopCondition": "Do not automatically deny refunds or make customer decisions."
+      "stopCondition": "Do not automatically deny refunds or make customer decisions.",
+      "implementationKit": {
+        "title": "The E-commerce Returns Intelligence Playbook",
+        "version": "1.0",
+        "series": "Capital Stack Operator Series 05",
+        "description": "Illustrative synthetic, reviewer-controlled internal pilot. No automatic refunds, denials or customer decisions. Do not automatically deny refunds or make customer decisions.",
+        "assets": [
+          {
+            "file": "operator-playbook.pdf",
+            "title": "Operator playbook",
+            "mediaType": "application/pdf",
+            "bytes": 12209,
+            "sha256": "dc7240973cf6c9c20d19b7903a44373a0cd9ff132cdc8fce5dca76538982a961",
+            "description": "Eight-page implementation guide.",
+            "path": "/downloads/playbooks/commerce-returns/operator-playbook.pdf"
+          },
+          {
+            "file": "operator-playbook.docx",
+            "title": "Editable operator playbook",
+            "mediaType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "bytes": 40830,
+            "sha256": "306010a7ed43feca12004cd5eacbe18959aa2e9cf492e94edcc52d3e7de235d1",
+            "description": "Editable implementation guide.",
+            "path": "/downloads/playbooks/commerce-returns/operator-playbook.docx"
+          },
+          {
+            "file": "implementation-checklist.pdf",
+            "title": "Implementation checklist",
+            "mediaType": "application/pdf",
+            "bytes": 2566,
+            "sha256": "9451681b17d7785ce24d57dfbb997ab664c08ef140320cb186adefdd258b927d",
+            "description": "Operational checkpoints before pilot use.",
+            "path": "/downloads/playbooks/commerce-returns/implementation-checklist.pdf"
+          },
+          {
+            "file": "pilot-validation-workbook.xlsx",
+            "title": "Pilot validation workbook",
+            "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "bytes": 8257,
+            "sha256": "6466c5e1364d37d0a43d95984ef99c22da18475412e8c13585b7d374e84f5fd6",
+            "description": "Paired synthetic cases, reviewer rubric and calculated pilot metrics.",
+            "path": "/downloads/playbooks/commerce-returns/pilot-validation-workbook.xlsx"
+          },
+          {
+            "file": "evidence-worksheet.csv",
+            "title": "Evidence collection worksheet",
+            "mediaType": "text/csv",
+            "bytes": 923,
+            "sha256": "519b1f8cd26ab19209fd3b6122908bcef9379e061ec7eae5ff9976e7c1ad061d",
+            "description": "Evidence requirements and negative-test worksheet.",
+            "path": "/downloads/playbooks/commerce-returns/evidence-worksheet.csv"
+          },
+          {
+            "file": "implementation-planning-brief.md",
+            "title": "Implementation planning brief",
+            "mediaType": "text/markdown",
+            "bytes": 6507,
+            "sha256": "f08fbdf185b204e2e96ecd5979a043337016a130a29ec4ee968aaae09a96a9c2",
+            "description": "Manual planning worksheet, not a schema-validated assessment export.",
+            "path": "/downloads/playbooks/commerce-returns/implementation-planning-brief.md"
+          }
+        ]
+      }
     },
     {
       "id": "funding-preparation",
@@ -162,7 +472,69 @@
         "Review missing or inaccurate claims against the release scope.",
         "Publish only through the existing human-approved release process."
       ],
-      "stopCondition": "Do not publish or deploy from an assessment."
+      "stopCondition": "Do not publish or deploy from an assessment.",
+      "implementationKit": {
+        "title": "The AI-Enabled Software Release Playbook",
+        "version": "1.0",
+        "series": "Capital Stack Operator Series 07",
+        "description": "Illustrative synthetic, reviewer-controlled internal pilot. No automatic publishing or deployment. Do not publish or deploy from an assessment.",
+        "assets": [
+          {
+            "file": "operator-playbook.pdf",
+            "title": "Operator playbook",
+            "mediaType": "application/pdf",
+            "bytes": 12092,
+            "sha256": "e81994a5f17a8835ce9be918e57eace631300341cd86ffade3c53146917e58c0",
+            "description": "Eight-page implementation guide.",
+            "path": "/downloads/playbooks/product-release/operator-playbook.pdf"
+          },
+          {
+            "file": "operator-playbook.docx",
+            "title": "Editable operator playbook",
+            "mediaType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "bytes": 40746,
+            "sha256": "7370e6812a109ff60c2fb2cfda7bc2681751948f70cfd15fafd5428dd1b162f0",
+            "description": "Editable implementation guide.",
+            "path": "/downloads/playbooks/product-release/operator-playbook.docx"
+          },
+          {
+            "file": "implementation-checklist.pdf",
+            "title": "Implementation checklist",
+            "mediaType": "application/pdf",
+            "bytes": 2559,
+            "sha256": "65ff7ba89e858707f6df310d10a923b757ddbc4f46f0dad206bf6346afc2414d",
+            "description": "Operational checkpoints before pilot use.",
+            "path": "/downloads/playbooks/product-release/implementation-checklist.pdf"
+          },
+          {
+            "file": "pilot-validation-workbook.xlsx",
+            "title": "Pilot validation workbook",
+            "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "bytes": 8238,
+            "sha256": "3f8b05d96d2caf4d70b6c02c2b61781fd4207ff9c83b81cf9abad2b64427e34b",
+            "description": "Paired synthetic cases, reviewer rubric and calculated pilot metrics.",
+            "path": "/downloads/playbooks/product-release/pilot-validation-workbook.xlsx"
+          },
+          {
+            "file": "evidence-worksheet.csv",
+            "title": "Evidence collection worksheet",
+            "mediaType": "text/csv",
+            "bytes": 925,
+            "sha256": "f84b16958e6bc66eaa998c8d205c20546f551d3c1f9b09c0ec7e858bd9ef45a4",
+            "description": "Evidence requirements and negative-test worksheet.",
+            "path": "/downloads/playbooks/product-release/evidence-worksheet.csv"
+          },
+          {
+            "file": "implementation-planning-brief.md",
+            "title": "Implementation planning brief",
+            "mediaType": "text/markdown",
+            "bytes": 6455,
+            "sha256": "6de3d461595318dfeba99a95674e1d769acd23c7fdcd25185d49bd5db45f1611",
+            "description": "Manual planning worksheet, not a schema-validated assessment export.",
+            "path": "/downloads/playbooks/product-release/implementation-planning-brief.md"
+          }
+        ]
+      }
     },
     {
       "id": "commercial-validation",
@@ -176,7 +548,69 @@
         "Define separated access scopes, support obligations and maintenance costs.",
         "Use a bounded authorized pilot before considering wider distribution."
       ],
-      "stopCondition": "No public candidate for high-risk work; independent platform review remains necessary."
+      "stopCondition": "No public candidate for high-risk work; independent platform review remains necessary.",
+      "implementationKit": {
+        "title": "From Internal AI Tool to Commercial Product",
+        "version": "1.0",
+        "series": "Capital Stack Operator Series 08",
+        "description": "Illustrative synthetic, reviewer-controlled internal pilot. No publication, subscription initiation or public candidate for high-risk work. No public candidate for high-risk work; independent platform review remains necessary.",
+        "assets": [
+          {
+            "file": "operator-playbook.pdf",
+            "title": "Operator playbook",
+            "mediaType": "application/pdf",
+            "bytes": 12350,
+            "sha256": "125954f73c56f2f973c26017a7b4f086b7de46a916b79fa2d2b6ebe10e0d2732",
+            "description": "Eight-page implementation guide.",
+            "path": "/downloads/playbooks/commercial-validation/operator-playbook.pdf"
+          },
+          {
+            "file": "operator-playbook.docx",
+            "title": "Editable operator playbook",
+            "mediaType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "bytes": 40823,
+            "sha256": "e5c031c33414f9f2be93501e72a86a54c6a6eb0f3f37ababef7b624a4842d8ff",
+            "description": "Editable implementation guide.",
+            "path": "/downloads/playbooks/commercial-validation/operator-playbook.docx"
+          },
+          {
+            "file": "implementation-checklist.pdf",
+            "title": "Implementation checklist",
+            "mediaType": "application/pdf",
+            "bytes": 2555,
+            "sha256": "6595648f40aa15b9dc5a094a07356cb32f31ecb9b249b42719007c701f107ee3",
+            "description": "Operational checkpoints before pilot use.",
+            "path": "/downloads/playbooks/commercial-validation/implementation-checklist.pdf"
+          },
+          {
+            "file": "pilot-validation-workbook.xlsx",
+            "title": "Pilot validation workbook",
+            "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "bytes": 8300,
+            "sha256": "bd7ef9eed5401c86bbf02a4fb6ea3d61f8cb0c7d719fc4d1ea2f428b1e12abf3",
+            "description": "Paired synthetic cases, reviewer rubric and calculated pilot metrics.",
+            "path": "/downloads/playbooks/commercial-validation/pilot-validation-workbook.xlsx"
+          },
+          {
+            "file": "evidence-worksheet.csv",
+            "title": "Evidence collection worksheet",
+            "mediaType": "text/csv",
+            "bytes": 958,
+            "sha256": "8e3af3822863804a6158ce1984e1cff459563962c80e7aa8e7db76f7583fc945",
+            "description": "Evidence requirements and negative-test worksheet.",
+            "path": "/downloads/playbooks/commercial-validation/evidence-worksheet.csv"
+          },
+          {
+            "file": "implementation-planning-brief.md",
+            "title": "Implementation planning brief",
+            "mediaType": "text/markdown",
+            "bytes": 6721,
+            "sha256": "aa5eba83819052b6ec1287597a9d4debed5594f3829de42a28d04d0241099206",
+            "description": "Manual planning worksheet, not a schema-validated assessment export.",
+            "path": "/downloads/playbooks/commercial-validation/implementation-planning-brief.md"
+          }
+        ]
+      }
     }
   ]
 }

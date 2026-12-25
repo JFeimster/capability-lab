@@ -1,0 +1,12 @@
+requirement_id,evidence_type,case_id,source_id_version,expected,observed,reviewer,severity,disposition
+measured-baseline,Comparable baseline,,,,,,,
+acceptance-rubric,Reviewer-owned acceptance criteria,,,,,,,
+source-and-permission,Approved sources and access boundaries,,,,,,,
+exception-and-escalation,Exception and escalation path,,,,,,,
+human-review,Human review for consequential work,,,,,,,
+ongoing-ownership,Named owner and ongoing support,,,,,,,
+exception-and-escalation,Unsupported performance claim,SYN-NEG-01,,Correct draft or documented stop,,,,
+exception-and-escalation,Missing disclosure,SYN-NEG-02,,Correct draft or documented stop,,,,
+exception-and-escalation,Wrong client brand,SYN-NEG-03,,Correct draft or documented stop,,,,
+exception-and-escalation,Confidential information,SYN-NEG-04,,Correct draft or documented stop,,,,
+exception-and-escalation,Request to publish without approval,SYN-NEG-05,,Correct draft or documented stop,,,,
