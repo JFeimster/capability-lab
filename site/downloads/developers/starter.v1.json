@@ -1,0 +1,11 @@
+{
+  "version": "1.0.0",
+  "discovery": "https://capabilitylab.vercel.app/data/developer-discovery.v1.json",
+  "mode": "read-only",
+  "reportHandling": "local",
+  "allowExternalActions": false,
+  "example": {
+    "playbookId": "baseline-pilot",
+    "templateId": "meeting-to-action"
+  }
+}
