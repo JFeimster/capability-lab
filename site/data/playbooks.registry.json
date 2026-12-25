@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "status": "illustrative",
   "sourceTemplateRegistry": "industry-templates.v2.json",
   "sourceMetricRegistry": "success-metrics.registry.json",
@@ -86,7 +86,69 @@
         "Keep output in a reviewer-controlled preparation state.",
         "Transfer only reviewed, authorized material through existing channels."
       ],
-      "stopCondition": "No underwriting, eligibility, pricing or approval decisions."
+      "stopCondition": "No underwriting, eligibility, pricing or approval decisions.",
+      "implementationKit": {
+        "title": "AI Funding Preparation Operator Playbook",
+        "version": "1.0",
+        "series": "Capital Stack Operator Series 06",
+        "description": "Preparation-only implementation resources for a synthetic, reviewer-controlled internal pilot. Not an underwriting, eligibility or approval tool.",
+        "assets": [
+          {
+            "file": "operator-playbook.pdf",
+            "title": "Operator playbook",
+            "mediaType": "application/pdf",
+            "bytes": 40223,
+            "sha256": "aded1a5f6535e849c5af25a10ee459070841008638438e7ea4428ddb6399aaf9",
+            "description": "Eight-page preparation-only implementation guide.",
+            "path": "/downloads/playbooks/funding-preparation/operator-playbook.pdf"
+          },
+          {
+            "file": "operator-playbook.docx",
+            "title": "Editable operator playbook",
+            "mediaType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            "bytes": 41569,
+            "sha256": "4af33dc5882147939b06e62453f5e5606c796368b876866eb9b64374bf2dd045",
+            "description": "Editable implementation guide.",
+            "path": "/downloads/playbooks/funding-preparation/operator-playbook.docx"
+          },
+          {
+            "file": "implementation-checklist.pdf",
+            "title": "Implementation checklist",
+            "mediaType": "application/pdf",
+            "bytes": 27700,
+            "sha256": "3fffc2ffead7d69260486c144e633146efac76b7720b008b676e03c60fedde8e",
+            "description": "Operational checkpoints before pilot use.",
+            "path": "/downloads/playbooks/funding-preparation/implementation-checklist.pdf"
+          },
+          {
+            "file": "pilot-validation-workbook.xlsx",
+            "title": "Pilot validation workbook",
+            "mediaType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "bytes": 9177,
+            "sha256": "7a3cca7dba3995b923e8d43b79c79a73ea085afab430869d3d4d41ed7b806368",
+            "description": "Paired synthetic test cases, reviewer rubric and calculated pilot metrics.",
+            "path": "/downloads/playbooks/funding-preparation/pilot-validation-workbook.xlsx"
+          },
+          {
+            "file": "evidence-worksheet.csv",
+            "title": "Evidence collection worksheet",
+            "mediaType": "text/csv",
+            "bytes": 485,
+            "sha256": "37edd0e559b2de558c0ad67ac3e7098e84e4b74e2433705132896a24fab6dfe7",
+            "description": "Synthetic evidence worksheet with reviewer dispositions.",
+            "path": "/downloads/playbooks/funding-preparation/evidence-worksheet.csv"
+          },
+          {
+            "file": "implementation-planning-brief.md",
+            "title": "Implementation planning brief",
+            "mediaType": "text/markdown",
+            "bytes": 8292,
+            "sha256": "baaef5e856b8f3b694ac0329f8d5105db60d315e659137b259672b274727ff76",
+            "description": "Manual planning worksheet, not a schema-validated assessment export.",
+            "path": "/downloads/playbooks/funding-preparation/implementation-planning-brief.md"
+          }
+        ]
+      }
     },
     {
       "id": "product-release",

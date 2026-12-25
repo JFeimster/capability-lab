@@ -1,0 +1,4 @@
+﻿case_id,checklist_version,required_item,status_present_missing_unknown_stale,synthetic_source_id,source_date,source_rule,reviewer_role,correction_severity,exception,disposition,evidence_requirement_id
+SYN-001,0.1,December statement,Missing,,,Defined by owner,Funding reviewer,None,Missing period,Request synthetic item,acceptance-rubric
+SYN-001,0.1,Purpose note,Unknown,SYN-D,,Date rule pending,Funding reviewer,None,Freshness unknown,Escalate,source-and-permission
+,,,,,,,,,,,

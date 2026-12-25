@@ -36,4 +36,28 @@ for(const f of files.filter(x=>x.endsWith('.html'))){const text=await fs.readFil
 const sitemap=await fs.readFile(path.join(site,'sitemap.xml'),'utf8');for(const r of routes.filter(x=>x!='/privacy/'))assert(sitemap.includes(`<loc>${brand.origin}${r}</loc>`));assert(!sitemap.includes('/privacy/'));
 for(const f of files.filter(x=>x.endsWith('.json')))JSON.parse(await fs.readFile(f,'utf8'));
 const config=JSON.parse(await fs.readFile(path.join(root,'vercel.json'),'utf8'));assert.deepEqual(config.git.deploymentEnabled,{main:true,'*':false,'**':false});assert.equal(config.outputDirectory,'dist');assert(config.headers[0].headers.find(x=>x.key==='Content-Security-Policy').value.includes("frame-ancestors 'self'"));
+// Public implementation kits: metadata, ownership, links and exact asset bytes.
+const playbookKits=await json('data/playbooks.registry.json');
+const {createHash:kitHash}=await import('node:crypto');
+const kitPage=await fs.readFile(path.join(site,'playbooks/index.html'),'utf8');
+const kitPaths=new Set();
+for(const p of playbookKits.playbooks){
+ if(!p.implementationKit)continue;
+ const k=p.implementationKit;
+ assert(typeof k.title==='string'&&k.title.trim()&&typeof k.version==='string'&&k.version.trim(),p.id);
+ assert(Array.isArray(k.assets)&&k.assets.length>0,p.id);
+ assert.match(p.id,/^[a-z][a-z0-9-]*$/);
+ const section=kitPage.split('<section class="section" id="'+p.id+'">')[1]?.split('</section>')[0];
+ assert(section,'Missing playbook section: '+p.id);
+ for(const a of k.assets){
+  assert.match(a.file,/^[a-z0-9][a-z0-9.-]+$/);
+  assert(!a.file.includes('..')&&a.path==='/downloads/playbooks/'+p.id+'/'+a.file,a.file);
+  assert(!kitPaths.has(a.path),'Duplicate kit asset '+a.path);kitPaths.add(a.path);
+  assert(typeof a.title==='string'&&a.title.trim()&&typeof a.mediaType==='string'&&a.mediaType.trim(),a.path);
+  assert(Number.isSafeInteger(a.bytes)&&a.bytes>0,a.path);assert.match(a.sha256,/^[0-9a-f]{64}$/);
+  const bytes=await fs.readFile(path.join(site,a.path));
+  assert.equal(bytes.length,a.bytes,a.path);assert.equal(kitHash('sha256').update(bytes).digest('hex'),a.sha256,a.path);
+  assert(section.includes('href="'+a.path+'" download'),a.path);
+ }
+}
 console.log(`Validation passed: ${routes.length} HTML routes, ${files.length} public files, registries, links, defaults, export round-trip and Vercel configuration.`);

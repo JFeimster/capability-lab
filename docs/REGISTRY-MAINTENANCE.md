@@ -31,3 +31,7 @@ The intelligence library registries reference the canonical template, objective 
 ## Knowledge library
 
 `playbooks.registry.json`, `glossary.json` and `release-history.json` are public editorial registries. Keep their static page counterparts synchronized; do not duplicate canonical scoring logic, template definitions or asset ownership. Public schema copies in `site/data/` must match their canonical `docs/` files byte-for-byte. See `docs/KNOWLEDGE-LIBRARY.md`.
+
+### Implementation kit downloads
+
+The optional `implementationKit` property on a playbook in `playbooks.registry.json` owns its public downloadable resources. Preserve the parent playbook ID and use `/downloads/playbooks/<playbook-id>/` paths. Record asset filenames, labels, media types, exact byte lengths and SHA-256 hashes; keep the static playbook section in sync. Verify the asset provenance and keep private or live applicant data out of these public files. The existing validation and HTTP smoke scripts check the registered bytes and links. The funding preparation kit is synthetic, reviewer-controlled planning material, not a validated assessment export or approval engine. The scoped `.gitattributes` preserves the original downloadable bytes across checkouts.
