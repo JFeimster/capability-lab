@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0",
+  "series": "Capital Stack Operator Series",
+  "assets": [
+    {
+      "assetId": "csos-06-playbook",
+      "kitId": "funding-preparation",
+      "kitNumber": "06",
+      "resourceType": "playbook",
+      "resourceSlug": "ai-funding-preparation-playbook",
+      "version": 1,
+      "brand": "moonshine-capital",
+      "brandVariant": "m-orbit",
+      "imageUrl": "https://capabilitylab.vercel.app/assets/images/capital-stack/ai-funding-preparation-playbook.webp",
+      "width": 1586,
+      "height": 992,
+      "bytes": 247724,
+      "sha256": "e6fef98c8e6692d4a3840b716ac3ce0ec244ed49b8877ccd2ffe6048173e6b12",
+      "masterSha256": "bb625515ad238ce7eb9443100558613003629caa075a76c296f9c93a79e28151",
+      "alt": "AI Funding Preparation Operator Playbook — Capital Stack Operator Series Kit 06 resource artwork.",
+      "format": "webp",
+      "mimeType": "image/webp"
+    }
+  ]
+}
