@@ -1,0 +1,21 @@
+/* Capability Lab navigation — Capital Signal tokens from core.css. */
+.cl-header{position:sticky;top:0;z-index:40;background:#080808;border-bottom:1px solid #303830}
+.cl-header .cl-nav{position:relative;min-height:76px;gap:18px;flex-wrap:nowrap;padding-block:8px}
+.cl-header .brand{font-size:clamp(1.2rem,2vw,1.75rem)}
+.cl-header #cl-primary{display:flex;align-items:center;justify-content:flex-end;gap:14px;width:auto}
+.cl-menu{position:static;min-width:0}.cl-menu summary{cursor:pointer;list-style:none;min-height:44px;display:flex;align-items:center;gap:5px;font:700 .75rem var(--mono);text-transform:uppercase;white-space:nowrap}
+.cl-menu summary::-webkit-details-marker{display:none}.cl-menu summary span{color:var(--accent)}.cl-menu[open] summary,.cl-menu[data-current] summary{color:var(--accent)}
+.cl-mega{position:absolute;top:100%;left:clamp(16px,3vw,34px);right:clamp(16px,3vw,34px);display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;padding:28px;border:1px solid #405040;background:#0e120f;box-shadow:0 24px 60px #000c;max-height:72vh;overflow:auto}
+.cl-menu:not([open]) .cl-mega{display:none}.cl-menu-links{display:grid;align-content:start;gap:8px}.cl-label{font:700 .72rem var(--mono);letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin-bottom:8px}
+.cl-header .cl-menu-links a{display:grid;gap:4px;min-height:48px;padding:10px 12px;border:1px solid transparent;font:inherit;text-transform:none;text-decoration:none}
+.cl-menu-links a:hover,.cl-menu-links a[aria-current=page]{background:#16231a;border-color:#34503b;text-decoration:none}.cl-menu-links strong{font-size:1rem}.cl-menu-links small{color:#b2bdb4;font-size:.82rem;line-height:1.45}
+.cl-feature{min-width:0;background:radial-gradient(circle at 90% 5%,#1c4524,#101611 55%);border:1px solid #354d39;padding:24px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.cl-feature h2{font-size:clamp(1.5rem,3vw,2.4rem);margin:0}.cl-feature p{color:#b8c6ba}.cl-feature .cl-label{color:var(--accent)}.cl-feature-mark{font:800 3rem var(--display);color:var(--accent);border-bottom:1px solid #426048;width:100%}
+.cl-header .cl-feature .btn{font:800 .9rem var(--display);color:#080808;margin-top:auto}.cl-search{padding:10px;border:1px solid #405040;min-height:44px;display:flex;align-items:center;gap:6px;white-space:nowrap}
+.cl-mobile{background:#111;border:1px solid #495349;min-height:44px;padding:8px 16px;font-weight:700}
+.cl-breadcrumb{display:flex;flex-wrap:wrap;gap:8px;font-size:.78rem;color:var(--muted);padding-top:18px}.cl-breadcrumb a{color:var(--text)}
+.cl-footer-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding-block:36px}.cl-footer-links section{display:grid;align-content:start;gap:8px}.cl-footer-links h3{font:700 .8rem var(--mono);color:var(--accent);text-transform:uppercase}.cl-footer-links a{font-size:.85rem;text-decoration:none;color:#c8d0c8}.cl-footer-links a:hover{text-decoration:underline;color:var(--accent)}
+.cl-workflow{padding-block:34px}.cl-workflow .tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cl-workflow .tool-card{border-color:#34503b}.cl-workflow .tool-card .micro{color:var(--accent)}
+@media(max-width:1100px){.cl-header .cl-nav{flex-wrap:wrap;justify-content:space-between}.cl-header #cl-primary{width:100%;display:grid;gap:0;max-height:75vh;overflow:auto;overscroll-behavior:contain}.cl-menu summary{padding:8px 4px;justify-content:space-between;border-bottom:1px solid #2a332a}.cl-mega{position:static;box-shadow:none;max-height:none;padding:14px;gap:14px}.cl-search{margin-block:8px}}
+@media(max-width:650px){.cl-mega,.cl-workflow .tool-grid{grid-template-columns:1fr}.cl-footer-links{grid-template-columns:repeat(2,minmax(0,1fr))}.cl-feature{padding:16px}.cl-header .brand{font-size:1.2rem}}
+@media print{.cl-header,.cl-breadcrumb,.cl-footer-links{display:none!important}}
