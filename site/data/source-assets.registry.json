@@ -149,6 +149,131 @@
         "format": "webp",
         "mimeType": "image/webp"
       }
+    },
+    {
+      "file": "/assets/images/capital-stack/measured-ai-workflow-checklist.webp",
+      "source": "Capital Stack Operator Series — operator-supplied artwork",
+      "original": "measured-ai-workflow-checklist-v01.png",
+      "alt": "Measured AI Workflow Implementation Checklist — Capital Stack Operator Series Kit 01 resource artwork.",
+      "artwork": {
+        "assetId": "csos-01-checklist",
+        "kitId": "baseline-pilot",
+        "kitNumber": "01",
+        "resourceType": "checklist",
+        "resourceSlug": "measured-ai-workflow-checklist",
+        "version": 1,
+        "brand": "moonshine-capital",
+        "brandVariant": "m-orbit",
+        "imageUrl": "https://capabilitylab.vercel.app/assets/images/capital-stack/measured-ai-workflow-checklist.webp",
+        "width": 1586,
+        "height": 992,
+        "bytes": 230042,
+        "sha256": "8c5e93054b23498f83608305d4d4d9194428c6f53f5e0d18e6c98b394eb9eb6c",
+        "masterSha256": "1e8ee58c4cd2291a6fa1e0f3a1b47c05b46e2d9bdfc1c1f0e17139196ec54e90",
+        "alt": "Measured AI Workflow Implementation Checklist — Capital Stack Operator Series Kit 01 resource artwork.",
+        "format": "webp",
+        "mimeType": "image/webp"
+      }
+    },
+    {
+      "file": "/assets/images/capital-stack/measured-ai-workflow-evidence-worksheet.webp",
+      "source": "Capital Stack Operator Series — operator-supplied artwork",
+      "original": "measured-ai-workflow-evidence-worksheet-v01.png",
+      "alt": "Measured AI Workflow Evidence Collection Worksheet — Capital Stack Operator Series Kit 01 resource artwork.",
+      "artwork": {
+        "assetId": "csos-01-evidence",
+        "kitId": "baseline-pilot",
+        "kitNumber": "01",
+        "resourceType": "evidence",
+        "resourceSlug": "measured-ai-workflow-evidence-worksheet",
+        "version": 1,
+        "brand": "moonshine-capital",
+        "brandVariant": "m-orbit",
+        "imageUrl": "https://capabilitylab.vercel.app/assets/images/capital-stack/measured-ai-workflow-evidence-worksheet.webp",
+        "width": 1586,
+        "height": 992,
+        "bytes": 243312,
+        "sha256": "37a4b82c8b0b7345ca2e0e5a5e58fb214c4d05c3d585f7958edff8c96024020b",
+        "masterSha256": "2ac5ce1c911044482945de8a5715e5c1ad79765a60c3a1eb660bd32920ac3a04",
+        "alt": "Measured AI Workflow Evidence Collection Worksheet — Capital Stack Operator Series Kit 01 resource artwork.",
+        "format": "webp",
+        "mimeType": "image/webp"
+      }
+    },
+    {
+      "file": "/assets/images/capital-stack/measured-ai-workflow-implementation-planning-brief.webp",
+      "source": "Capital Stack Operator Series — operator-supplied artwork",
+      "original": "measured-ai-workflow-implementation-planning-brief-v01.png",
+      "alt": "Measured AI Workflow Implementation Planning Brief — Capital Stack Operator Series Kit 01 resource artwork.",
+      "artwork": {
+        "assetId": "csos-01-planning-brief",
+        "kitId": "baseline-pilot",
+        "kitNumber": "01",
+        "resourceType": "planning-brief",
+        "resourceSlug": "measured-ai-workflow-implementation-planning-brief",
+        "version": 1,
+        "brand": "moonshine-capital",
+        "brandVariant": "m-orbit",
+        "imageUrl": "https://capabilitylab.vercel.app/assets/images/capital-stack/measured-ai-workflow-implementation-planning-brief.webp",
+        "width": 1586,
+        "height": 992,
+        "bytes": 233704,
+        "sha256": "d67037abaace671270ce708447beed82a40794b46595857d68183b2c07257beb",
+        "masterSha256": "91fcf5deae2ee41ff23e1e2c04e5757bbdb1e33d3397add4d56742138f424e98",
+        "alt": "Measured AI Workflow Implementation Planning Brief — Capital Stack Operator Series Kit 01 resource artwork.",
+        "format": "webp",
+        "mimeType": "image/webp"
+      }
+    },
+    {
+      "file": "/assets/images/capital-stack/measured-ai-workflow-pilot-validation-workbook.webp",
+      "source": "Capital Stack Operator Series — operator-supplied artwork",
+      "original": "measured-ai-workflow-pilot-validation-workbook-v01.png",
+      "alt": "Measured AI Workflow Pilot Validation Workbook — Capital Stack Operator Series Kit 01 resource artwork.",
+      "artwork": {
+        "assetId": "csos-01-workbook",
+        "kitId": "baseline-pilot",
+        "kitNumber": "01",
+        "resourceType": "workbook",
+        "resourceSlug": "measured-ai-workflow-pilot-validation-workbook",
+        "version": 1,
+        "brand": "moonshine-capital",
+        "brandVariant": "m-orbit",
+        "imageUrl": "https://capabilitylab.vercel.app/assets/images/capital-stack/measured-ai-workflow-pilot-validation-workbook.webp",
+        "width": 1586,
+        "height": 992,
+        "bytes": 220642,
+        "sha256": "231db9e5d5e5ecbb1c10377745ecb32035c4a4124fdbd5dcdbcc90de2d3b68f8",
+        "masterSha256": "73377ae7a256e35b646b244cfc487e35ef6fd00a5944c342cffffa04d53250ed",
+        "alt": "Measured AI Workflow Pilot Validation Workbook — Capital Stack Operator Series Kit 01 resource artwork.",
+        "format": "webp",
+        "mimeType": "image/webp"
+      }
+    },
+    {
+      "file": "/assets/images/capital-stack/measured-ai-workflow-playbook.webp",
+      "source": "Capital Stack Operator Series — operator-supplied artwork",
+      "original": "measured-ai-workflow-playbook-v01.png",
+      "alt": "The Measured AI Workflow Playbook — Capital Stack Operator Series Kit 01 resource artwork.",
+      "artwork": {
+        "assetId": "csos-01-playbook",
+        "kitId": "baseline-pilot",
+        "kitNumber": "01",
+        "resourceType": "playbook",
+        "resourceSlug": "measured-ai-workflow-playbook",
+        "version": 1,
+        "brand": "moonshine-capital",
+        "brandVariant": "m-orbit",
+        "imageUrl": "https://capabilitylab.vercel.app/assets/images/capital-stack/measured-ai-workflow-playbook.webp",
+        "width": 1586,
+        "height": 992,
+        "bytes": 247414,
+        "sha256": "c324d1e15cea7c692230b0f955f66ca29f5f68f41e0fff695dbee327d68d1b98",
+        "masterSha256": "9273dca1870e5a5d1b02750ef061ccfda8e75c1e3b10a637a51d358fd5265eac",
+        "alt": "The Measured AI Workflow Playbook — Capital Stack Operator Series Kit 01 resource artwork.",
+        "format": "webp",
+        "mimeType": "image/webp"
+      }
     }
   ]
 }
