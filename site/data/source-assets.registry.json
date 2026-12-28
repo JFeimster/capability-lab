@@ -524,6 +524,131 @@
         "format": "webp",
         "mimeType": "image/webp"
       }
+    },
+    {
+      "file": "/assets/images/capital-stack/intelligent-document-review-checklist.webp",
+      "source": "Capital Stack Operator Series — operator-supplied artwork",
+      "original": "intelligent-document-review-checklist-v01.png",
+      "alt": "Intelligent Document Review Implementation Checklist — Capital Stack Operator Series Kit 04 resource artwork.",
+      "artwork": {
+        "assetId": "csos-04-checklist",
+        "kitId": "professional-review",
+        "kitNumber": "04",
+        "resourceType": "checklist",
+        "resourceSlug": "intelligent-document-review-checklist",
+        "version": 1,
+        "brand": "moonshine-capital",
+        "brandVariant": "m-orbit",
+        "imageUrl": "https://capabilitylab.vercel.app/assets/images/capital-stack/intelligent-document-review-checklist.webp",
+        "width": 1586,
+        "height": 992,
+        "bytes": 239926,
+        "sha256": "21dabad024fac1da99ecf948bb8cf5247b87a0b93d5437e84efd42c389b2a409",
+        "masterSha256": "0aafb713a3bbec523da4f8222153b9215abc5a7683033ea3247619bf5655b859",
+        "alt": "Intelligent Document Review Implementation Checklist — Capital Stack Operator Series Kit 04 resource artwork.",
+        "format": "webp",
+        "mimeType": "image/webp"
+      }
+    },
+    {
+      "file": "/assets/images/capital-stack/intelligent-document-review-evidence-worksheet.webp",
+      "source": "Capital Stack Operator Series — operator-supplied artwork",
+      "original": "intelligent-document-review-evidence-worksheet-v01.png",
+      "alt": "Intelligent Document Review Evidence Collection Worksheet — Capital Stack Operator Series Kit 04 resource artwork.",
+      "artwork": {
+        "assetId": "csos-04-evidence",
+        "kitId": "professional-review",
+        "kitNumber": "04",
+        "resourceType": "evidence",
+        "resourceSlug": "intelligent-document-review-evidence-worksheet",
+        "version": 1,
+        "brand": "moonshine-capital",
+        "brandVariant": "m-orbit",
+        "imageUrl": "https://capabilitylab.vercel.app/assets/images/capital-stack/intelligent-document-review-evidence-worksheet.webp",
+        "width": 1586,
+        "height": 992,
+        "bytes": 226610,
+        "sha256": "96f7c22ae17f12f4f2db8801efb6fe30beda9505271c837b0ae441e888dbad65",
+        "masterSha256": "16a210c0c6f67dedd772ef4f21842068b418c7066239dbcaca357425c1311665",
+        "alt": "Intelligent Document Review Evidence Collection Worksheet — Capital Stack Operator Series Kit 04 resource artwork.",
+        "format": "webp",
+        "mimeType": "image/webp"
+      }
+    },
+    {
+      "file": "/assets/images/capital-stack/intelligent-document-review-implementation-planning-brief.webp",
+      "source": "Capital Stack Operator Series — operator-supplied artwork",
+      "original": "intelligent-document-review-implementation-planning-brief-v01.png",
+      "alt": "Intelligent Document Review Implementation Planning Brief — Capital Stack Operator Series Kit 04 resource artwork.",
+      "artwork": {
+        "assetId": "csos-04-planning-brief",
+        "kitId": "professional-review",
+        "kitNumber": "04",
+        "resourceType": "planning-brief",
+        "resourceSlug": "intelligent-document-review-implementation-planning-brief",
+        "version": 1,
+        "brand": "moonshine-capital",
+        "brandVariant": "m-orbit",
+        "imageUrl": "https://capabilitylab.vercel.app/assets/images/capital-stack/intelligent-document-review-implementation-planning-brief.webp",
+        "width": 1586,
+        "height": 992,
+        "bytes": 227946,
+        "sha256": "103924883b46268f0628be110847e44b99198c7ad173abbae6e7ef9ddc3cf869",
+        "masterSha256": "81f9956d8ad00275baf53852a4dcc096619af3cf96b034099a5113d2c7541774",
+        "alt": "Intelligent Document Review Implementation Planning Brief — Capital Stack Operator Series Kit 04 resource artwork.",
+        "format": "webp",
+        "mimeType": "image/webp"
+      }
+    },
+    {
+      "file": "/assets/images/capital-stack/intelligent-document-review-pilot-validation-workbook.webp",
+      "source": "Capital Stack Operator Series — operator-supplied artwork",
+      "original": "intelligent-document-review-pilot-validation-workbook-v01.png",
+      "alt": "Intelligent Document Review Pilot Validation Workbook — Capital Stack Operator Series Kit 04 resource artwork.",
+      "artwork": {
+        "assetId": "csos-04-workbook",
+        "kitId": "professional-review",
+        "kitNumber": "04",
+        "resourceType": "workbook",
+        "resourceSlug": "intelligent-document-review-pilot-validation-workbook",
+        "version": 1,
+        "brand": "moonshine-capital",
+        "brandVariant": "m-orbit",
+        "imageUrl": "https://capabilitylab.vercel.app/assets/images/capital-stack/intelligent-document-review-pilot-validation-workbook.webp",
+        "width": 1586,
+        "height": 992,
+        "bytes": 229046,
+        "sha256": "192bba32ca12c2891cf3d4e6ea03dfaea5dfb509f903c597bfa6f20d2f91c008",
+        "masterSha256": "c1720c019c19b85a9584ce3e0bc5aabfd4763b7b64b36e6929302819af7e0163",
+        "alt": "Intelligent Document Review Pilot Validation Workbook — Capital Stack Operator Series Kit 04 resource artwork.",
+        "format": "webp",
+        "mimeType": "image/webp"
+      }
+    },
+    {
+      "file": "/assets/images/capital-stack/intelligent-document-review-playbook.webp",
+      "source": "Capital Stack Operator Series — operator-supplied artwork",
+      "original": "intelligent-document-review-playbook-v01.png",
+      "alt": "The Intelligent Document Review Playbook — Capital Stack Operator Series Kit 04 resource artwork.",
+      "artwork": {
+        "assetId": "csos-04-playbook",
+        "kitId": "professional-review",
+        "kitNumber": "04",
+        "resourceType": "playbook",
+        "resourceSlug": "intelligent-document-review-playbook",
+        "version": 1,
+        "brand": "moonshine-capital",
+        "brandVariant": "m-orbit",
+        "imageUrl": "https://capabilitylab.vercel.app/assets/images/capital-stack/intelligent-document-review-playbook.webp",
+        "width": 1585,
+        "height": 992,
+        "bytes": 224690,
+        "sha256": "18d6315f999e97ef3154e7791bd791aa336200f46f3f4a7399e29ced6726c78c",
+        "masterSha256": "5a3dbe06f758725eff6a302c4ae3ddee3ffe08ad5e738ec8d58090d4ba3eecc2",
+        "alt": "The Intelligent Document Review Playbook — Capital Stack Operator Series Kit 04 resource artwork.",
+        "format": "webp",
+        "mimeType": "image/webp"
+      }
     }
   ]
 }
