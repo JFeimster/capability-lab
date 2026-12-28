@@ -86,6 +86,20 @@ class ReleaseTests(unittest.TestCase):
     e.reconcile(cap,dft,cp)
     new['name']='unexpected';e.write(p,new)
     with self.assertRaisesRegex(ValueError,'Unexpected consumer edit'):e.reconcile(cap,dft,cp)
+ def test_reconcile_realistic_utf8_resource_and_reject_unexpected_edits(self):
+  with tempfile.TemporaryDirectory() as t:
+   cap,dft=self.repositories(t);slug='ai-assisted-agency-quality-control-checklist';p=dft/'resources'/slug/'resource.json'
+   base={'schemaVersion':'1.0','id':slug,'slug':slug,'name':'AI-Assisted Agency Quality Control Implementation Checklist','aliases':[],'shortDescription':'Review rubrics and correction loops.','category':'AI & Automation','resourceType':'Checklist','audiences':['Agency Owner','Founder / Operator'],'tags':['capital stack operator series','synthetic pilot'],'publishing':{'status':'Published','visibility':'Public','sortPriority':221,'launchReady':True},'access':{'model':'Free','gating':{'provider':None,'fields':[]}},'delivery':{'options':[{'type':'PDF','url':'https://capabilitylab.vercel.app/downloads/playbooks/agency-quality/implementation-checklist.pdf','primary':True}]},'source':{'googleDrive':[{'label':'03 — Agency Quality','id':'synthetic-id'}]},'media':{'screenshots':[]},'details':{'summary':'Review — then approve.'}}
+   e.write(p,base);self.git(dft,'add','resources');self.git(dft,'commit','-m','resource');self.git(dft,'push')
+   updated=json.loads(json.dumps(base));updated['media'].update(thumbnailUrl='https://example.test/image.webp',imageAlt='Quality — checklist');e.write(p,updated)
+   cp={'version':1,'cap':'repo','dft':'repo','cap_sha':'current','dft_sha':'current','fingerprint':'hash'};original_git=e.git;check_output=subprocess.check_output
+   def windows_default(*args,**kwargs):
+    if kwargs.get('text') and 'encoding' not in kwargs:kwargs['encoding']='cp1252'
+    return check_output(*args,**kwargs)
+   with mock.patch.object(e,'identity',return_value='repo'),mock.patch.object(e,'git',side_effect=lambda root,*a: 'current' if a==('rev-parse','HEAD') else original_git(root,*a)),mock.patch.object(e,'fingerprint',return_value='hash'),mock.patch.object(e,'association_plan',return_value=[(p,updated,updated)]),mock.patch.object(e.subprocess,'check_output',side_effect=windows_default):
+    e.reconcile(cap,dft,cp)
+    updated['source']['googleDrive'][0]['label']='unapproved edit';e.write(p,updated)
+    with self.assertRaisesRegex(ValueError,'Unexpected consumer edit'):e.reconcile(cap,dft,cp)
  def test_ready_asset_failure_never_syncs(self):
   with tempfile.TemporaryDirectory() as t:
    root=Path(t);cp={'cap_sha':'abc','dft_sha':'abc','stages':['canonical-pushed']};path=root/'checkpoint';e.write(path,cp)

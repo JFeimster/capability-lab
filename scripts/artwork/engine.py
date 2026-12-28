@@ -18,7 +18,7 @@ def atomic(p,b):
 def sha(b):return hashlib.sha256(b).hexdigest()
 def run(root,*args):
     print('+',*args,flush=True);subprocess.run(args,cwd=root,check=True)
-def git(root,*args):return subprocess.check_output(['git',*args],cwd=root,text=True).rstrip('\r\n')
+def git(root,*args):return subprocess.check_output(['git',*args],cwd=root,text=True,encoding='utf-8').rstrip('\r\n')
 def check_root(root,repo):
     if Path(git(root,'rev-parse','--show-toplevel')).resolve()!=root.resolve():raise ValueError('Wrong Git root')
     remote=git(root,'remote','get-url','origin').rstrip('/').removesuffix('.git')
