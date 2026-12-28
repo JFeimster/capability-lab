@@ -19,3 +19,17 @@ test('eight kits expose forty unique resource cards and preserve forty-eight ori
  assert.equal((html.match(/data-resource-slug=/g)||[]).length,40);
  assert.equal((html.match(/href="\/downloads\/playbooks\/[^"]+" download/g)||[]).length,48);
 });
+
+import {renderPlaybookArtwork} from '../scripts/playbook-artwork.mjs';
+test('canonical artwork follows registry changes without changing resource destinations',async()=>{
+ const registry=JSON.parse(await read('site/data/resource-artwork.json'));
+ const source=await read('site/playbooks/index.html');
+ const output=renderPlaybookArtwork(source,registry);
+ const slugs=new Set([...source.matchAll(/data-resource-slug="([^"]+)"/g)].map(m=>m[1]));
+ const expected=registry.assets.filter(a=>slugs.has(a.resourceSlug));
+ assert.equal((output.match(/<img class="kit-artwork"/g)||[]).length,expected.length);
+ for(const a of expected){const url=new URL(a.imageUrl);await fs.access(new URL('../site'+url.pathname,import.meta.url));assert(output.includes('src="'+url.pathname+'"'));}
+ assert.equal((output.match(/href="\/downloads\/playbooks\/[^"]+" download/g)||[]).length,48);
+ assert.equal(renderPlaybookArtwork(output,registry),output);
+ assert.equal((renderPlaybookArtwork(source,{assets:[]}).match(/<img class="kit-artwork"/g)||[]).length,0);
+});
