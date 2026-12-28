@@ -649,6 +649,131 @@
         "format": "webp",
         "mimeType": "image/webp"
       }
+    },
+    {
+      "file": "/assets/images/capital-stack/e-commerce-returns-intelligence-checklist.webp",
+      "source": "Capital Stack Operator Series — operator-supplied artwork",
+      "original": "e-commerce-returns-intelligence-checklist-v01.png",
+      "alt": "E-commerce Returns Intelligence Implementation Checklist — Capital Stack Operator Series Kit 05 resource artwork.",
+      "artwork": {
+        "assetId": "csos-05-checklist",
+        "kitId": "commerce-returns",
+        "kitNumber": "05",
+        "resourceType": "checklist",
+        "resourceSlug": "e-commerce-returns-intelligence-checklist",
+        "version": 1,
+        "brand": "moonshine-capital",
+        "brandVariant": "m-orbit",
+        "imageUrl": "https://capabilitylab.vercel.app/assets/images/capital-stack/e-commerce-returns-intelligence-checklist.webp",
+        "width": 1586,
+        "height": 992,
+        "bytes": 226338,
+        "sha256": "45f84cc87fa06dea35232bdb9229c18c1b51270ffb12f1a8e0ae2d6f42b0fa2a",
+        "masterSha256": "b3c7fd93e3bda90b8d36319a6a77844a4a17f3790e0448d71604b02d8be03288",
+        "alt": "E-commerce Returns Intelligence Implementation Checklist — Capital Stack Operator Series Kit 05 resource artwork.",
+        "format": "webp",
+        "mimeType": "image/webp"
+      }
+    },
+    {
+      "file": "/assets/images/capital-stack/e-commerce-returns-intelligence-evidence-worksheet.webp",
+      "source": "Capital Stack Operator Series — operator-supplied artwork",
+      "original": "e-commerce-returns-intelligence-evidence-worksheet-v01.png",
+      "alt": "E-commerce Returns Intelligence Evidence Collection Worksheet — Capital Stack Operator Series Kit 05 resource artwork.",
+      "artwork": {
+        "assetId": "csos-05-evidence",
+        "kitId": "commerce-returns",
+        "kitNumber": "05",
+        "resourceType": "evidence",
+        "resourceSlug": "e-commerce-returns-intelligence-evidence-worksheet",
+        "version": 1,
+        "brand": "moonshine-capital",
+        "brandVariant": "m-orbit",
+        "imageUrl": "https://capabilitylab.vercel.app/assets/images/capital-stack/e-commerce-returns-intelligence-evidence-worksheet.webp",
+        "width": 1585,
+        "height": 992,
+        "bytes": 238524,
+        "sha256": "f1bfd9c8b00128d579c72de089e862bb725639dbdbbf2cbc53862d83cc209194",
+        "masterSha256": "5fbb40efca99f82eab62c4b7cae3c5669198f99a15da7665313574c908ed9dba",
+        "alt": "E-commerce Returns Intelligence Evidence Collection Worksheet — Capital Stack Operator Series Kit 05 resource artwork.",
+        "format": "webp",
+        "mimeType": "image/webp"
+      }
+    },
+    {
+      "file": "/assets/images/capital-stack/e-commerce-returns-intelligence-implementation-planning-brief.webp",
+      "source": "Capital Stack Operator Series — operator-supplied artwork",
+      "original": "e-commerce-returns-intelligence-implementation-planning-brief-v01.png",
+      "alt": "E-commerce Returns Intelligence Implementation Planning Brief — Capital Stack Operator Series Kit 05 resource artwork.",
+      "artwork": {
+        "assetId": "csos-05-planning-brief",
+        "kitId": "commerce-returns",
+        "kitNumber": "05",
+        "resourceType": "planning-brief",
+        "resourceSlug": "e-commerce-returns-intelligence-implementation-planning-brief",
+        "version": 1,
+        "brand": "moonshine-capital",
+        "brandVariant": "m-orbit",
+        "imageUrl": "https://capabilitylab.vercel.app/assets/images/capital-stack/e-commerce-returns-intelligence-implementation-planning-brief.webp",
+        "width": 1585,
+        "height": 992,
+        "bytes": 245090,
+        "sha256": "0c6d2271ebcad9ea271773ed2513198ea05b7bfcb517b0620d3bb97ed32edd87",
+        "masterSha256": "07dba2be54452997d1a3056b89d3d3742205f497882702a69816937b60cf903f",
+        "alt": "E-commerce Returns Intelligence Implementation Planning Brief — Capital Stack Operator Series Kit 05 resource artwork.",
+        "format": "webp",
+        "mimeType": "image/webp"
+      }
+    },
+    {
+      "file": "/assets/images/capital-stack/e-commerce-returns-intelligence-pilot-validation-workbook.webp",
+      "source": "Capital Stack Operator Series — operator-supplied artwork",
+      "original": "e-commerce-returns-intelligence-pilot-validation-workbook-v01.png",
+      "alt": "E-commerce Returns Intelligence Pilot Validation Workbook — Capital Stack Operator Series Kit 05 resource artwork.",
+      "artwork": {
+        "assetId": "csos-05-workbook",
+        "kitId": "commerce-returns",
+        "kitNumber": "05",
+        "resourceType": "workbook",
+        "resourceSlug": "e-commerce-returns-intelligence-pilot-validation-workbook",
+        "version": 1,
+        "brand": "moonshine-capital",
+        "brandVariant": "m-orbit",
+        "imageUrl": "https://capabilitylab.vercel.app/assets/images/capital-stack/e-commerce-returns-intelligence-pilot-validation-workbook.webp",
+        "width": 1586,
+        "height": 992,
+        "bytes": 237376,
+        "sha256": "738ea0b03ebc02102eb39047840e3b0aedb24517e8bcd5979e75ebc38cc19222",
+        "masterSha256": "b58525af4e92104199f04e6dbb61747154bef672b1b1c3b0a89fc086b226ba53",
+        "alt": "E-commerce Returns Intelligence Pilot Validation Workbook — Capital Stack Operator Series Kit 05 resource artwork.",
+        "format": "webp",
+        "mimeType": "image/webp"
+      }
+    },
+    {
+      "file": "/assets/images/capital-stack/e-commerce-returns-intelligence-playbook.webp",
+      "source": "Capital Stack Operator Series — operator-supplied artwork",
+      "original": "e-commerce-returns-intelligence-playbook-v01.png",
+      "alt": "The E-commerce Returns Intelligence Playbook — Capital Stack Operator Series Kit 05 resource artwork.",
+      "artwork": {
+        "assetId": "csos-05-playbook",
+        "kitId": "commerce-returns",
+        "kitNumber": "05",
+        "resourceType": "playbook",
+        "resourceSlug": "e-commerce-returns-intelligence-playbook",
+        "version": 1,
+        "brand": "moonshine-capital",
+        "brandVariant": "m-orbit",
+        "imageUrl": "https://capabilitylab.vercel.app/assets/images/capital-stack/e-commerce-returns-intelligence-playbook.webp",
+        "width": 1585,
+        "height": 992,
+        "bytes": 245090,
+        "sha256": "0c6d2271ebcad9ea271773ed2513198ea05b7bfcb517b0620d3bb97ed32edd87",
+        "masterSha256": "07dba2be54452997d1a3056b89d3d3742205f497882702a69816937b60cf903f",
+        "alt": "The E-commerce Returns Intelligence Playbook — Capital Stack Operator Series Kit 05 resource artwork.",
+        "format": "webp",
+        "mimeType": "image/webp"
+      }
     }
   ]
 }
