@@ -399,6 +399,131 @@
         "format": "webp",
         "mimeType": "image/webp"
       }
+    },
+    {
+      "file": "/assets/images/capital-stack/ai-assisted-agency-quality-control-checklist.webp",
+      "source": "Capital Stack Operator Series — operator-supplied artwork",
+      "original": "ai-assisted-agency-quality-control-checklist-v01.png",
+      "alt": "AI-Assisted Agency Quality Control Implementation Checklist — Capital Stack Operator Series Kit 03 resource artwork.",
+      "artwork": {
+        "assetId": "csos-03-checklist",
+        "kitId": "agency-quality",
+        "kitNumber": "03",
+        "resourceType": "checklist",
+        "resourceSlug": "ai-assisted-agency-quality-control-checklist",
+        "version": 1,
+        "brand": "moonshine-capital",
+        "brandVariant": "m-orbit",
+        "imageUrl": "https://capabilitylab.vercel.app/assets/images/capital-stack/ai-assisted-agency-quality-control-checklist.webp",
+        "width": 1586,
+        "height": 992,
+        "bytes": 243074,
+        "sha256": "1f8b61d37d5607814ee2c1a7e1a75032ab32588158c61a17e7a61942df26df5a",
+        "masterSha256": "9d0f93ac1f84a3c928d3d65990575811577fdd8c6074ea654896b2bc4ca131df",
+        "alt": "AI-Assisted Agency Quality Control Implementation Checklist — Capital Stack Operator Series Kit 03 resource artwork.",
+        "format": "webp",
+        "mimeType": "image/webp"
+      }
+    },
+    {
+      "file": "/assets/images/capital-stack/ai-assisted-agency-quality-control-evidence-worksheet.webp",
+      "source": "Capital Stack Operator Series — operator-supplied artwork",
+      "original": "ai-assisted-agency-quality-control-evidence-worksheet-v01.png",
+      "alt": "AI-Assisted Agency Quality Control Evidence Collection Worksheet — Capital Stack Operator Series Kit 03 resource artwork.",
+      "artwork": {
+        "assetId": "csos-03-evidence",
+        "kitId": "agency-quality",
+        "kitNumber": "03",
+        "resourceType": "evidence",
+        "resourceSlug": "ai-assisted-agency-quality-control-evidence-worksheet",
+        "version": 1,
+        "brand": "moonshine-capital",
+        "brandVariant": "m-orbit",
+        "imageUrl": "https://capabilitylab.vercel.app/assets/images/capital-stack/ai-assisted-agency-quality-control-evidence-worksheet.webp",
+        "width": 1586,
+        "height": 992,
+        "bytes": 224326,
+        "sha256": "65b3a64858e0ba08fa8cea5327a4d600e13e173160e62159615cfbd2397b8071",
+        "masterSha256": "1711e3804c4c75b33c80ea67a9c2bf82279201082cb3cdc613aa1510a6c98bd0",
+        "alt": "AI-Assisted Agency Quality Control Evidence Collection Worksheet — Capital Stack Operator Series Kit 03 resource artwork.",
+        "format": "webp",
+        "mimeType": "image/webp"
+      }
+    },
+    {
+      "file": "/assets/images/capital-stack/ai-assisted-agency-quality-control-implementation-planning-brief.webp",
+      "source": "Capital Stack Operator Series — operator-supplied artwork",
+      "original": "ai-assisted-agency-quality-control-implementation-planning-brief-v01.png",
+      "alt": "AI-Assisted Agency Quality Control Implementation Planning Brief — Capital Stack Operator Series Kit 03 resource artwork.",
+      "artwork": {
+        "assetId": "csos-03-planning-brief",
+        "kitId": "agency-quality",
+        "kitNumber": "03",
+        "resourceType": "planning-brief",
+        "resourceSlug": "ai-assisted-agency-quality-control-implementation-planning-brief",
+        "version": 1,
+        "brand": "moonshine-capital",
+        "brandVariant": "m-orbit",
+        "imageUrl": "https://capabilitylab.vercel.app/assets/images/capital-stack/ai-assisted-agency-quality-control-implementation-planning-brief.webp",
+        "width": 1586,
+        "height": 992,
+        "bytes": 221624,
+        "sha256": "f76973be7653a21c9e6e1062ec39e4b75c6c94f3af89b1da795aa584458b6148",
+        "masterSha256": "7318a62a097fd821bc6c17c25dda573b302df8828fa6660ae80bbde1c1cc5a84",
+        "alt": "AI-Assisted Agency Quality Control Implementation Planning Brief — Capital Stack Operator Series Kit 03 resource artwork.",
+        "format": "webp",
+        "mimeType": "image/webp"
+      }
+    },
+    {
+      "file": "/assets/images/capital-stack/ai-assisted-agency-quality-control-pilot-validation-workbook.webp",
+      "source": "Capital Stack Operator Series — operator-supplied artwork",
+      "original": "ai-assisted-agency-quality-control-pilot-validation-workbook-v01.png",
+      "alt": "AI-Assisted Agency Quality Control Pilot Validation Workbook — Capital Stack Operator Series Kit 03 resource artwork.",
+      "artwork": {
+        "assetId": "csos-03-workbook",
+        "kitId": "agency-quality",
+        "kitNumber": "03",
+        "resourceType": "workbook",
+        "resourceSlug": "ai-assisted-agency-quality-control-pilot-validation-workbook",
+        "version": 1,
+        "brand": "moonshine-capital",
+        "brandVariant": "m-orbit",
+        "imageUrl": "https://capabilitylab.vercel.app/assets/images/capital-stack/ai-assisted-agency-quality-control-pilot-validation-workbook.webp",
+        "width": 1586,
+        "height": 992,
+        "bytes": 227224,
+        "sha256": "a92d860a5d95291fbf66abe4cc9ebadd79ff07900c7f02bbe384afee00daaca8",
+        "masterSha256": "53f3be2c6d014156fd075bda01a5c2140bd96d41a48eb1d2534a0fb5e78e56ec",
+        "alt": "AI-Assisted Agency Quality Control Pilot Validation Workbook — Capital Stack Operator Series Kit 03 resource artwork.",
+        "format": "webp",
+        "mimeType": "image/webp"
+      }
+    },
+    {
+      "file": "/assets/images/capital-stack/ai-assisted-agency-quality-control-playbook.webp",
+      "source": "Capital Stack Operator Series — operator-supplied artwork",
+      "original": "ai-assisted-agency-quality-control-playbook-v01.png",
+      "alt": "The AI-Assisted Agency Quality Control Playbook — Capital Stack Operator Series Kit 03 resource artwork.",
+      "artwork": {
+        "assetId": "csos-03-playbook",
+        "kitId": "agency-quality",
+        "kitNumber": "03",
+        "resourceType": "playbook",
+        "resourceSlug": "ai-assisted-agency-quality-control-playbook",
+        "version": 1,
+        "brand": "moonshine-capital",
+        "brandVariant": "m-orbit",
+        "imageUrl": "https://capabilitylab.vercel.app/assets/images/capital-stack/ai-assisted-agency-quality-control-playbook.webp",
+        "width": 1586,
+        "height": 992,
+        "bytes": 218696,
+        "sha256": "b2e3398f3469f4567ec95df5c3f2c8b737422400f4cf6190a2114c9fec2dad82",
+        "masterSha256": "91dc1d275ae48e6ccf91b7c4fd7ae59fc20ec976ed6a9fe09d5f47ea6388e5e6",
+        "alt": "The AI-Assisted Agency Quality Control Playbook — Capital Stack Operator Series Kit 03 resource artwork.",
+        "format": "webp",
+        "mimeType": "image/webp"
+      }
     }
   ]
 }
