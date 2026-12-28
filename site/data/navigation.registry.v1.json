@@ -1,0 +1,191 @@
+{
+  "version": "1.0.0",
+  "groups": [
+    {
+      "label": "Discover",
+      "heading": "Find the right opportunity",
+      "links": [
+        {
+          "label": "Capability Discovery",
+          "path": "/discover/",
+          "description": "Identify a recurring problem worth solving."
+        },
+        {
+          "label": "Template Library",
+          "path": "/templates/",
+          "description": "Start with editable capability templates."
+        },
+        {
+          "label": "Industry Solutions",
+          "path": "/industries/",
+          "description": "Explore industry-specific operating context."
+        },
+        {
+          "label": "Practical Examples",
+          "path": "/examples/",
+          "description": "See illustrative business cases."
+        }
+      ],
+      "feature": {
+        "label": "Start with discovery",
+        "path": "/discover/",
+        "description": "Turn a recurring problem into a testable capability."
+      }
+    },
+    {
+      "label": "Evaluate",
+      "heading": "Make the business decision",
+      "links": [
+        {
+          "label": "Private vs Public Advisor",
+          "path": "/distribution/",
+          "description": "Choose an appropriate distribution boundary."
+        },
+        {
+          "label": "Capability Value Scorecard",
+          "path": "/value/",
+          "description": "Model capacity, costs and potential value."
+        },
+        {
+          "label": "Business Case Builder",
+          "path": "/business-case/",
+          "description": "Combine decisions into a reviewed business case."
+        },
+        {
+          "label": "Opportunity Comparison",
+          "path": "/compare/",
+          "description": "Prioritize competing opportunities."
+        },
+        {
+          "label": "Productization Assessment",
+          "path": "/productization/",
+          "description": "Evaluate commercial readiness."
+        }
+      ],
+      "feature": {
+        "label": "Build your business case",
+        "path": "/business-case/",
+        "description": "Connect the opportunity, economics and implementation decisions."
+      }
+    },
+    {
+      "label": "Implement",
+      "heading": "Move from planning to evidence",
+      "links": [
+        {
+          "label": "Decision Workspaces",
+          "path": "/compare/",
+          "description": "Compare opportunities before committing resources."
+        },
+        {
+          "label": "Implementation & Evidence",
+          "path": "/reports/#implementation-pilot",
+          "description": "Record pilot checkpoints and reviewed evidence."
+        },
+        {
+          "label": "Capital Stack Operator Series",
+          "path": "/playbooks/",
+          "description": "Access the eight implementation kits."
+        },
+        {
+          "label": "Implementation Resources",
+          "path": "/resources/",
+          "description": "Find supporting tools and guidance."
+        }
+      ],
+      "feature": {
+        "label": "Explore implementation kits",
+        "path": "/playbooks/",
+        "description": "Practical playbooks, checklists and pilot workbooks."
+      }
+    },
+    {
+      "label": "Distribute",
+      "heading": "Share useful capabilities",
+      "links": [
+        {
+          "label": "Publisher Center",
+          "path": "/publisher/",
+          "description": "Prepare channel-ready distribution materials."
+        },
+        {
+          "label": "Embed Generator",
+          "path": "/embed/",
+          "description": "Generate supported embeds and standalone links."
+        },
+        {
+          "label": "Developer Center",
+          "path": "/developers/",
+          "description": "Explore integration contracts and developer resources."
+        }
+      ],
+      "feature": {
+        "label": "Open Publisher Center",
+        "path": "/publisher/",
+        "description": "Prepare reusable distribution assets."
+      }
+    },
+    {
+      "label": "Learn",
+      "heading": "Understand the operating model",
+      "links": [
+        {
+          "label": "How It Works",
+          "path": "/how-it-works/",
+          "description": "Learn the assessment workflow."
+        },
+        {
+          "label": "Methodology",
+          "path": "/methodology/",
+          "description": "Understand evidence and decision boundaries."
+        },
+        {
+          "label": "AI Capability Glossary",
+          "path": "/glossary/",
+          "description": "Review key concepts and terminology."
+        },
+        {
+          "label": "Changelog",
+          "path": "/changelog/",
+          "description": "Follow product changes."
+        },
+        {
+          "label": "Brand",
+          "path": "/brand/",
+          "description": "Explore the visual identity."
+        }
+      ],
+      "feature": {
+        "label": "Explore the methodology",
+        "path": "/methodology/",
+        "description": "Understand the assumptions before interpreting results."
+      }
+    },
+    {
+      "label": "Connected Tools",
+      "heading": "Continue across the ecosystem",
+      "links": [
+        {
+          "label": "StackLab Architecture Advisor",
+          "path": "https://stacklab-beta.vercel.app/advisor/",
+          "description": "Design the technical architecture."
+        },
+        {
+          "label": "AI Funding Prep Lab",
+          "path": "https://ai-funding-prep-lab.vercel.app/",
+          "description": "Organize financing preparation."
+        },
+        {
+          "label": "Distilled Funding Tools",
+          "path": "https://tools.distilledfunding.com/",
+          "description": "Discover practical tools and downloadable resources."
+        }
+      ],
+      "feature": {
+        "label": "Explore StackLab",
+        "path": "https://stacklab-beta.vercel.app/",
+        "description": "Move from business decisions to technical architecture."
+      }
+    }
+  ]
+}
